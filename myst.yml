@@ -93,7 +93,7 @@ site:
     logo: estilo/acinstitut-linea.svg
     logo_dark: estilo/acinstitut-linea-blanco.svg
     logo_text: Python
-    favicon: estilo/ac-linea.svg
+    favicon: estilo/favicon.ico
     # La vuelta al hub se abre en la misma pestaña (sin icono de enlace externo).
     internal_domains: antonychanes.com
     style: estilo/ac-institut.css
