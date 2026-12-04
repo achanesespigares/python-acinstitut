@@ -89,7 +89,11 @@ site:
     - title: antonychanes.com
       url: https://antonychanes.com
   options:
-    logo_text: ac | institut · Python
+    # Logo de AC Institut (marca 0.4.0, copia de ac-institut/marca/svg; no se redibuja)
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: Python
+    favicon: estilo/ac-linea.svg
     # La vuelta al hub se abre en la misma pestaña (sin icono de enlace externo).
     internal_domains: antonychanes.com
     style: estilo/ac-institut.css
