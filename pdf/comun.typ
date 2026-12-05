@@ -1,5 +1,5 @@
 // Piezas propias de la guía del curso, sobre ac-institut 0.3.1 (sin tocar el paquete)
-#import "@local/ac-institut:0.3.1": *
+#import "@local/ac-institut:0.4.0": *
 
 #let mono = ("IBM Plex Mono", "DejaVu Sans Mono")
 #let _clave(loc) = loc.page() * 100000 + loc.position().y.pt()
