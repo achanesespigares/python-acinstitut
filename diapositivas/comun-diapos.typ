@@ -1,6 +1,6 @@
-// Piezas de las diapositivas de las sesiones, sobre ac-institut 0.3.1 (sin tocar el paquete)
+// Piezas de las diapositivas de las sesiones, sobre ac-institut 0.5.0 (sin tocar el paquete)
 // La piel se elige al compilar: --input piel=rocafort (para clase) o piel=ac-institut (la del libro).
-#import "@local/ac-institut:0.4.0": *
+#import "@local/ac-institut:0.5.0": *
 #import "@preview/tiaoma:0.3.0": qrcode
 
 #let PIEL = sys.inputs.at("piel", default: "ac-institut")
