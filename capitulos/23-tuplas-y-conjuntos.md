@@ -149,11 +149,62 @@ except TypeError as e:
 
 Usamos `sorted` para imprimir porque un conjunto no garantiza ningún orden: el mismo conjunto puede salir escrito en un orden distinto en otro ordenador.
 
+(medir-con-timeit)=
+### 5 · Medir con `timeit`: ¿cuánto más rápido?
+
+Hemos dicho que buscar en un conjunto es rapidísimo. ¿Cuánto? Eso no se adivina: se mide. Python trae de serie el módulo `timeit`, que ejecuta un trozo de código muchas veces y cronometra.
+
+:::{tip} Predice
+Una lista y un conjunto con los números del 0 al 9 999. Para encontrar el 9 999, ¿cuántas veces más crees que tarda la lista?
+:::
+
+Desde la terminal:
+
+```console
+$ python -m timeit -s "lista = list(range(10_000))" "9_999 in lista"
+5000 loops, best of 5: 51.5 usec per loop
+$ python -m timeit -s "conjunto = set(range(10_000))" "9_999 in conjunto"
+20000000 loops, best of 5: 16.9 nsec per loop
+```
+
+Lo que va detrás de `-s` se prepara una vez y no se cronometra. Lo otro, la búsqueda, se repite: `timeit` prueba 1, 2, 5, 10, 20, 50… vueltas hasta que todas juntas tardan al menos 0,2 segundos, y hace esa tanda 5 veces. De las 5, se queda con la más rápida («best of 5») y la divide entre las vueltas. Buscar en la lista tardó 51,5 microsegundos (millonésimas de segundo); en el conjunto, 16,9 nanosegundos (milmillonésimas). Unas tres mil veces menos.
+
+La lista mira casilla a casilla, y para llegar al 9 999 compara diez mil veces. El conjunto calcula dónde debería estar el número, como las claves de un diccionario, y mira solo ahí. Por eso, con más elementos, la lista tarda más y el conjunto no:
+
+| Elementos | `in` en la lista | `in` en el conjunto |
+|---|---|---|
+| 1 000 | 4,9 µs | 18,9 ns |
+| 10 000 | 49,5 µs | 18,2 ns |
+| 100 000 | 510,3 µs | 18,4 ns |
+
+Desde un programa, `timeit.repeat` hace lo mismo y te da las cinco medidas, en segundos:
+
+```{code-cell} python
+import timeit
+lista = list(range(10_000))
+tiempos = timeit.repeat("9_999 in lista", globals=globals(), number=1000, repeat=5)
+print([round(t * 1000, 1) for t in tiempos])
+print(round(min(tiempos) * 1000, 1), "µs por búsqueda")
+```
+
+Cada medida son mil búsquedas (`number=1000`), así que, multiplicada por mil, da los microsegundos de una. `globals=globals()` deja que el código medido vea tu variable `lista`. Lo ejecutamos tres veces, con el mismo código, y salió esto:
+
+```text
+[49.9, 51.1, 50.1, 50.9, 50.9]
+[51.3, 50.7, 50.9, 49.9, 49.2]
+[48.9, 48.9, 50.0, 51.0, 51.0]
+```
+
+La medida cambia cada vez. **¿Por qué mirar la más rápida?** La documentación de `timeit` lo explica: la medida más baja es lo más deprisa que tu máquina puede ejecutar ese código, y las más altas no se deben a que Python vaya más lento, sino a otros programas que se cruzan mientras mides. Por eso aconseja quedarse con el mínimo, y no con la media. Lo comprobamos ocupando los dos núcleos del ordenador con otras dos tareas: las cinco medidas salieron entre 103,4 y 111,4 µs, el doble. El código era el mismo; lo que había cambiado era la máquina.
+
+**Mide lo que importa.** Con los cinco nombres de un grupo, buscar `"Eva"` en una lista tardó 31,9 ns, y en un conjunto, 10,4 ns. Son 20 nanosegundos: con tan pocos datos, eliges el conjunto si quieres que no haya repetidos, no por la velocidad. Y no te fíes de una sola medida: repite, y si cambias el código, vuelve a medir en el mismo ordenador. Estas cifras son de nuestro ordenador de pruebas, con Python 3.14.6; en el tuyo saldrán otras, pero la lista debería seguir muy por detrás del conjunto.
+
 ## Conexiones
 
 - Las tuplas reaparecerán a menudo: como parejas `("Ana", 7)` que se ordenan en [Funciones como valores](16-funciones-valores.md) y como patrones `case (0, y)` en [Comprensiones, for…else y match](15-comprensiones.md).
 - Las claves de un diccionario se comportan como un conjunto: sin repetidos y con búsqueda rápida.
 - Una tupla puede ser clave de un diccionario; una lista no, precisamente porque puede cambiar.
+- Medir tiene sus trampas, y el libro de Rust las cuenta con otro cronómetro: [*Rendimiento: medir*](https://rust.antonychanes.com/capitulos/medir).
 
 ## La grieta
 
