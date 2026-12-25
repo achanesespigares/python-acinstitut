@@ -1,5 +1,7 @@
 # Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje
 
+[![DOI](https://zenodo.org/badge/github/1462125748.svg)](https://doi.org/10.5281/zenodo.25642499)
+
 Primer volumen del libro de Python: el lenguaje, de cero al PCEP y al PCAP. El volumen 2, sobre pandas y otras librerías, se está escribiendo en otro repositorio.
 
 Libro de Python de Antonio Chanes Espigares, hecho con **Jupyter Book 2** (motor MyST). Su seña de identidad: los programas se ven ejecutarse paso a paso, con la lista dibujada como casillas, el puntero que avanza, las variables, las condiciones evaluadas y la tabla de traza.
@@ -93,4 +95,12 @@ Después ejecuta `npm run trazas`: el script ejecuta el código de la celda y es
 - Los estilos del widget van dentro de `traza.mjs`, no en un `.css` aparte: con mystmd 1.12.0 la opción `:css:` descargaba la hoja pero no la aplicaba.
 - Las celdas `{code-cell}` se pueden ejecutar en el navegador (JupyterLite, `jupyter: lite: true` en `myst.yml`).
 
-Licencia: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25642500>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25642499>, que lleva a la última versión.
+
+## Licencia
+
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
