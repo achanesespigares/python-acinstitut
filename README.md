@@ -1,4 +1,6 @@
-# Mirar y ver · Python · cómo piensa tu código
+# Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje
+
+Primer volumen del libro de Python: el lenguaje, de cero al PCEP y al PCAP. El volumen 2, sobre pandas y otras librerías, se está escribiendo en otro repositorio.
 
 Libro de Python de Antonio Chanes Espigares, hecho con **Jupyter Book 2** (motor MyST). Su seña de identidad: los programas se ven ejecutarse paso a paso, con la lista dibujada como casillas, el puntero que avanza, las variables, las condiciones evaluadas y la tabla de traza.
 

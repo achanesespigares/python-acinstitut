@@ -1,5 +1,5 @@
 {
-  "title": "Mirar y ver · Python · cómo piensa tu código",
+  "title": "Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje",
   "upload_type": "publication",
   "publication_type": "book",
   "version": "0.1.0",
@@ -12,7 +12,7 @@
     }
   ],
   "imprint_publisher": "AC Institut",
-  "description": "<p>Libro interactivo para aprender Python viendo cómo se ejecuta cada programa, línea a línea y con la memoria a la vista. Cubre el temario oficial de las certificaciones PCEP y PCAP, con laboratorio en el navegador, simulacros y un curso de 30 sesiones.</p><p>Son 27 capítulos. Se lee en <a href=\"https://python.antonychanes.com\">python.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.</p>",
+  "description": "<p>Volumen 1 del libro de Python: el lenguaje, de cero al PCEP y al PCAP. El volumen 2, sobre pandas y otras librerías, se está escribiendo.</p><p>Libro interactivo para aprender Python viendo cómo se ejecuta cada programa, línea a línea y con la memoria a la vista. Cubre el temario oficial de las certificaciones PCEP y PCAP, con laboratorio en el navegador, simulacros y un curso de 30 sesiones.</p><p>Este volumen tiene 27 capítulos. Se lee en <a href=\"https://python.antonychanes.com\">python.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas escritos para el libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.</p>",
   "keywords": [
     "Python",
     "programación",

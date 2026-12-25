@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si usas este libro, cítalo así."
-title: "Mirar y ver · Python · cómo piensa tu código"
+title: "Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje"
 type: software
 authors:
   - family-names: "Chanes Espigares"
@@ -13,12 +13,14 @@ repository-code: "https://github.com/achanesespigares/python-acinstitut"
 keywords: ["Python", "programación", "educación", "PCEP", "PCAP", "visualización de código", "Jupyter Book"]
 preferred-citation:
   type: book
-  title: "Mirar y ver · Python · cómo piensa tu código"
+  title: "Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje"
   authors:
     - family-names: "Chanes Espigares"
       given-names: "Antonio"
   publisher:
     name: "AC Institut"
+  volume: 1
+  volume-title: "El lenguaje"
   year: 2026
   version: 0.1.0
   url: "https://python.antonychanes.com"

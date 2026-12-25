@@ -4,7 +4,7 @@ subtitle: cómo piensa tu código
 description: "Libro gratuito de Python de AC Institut, de cero a PCEP y PCAP: cada programa se ve ejecutarse paso a paso, con laboratorio y diagrama de flujo."
 ---
 
-**AC Institut · Programación · De cero a PCEP y PCAP**
+**Volumen 1 · El lenguaje · De cero a PCEP y PCAP**
 
 Este libro enseña a programar en Python **viendo lo que hace el ordenador**. Cada programa importante va acompañado de su ejecución paso a paso: la línea que se acaba de ejecutar, las casillas de la lista que se consultan, las variables que cambian y la tabla de traza que harías a mano en la pizarra.
 
@@ -40,6 +40,12 @@ Ocho áreas y 22 puestos, uno por construcción de Python, cada uno con cuatro l
 
 :::{tip} Sobre el código de este libro
 Todas las celdas se pueden ejecutar aquí mismo, sin instalar nada: Python funciona dentro del navegador. Las ejecuciones paso a paso las ha generado Python real.
+:::
+
+:::{note} Dos volúmenes
+**Volumen 1 · El lenguaje.** Es este libro: Python desde cero, hasta el PCEP y el PCAP.
+
+**Volumen 2 · Las librerías.** Se está escribiendo. Empieza donde acaba este: tablas con pandas, cálculo con NumPy, gráficos y archivos de Excel.
 :::
 
 :::{note} Licencia
