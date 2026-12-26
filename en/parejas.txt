@@ -1,1 +1,9 @@
 lab.md|laboratorio.md
+course-map.md|curso-mapa.md
+course-module-1.md|curso-modulo-1.md
+course-module-2.md|curso-modulo-2.md
+course-project-1.md|curso-proyecto-1.md
+course-project-2.md|curso-proyecto-2.md
+mock-exam-pcep.md|simulacro-pcep.md
+mock-exam-pcap.md|simulacro-pcap.md
+coverage.md|cobertura.md

@@ -9,3 +9,6 @@
 21-how-python-works.md | texto | Ejercicio 2 c: `total@` → `total$`. En Python `@` existe (es un operador), así que `total@ = 5` es un error de sintaxis; con `$` sí es léxico.
 27-csv-math-random.md | cifras | Ejercicio 1: notas.csv es el del apartado 2, no el del 1 (errata del original).
 27-csv-math-random.md | texto | El separador `;` se explica como lo que llega de Europa, donde la coma marca los decimales.
+course-module-1.md | texto | Tarea 12: otro texto con las mismas frecuencias (the 4, eats 3). Sesión 11: «Programar» → «Programmer» (también tres erres).
+course-project-1.md | texto | Los datos de partida van sin la línea de Fran: con ella (como en el original) la sesión de prueba del texto no puede salir, porque Fran ya estaría en la lista. Y «el menú es el único sitio con input» → «el menú y ask_grade».
+preguntas/pcap.py | texto | P19-3 con «piñata» (6 caracteres, 7 bytes) y P19-6 con otra frase (11 16 3), porque dependen de palabras españolas.
