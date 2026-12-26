@@ -117,7 +117,7 @@ If you predicted 7, you were right: 2⁶ = 64 is still not past 100, and 2⁷ = 
 
 ## What is still missing
 
-We have repeated things with numbers we generated ourselves. What if the data already exist, like the grades of a whole class? For that Python has lists, and going through them is the subject of the next chapter: Going through lists.
+We have repeated things with numbers we generated ourselves. What if the data already exist, like the grades of a whole class? For that Python has lists, and going through them is the subject of the next chapter: [Going through lists](08-going-through-lists.md).
 
 ## Exam-style questions
 
