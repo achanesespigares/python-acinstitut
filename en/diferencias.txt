@@ -1,0 +1,11 @@
+# Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
+# Con «qué» = una de las cuentas de compara.py (cifras, avisos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
+10-strings.md | texto | «murciélago» → «education» (también tiene las cinco vocales, una de cada). Las tildes se explican con «café».
+10-strings.md | texto | «Anita lava la tina» → «Never odd or even», otro palíndromo. «hola mundo» (10 letras) → «good night» (10).
+13-exceptions.md | texto | "3,5": se explica que la coma decimal es lo habitual en gran parte de Europa.
+19-strings-in-depth.md | texto | "ñu" < "oso" → "piñata" < "pizza"; "casa"/"cama" → "cast"/"camp"; "año" → "piñata". Mismos puntos de código que el original.
+19-strings-in-depth.md | texto | es_codigo_postal → is_zip_code: en los dos países son 5 dígitos.
+20-testing-and-debugging.md | texto | Ejercicio 1 c: el original dice que 3.14 * r * 2 es la fórmula del perímetro «mal escrita», pero está bien escrita; en inglés, solo «la del perímetro».
+21-how-python-works.md | texto | Ejercicio 2 c: `total@` → `total$`. En Python `@` existe (es un operador), así que `total@ = 5` es un error de sintaxis; con `$` sí es léxico.
+27-csv-math-random.md | cifras | Ejercicio 1: notas.csv es el del apartado 2, no el del 1 (errata del original).
+27-csv-math-random.md | texto | El separador `;` se explica como lo que llega de Europa, donde la coma marca los decimales.

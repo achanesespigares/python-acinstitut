@@ -5,7 +5,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
 |---|---|---|---|---|---|
-| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | en marcha | Hechos: capítulos 00 a 22, laboratorio y visualizador. Faltan 23 a 27, curso, cobertura, simulacros, bancos de preguntas, Mirar y ver, cuadernos, diapositivas y PDF |
+| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | en marcha | Hechos: capítulos 00 a 27, laboratorio y visualizador. Faltan curso, cobertura, simulacros, bancos de preguntas, Mirar y ver, cuadernos, diapositivas y PDF |
 | 2 | R | r-acinstitut | how your code thinks | pendiente | |
 | 3 | SQL | sql-acinstitut | how your code thinks | pendiente | |
 | 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |

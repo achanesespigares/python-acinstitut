@@ -29,6 +29,7 @@ def huella(t):
     r["filas de tabla"] = len(re.findall(r"^\s*\|", prosa, re.M))
     r["elementos de lista"] = len(re.findall(r"^\s*(?:[-*]|\d+\.) ", prosa, re.M))
     sin = re.sub(r"\]\([^)]*\)|https?://\S+", " ", prosa)
+    sin = re.sub(r"(?<=\d)[\u00a0\u202f\u2009 ](?=\d{3}(?!\d))", ".", sin)        # 10 000 en español = 10,000 en inglés
     cifras = Counter(x.replace(",", ".").rstrip(".") for x in re.findall(r"\d+(?:[.,]\d+)*", sin))
     return r, cifras
 
