@@ -58,6 +58,14 @@ jobs:
         run: |
           mkdir -p _build/html/mirar-y-ver
           python3 mirar-y-ver/fuente/construir.py _build/html/mirar-y-ver/index.html
+      - name: Edición en inglés, en /en
+        # Un solo código: en/construye.py genera los visualizadores en inglés, vuelve a grabar los
+        # programas y construye la web con la dirección /en.
+        run: |
+          python3 en/compara.py --completo
+          python3 en/construye.py --web
+          cp -r en/_obra/_build/html _build/html/en
+          cp -r _build/html/pyodide _build/html/en/pyodide
       - name: Mapa del sitio y robots.txt con la dirección real
         # MyST deja «http://pre.render» como dirección provisional; aquí se pone la de verdad y se
         # añade «Mirar y ver», que se construye aparte.

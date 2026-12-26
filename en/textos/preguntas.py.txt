@@ -1,0 +1,15 @@
+# herramientas/preguntas.py
+"Así se ejecuta", "etiqueta": "paso a paso"⟹"How it runs", "etiqueta": "step by step"
+Avanza paso a paso y comprueba en qué momento se decide la respuesta.⟹Go step by step and see at what moment the answer is decided.
+(RAIZ / "capitulos").glob⟹(RAIZ / "chapters").glob
+=la respuesta correcta no es una opción
+=no tiene explicación
+=se pide comprobarla
+=debería imprimir
+=otra opción también
+=debería lanzar
+=simulacro con el banco entero
+=¡Ojo! hay preguntas
+=preguntas · por sección
+=: la sección
+"programa.py", "exec"⟹"program.py", "exec"

@@ -1,0 +1,14 @@
+# herramientas/trazar.py
+f"función {f.__name__}⟹f"function {f.__name__}
+· recuerda {recuerda}⟹· remembers {recuerda}
+f"generador {v.__name__}" + (" (agotado)"⟹f"generator {v.__name__}" + (" (exhausted)"
+f"fichero '{nombre}' " + ("(cerrado)" if v.closed else f"abierto en modo⟹f"file '{nombre}' " + ("(closed)" if v.closed else f"open in mode
+nº{v['__obj__']}⟹#{v['__obj__']}
+"input() no tiene más respuestas. Escríbelas en el recuadro "⟹"input() has no more answers. Write them in the box "
+"«Si tu programa usa input()», una por línea."⟹"“If your program uses input()”, one per line."
+El programa se ha detenido al llegar a {LIMITE} pasos. ⟹The program was stopped after {LIMITE} steps. 
+"¿Hay un bucle que no termina nunca?"⟹"Is there a loop that never ends?"
+"Sí" if cond["valor"]⟹"Yes" if cond["valor"]
+=hay un visualizador sin celda de código antes.
+=(sin título)
+ARCHIVO = "programa.py"⟹ARCHIVO = "program.py"

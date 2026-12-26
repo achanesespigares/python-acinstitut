@@ -1,0 +1,15 @@
+# widgets/diagrama.js
+termina la función⟹the function ends
+sale del bucle⟹leaves the loop
+vuelve al bucle⟹back to the loop
+lanza el error⟹raises the error
+otra vuelta⟹another pass
+si hay error⟹if there is an error
+aria-label="Diagrama de flujo: ⟹aria-label="Flowchart: 
+No se puede dibujar el diagrama: ⟹The flowchart cannot be drawn: 
+'Función '⟹'Function '
+fin · devuelve None⟹end · returns None
+a la salida⟹to the exit
+'Sí', id, 'si'⟹'Yes', id, 'si'
+['siguiente', 'terminado'] : ['Sí', 'No']⟹['next', 'done'] : ['Yes', 'No']
+'Programa', D.main, {t:'Inicio'}, {t:'Fin', a:0}⟹'Program', D.main, {t:'Start'}, {t:'End', a:0}

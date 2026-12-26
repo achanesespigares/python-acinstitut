@@ -1,0 +1,2 @@
+# herramientas/diagrama.py
+'SyntaxError en la línea %s: %s'⟹'SyntaxError on line %s: %s'
