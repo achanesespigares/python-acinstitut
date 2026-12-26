@@ -45,7 +45,7 @@ Todas las celdas se pueden ejecutar aquí mismo, sin instalar nada: Python funci
 :::{note} Dos volúmenes
 **Volumen 1 · El lenguaje.** Es este libro: Python desde cero, hasta el PCEP y el PCAP.
 
-**Volumen 2 · Las librerías.** Se está escribiendo. Empieza donde acaba este: tablas con pandas, cálculo con NumPy, gráficos y archivos de Excel.
+**[Volumen 2 · Las librerías](https://librerias.antonychanes.com).** Empieza donde acaba este: tablas con pandas, cálculo con NumPy, gráficos, archivos de Excel y dos trabajos completos.
 :::
 
 :::{note} Licencia
