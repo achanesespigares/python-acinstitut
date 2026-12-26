@@ -1,0 +1,161 @@
+# herramientas/cobertura.py
+=del |pop
+CAP = RAIZ / "capitulos"⟹CAP = RAIZ / "chapters"
+simulacro-pcep.md⟹mock-exam-pcep.md
+simulacro-pcap.md⟹mock-exam-pcap.md
+"cobertura.md"⟹"coverage.md"
+Fundamentos de programación y de Python⟹Programming and Python fundamentals
+Cómo es un lenguaje y cómo se ejecuta: léxico, sintaxis, semántica, errores, intérprete y compilador⟹What a language is like and how it runs: lexis, syntax, semantics, errors, interpreter and compiler
+["léxico", "sintaxis", "semántica", "intérprete", "compilador"]⟹["lexical", "syntax", "semantic", "interpreter", "compiler"]
+Reglas de estructura: palabras reservadas, expresiones e instrucciones, sangría, comentarios⟹Rules of structure: keywords, expressions and statements, indentation, comments
+["palabras reservadas", "instrucción", "sangría", "comentario"]⟹["keywords", "statement", "indentation", "comment"]
+Literales int, float, str y bool, y los límites de la coma flotante⟹int, float, str and bool literals, and the limits of floating point
+Variables e identificadores, con las reglas de nombres y la guía PEP 8⟹Variables and identifiers, with the naming rules and the PEP 8 guide
+["identificador", "PEP 8"]⟹["identifier", "PEP 8"]
+Operadores numéricos, de cadenas, de asignación, lógicos y de comparación, y su prioridad⟹Numeric, string, assignment, logical and comparison operators, and their precedence
+"prioridad"⟹"precedence"
+Entrada y salida por consola con print() e input(), y conversión de tipos⟹Console input and output with print() and input(), and type conversion
+Control del flujo: condicionales y bucles⟹Control flow: conditionals and loops
+"if e if-else"⟹"`if` and if-else"
+Cadenas if-elif-else y el orden de las ramas⟹if-elif-else chains and the order of the branches
+["elif", "orden"]⟹["elif", "order"]
+Condiciones compuestas y anidadas⟹Compound and nested conditions
+"anidad"⟹"nested"
+while, valores centinela, bucles infinitos y el operador morsa⟹`while`, sentinel values, infinite loops and the walrus operator
+"centinela"⟹"sentinel"
+for y el recorrido de iterables con in⟹`for` and going through iterables with `in`
+range() con inicio, fin y paso⟹range() with start, stop and step
+Bucles anidados y estructuras combinadas⟹Nested loops and combined structures
+break, continue y pass⟹break, continue and `pass`
+Colecciones: listas, tuplas, conjuntos, diccionarios y cadenas⟹Collections: lists, tuples, sets, dictionaries and strings
+Crear listas, índices positivos y negativos, rebanadas y copias⟹Creating lists, positive and negative indexes, slices and copies
+"rebanad", "copia"⟹"slic", "copy|copies"
+Modificar, buscar, ordenar y recorrer listas; in y len()⟹Changing, searching, sorting and going through lists; `in` and len()
+Listas multidimensionales⟹Multidimensional lists
+Tuplas: inmutabilidad, anidamiento y diferencias con las listas⟹Tuples: immutability, nesting and differences from lists
+["tupla", "TypeError"]⟹["tuple", "TypeError"]
+Conjuntos: crear, añadir, quitar y pertenencia⟹Sets: creating, adding, removing and membership
+Diccionarios: acceso, cambios, borrado y recorrido con keys(), values() e items()⟹Dictionaries: access, changes, deletion and going through them with keys(), values() and items()
+Construir cadenas: comillas, escapes, multilínea, índices, rebanadas e inmutabilidad⟹Building strings: quotes, escapes, multiline strings, indexes, slices and immutability
+"inmutab"⟹"immutab"
+Transformar cadenas: mayúsculas, find(), split(), join(), strip(), replace()⟹Transforming strings: upper and lower case, find(), split(), join(), strip(), replace()
+Dar formato: f-strings, format() y el operador %⟹Formatting: f-strings, format() and the % operator
+Funciones y excepciones⟹Functions and exceptions
+Definir y llamar funciones propias⟹Defining and calling your own functions
+Valores devueltos, None y devolver varios valores⟹Return values, None and returning several values
+Parámetros, argumentos, valores por defecto y argumentos con nombre⟹Parameters, arguments, default values and keyword arguments
+["por defecto", "con nombre"]⟹["default", "keyword argument"]
+*args y **kwargs⟹*args and **kwargs
+Ámbito local y global, nombres que se tapan y la instrucción `global`⟹Local and global scope, names that shadow others and the `global` statement
+"sombre"⟹"shadow"
+Excepciones básicas de Python y cuándo saltan⟹Python's basic exceptions and when they are raised
+Atender excepciones con try y except⟹Handling exceptions with try and except
+Ficheros e importación de módulos⟹Files and importing modules
+Ficheros de texto: modos `r`, `w` y `a`, y la instrucción with⟹Text files: the `r`, `w` and `a` modes, and the `with` statement
+Ficheros CSV con el módulo csv: reader() y writer()⟹CSV files with the csv module: reader() and writer()
+Importar y usar módulos⟹Importing and using modules
+El módulo math: ceil(), floor(), trunc(), sqrt()⟹The `math` module: ceil(), floor(), trunc(), sqrt()
+El módulo random: random(), seed(), choice(), sample()⟹The `random` module: random(), seed(), choice(), sample()
+Módulos y paquetes⟹Modules and packages
+Formas de import, alias, import *, nombres cualificados y nombres que chocan⟹Forms of `import`, aliases, import *, qualified names and names that clash
+r"import \*", "tapa"⟹r"import \*", "hides"
+dir(), la ruta de búsqueda sys.path y los fallos al importar⟹dir(), the sys.path search path and what goes wrong when importing
+Módulos propios, if __name__ == \"__main__\", __pycache__ e importaciones circulares⟹Modules of your own, if __name__ == \"__main__\", __pycache__ and circular imports
+Paquetes y subpaquetes, el papel de __init__.py y los errores al importarlos⟹Packages and subpackages, the role of __init__.py and the errors when importing them
+"subpaquete"⟹"subpackage"
+PyPI, pip y requirements.txt⟹PyPI, pip and requirements.txt
+"Excepciones", 5⟹"Exceptions", 5
+Orden de los except, varios tipos a la vez, el objeto excepción y qué rama atiende⟹The order of the except clauses, several types at once, the exception object and which branch handles it
+"as e", "orden"⟹"as e", "order"
+else y finally con try y except⟹`else` and finally with try and except
+La jerarquía de excepciones, BaseException frente a Exception, y args⟹The exception hierarchy, BaseException versus Exception, and args
+"jerarqu"⟹"hierarch"
+Lanzar excepciones, volver a lanzarlas y cómo se propagan entre funciones⟹Raising exceptions, raising them again and how they propagate between functions
+"vuelve a lanzar", "propaga|sube"⟹r"raises\W+the same exception\W+again", "propagat"
+Definir, lanzar y organizar excepciones propias⟹Defining, raising and organizing exceptions of your own
+"Cadenas", 4⟹"Strings", 4
+ASCII, Unicode, UTF-8, str frente a bytes, ord() y chr()⟹ASCII, Unicode, UTF-8, str versus bytes, ord() and chr()
+Inmutabilidad, cadenas nuevas, igualdad y orden entre cadenas⟹Immutability, new strings, and equality and order between strings
+Los métodos is…() y cómo combinarlos⟹The is…() methods and how to combine them
+Buscar: index, find, rindex, rfind, count, startswith, endswith y sorted()⟹Searching: `index`, `find`, rindex, rfind, `count`, startswith, endswith and sorted()
+Programación orientada a objetos⟹Object-oriented programming
+Los cuatro pilares: abstracción, encapsulación, herencia y polimorfismo⟹The four pillars: abstraction, encapsulation, inheritance and polymorphism
+["bstracci", "ncapsula", "herencia", "polimorf"]⟹["bstraction", "ncapsula", "inheritance", "polymorph"]
+Clases, objetos, atributos, métodos y cómo se relacionan⟹Classes, objects, attributes, methods and how they relate to each other
+"atributo", "método"⟹"attribute", "method"
+Variables de clase y de instancia, y atributos que se tapan⟹Class and instance variables, and attributes that hide others
+["atributos? de clase", "instancia"]⟹["class attributes?", "instance"]
+__dict__ y la desfiguración de nombres⟹__dict__ and name mangling
+Métodos de instancia, self, argumentos y __str__()⟹Instance methods, self, arguments and __str__()
+hasattr(), getattr() y la búsqueda de atributos por la jerarquía⟹hasattr(), getattr() and how attributes are looked up along the hierarchy
+Los metadatos de una clase: __name__, __module__ y __bases__⟹A class's metadata: __name__, __module__ and __bases__
+Herencia simple, sobrescribir métodos y super()⟹Single inheritance, overriding methods and super()
+"sobrescri"⟹"overrid"
+Herencia múltiple, el MRO, el rombo y super() cooperativo⟹Multiple inheritance, the MRO, the diamond and cooperative super()
+"rombo|diamante"⟹"diamond"
+isinstance(), is frente a ==, y polimorfismo⟹isinstance(), `is` versus ==, and polymorphism
+r"\bis\b", "polimorf"⟹r"\bis\b", "polymorph"
+__init__(), atributos, valores por defecto y super().__init__()⟹__init__(), attributes, default values and super().__init__()
+Argumentos con nombre, validar con excepciones y valores por defecto mutables⟹Keyword arguments, validating with exceptions and mutable default values
+Construcciones avanzadas y entrada y salida⟹Advanced constructs and input and output
+Comprensiones de lista, conjunto y diccionario, con filtros y expresiones condicionales⟹List, set and dictionary comprehensions, with filters and conditional expressions
+Comprensiones anidadas, orden de los for y aplanar listas⟹Nested comprehensions, the order of the `for` clauses and flattening lists
+"aplan"⟹"flatten"
+match-case y sus diferencias con if-elif-else⟹match-case and how it differs from if-elif-else
+El else de while y de for, y cuándo se ejecuta⟹The `else` of `while` and `for`, and when it runs
+Funciones lambda y cuándo es mejor una función con nombre⟹lambda functions and when a named function is better
+map() y filter() como iteradores, y convertir su resultado⟹map() and filter() as iterators, and converting their result
+Cierres, funciones que devuelven funciones y fábricas⟹Closures, functions that return functions and factories
+["cierre", "f[áa]brica"]⟹["closure", "functions that make functions"]
+Flujos estándar (sys.stdin, sys.stdout, sys.stderr), modo texto y binario, modos de apertura⟹Standard streams (sys.stdin, sys.stdout, sys.stderr), text and binary mode, open modes
+"binari"⟹"binary"
+Ficheros con with, leer y escribir, bytearray y excepciones de ficheros⟹Files using `with`, reading and writing, bytearray and file exceptions
+pathlib: rutas, recorrer carpetas y leer y escribir texto y bytes⟹pathlib: paths, going through folders and reading and writing text and bytes
+Pruebas, depuración, trabajo en equipo e IA⟹Testing, debugging, teamwork and AI
+Pruebas unitarias, casos de prueba, assert, aislamiento y regresiones⟹Unit tests, test cases, assert, isolation and regressions
+"aislad", "regres"⟹"isolated", "regress"
+Errores de sintaxis, de ejecución y de lógica; leer tracebacks y comprobar arreglos⟹Syntax, runtime and logic errors; reading tracebacks and checking fixes
+["sintaxis", "ejecución", "lógica", "traceback"]⟹["syntax", "runtime", "logic", "traceback"]
+Repositorios compartidos, ramas, commits, pull requests y conflictos⟹Shared repositories, branches, commits, pull requests and conflicts
+["rama", "commit", "pull request", "conflicto"]⟹["branch", "commit", "pull request", "conflict"]
+Issues, documentación, revisiones de código, pruebas automáticas e integración continua⟹Issues, documentation, code reviews, automated tests and continuous integration
+["issue", "revisi", "integración continua"]⟹["issue", "review", "continuous integration"]
+Pedir a la IA con contexto y restricciones, y evaluar y afinar lo que devuelve⟹Asking an AI with context and constraints, and evaluating and refining what it returns
+["requisitos", "contexto", "restricciones"]⟹["requirements", "context", "constraints"]
+Revisión humana, probar el código de la IA, verificar referencias, proteger datos y responsabilidad⟹Human review, testing the AI's code, checking references, protecting data and responsibility
+["responsable", "pruébalo", "existen de verdad", "contraseñas|datos personales"]⟹["responsible", "test it", "really exist", "passwords|personal data"]
+# en inglés, «for», «in», «is» o «with» son también palabras corrientes: el código va marcado a mano
+PALABRAS = ["import", "try", "except", "else", "finally", "with", "while", "for", "in", "is", "if", "None", "break",⟹PALABRAS = ["try", "except", "finally", "None", "break",
+"continue", "pass", "lambda",⟹"continue", "lambda",
+"math", "random", "int",⟹"int",
+"args", "index", "find", "rindex", "rfind", "count",⟹"args", "rindex", "rfind",
+# la página
+'title: El temario oficial, objetivo a objetivo'⟹'title: The official syllabus, objective by objective'
+'subtitle: Dónde cubre este libro cada punto del PCEP y del PCAP', '---'⟹'subtitle: Where this book covers each point of the PCEP and the PCAP', 'description: "The official syllabus, objective by objective: where this book covers each point of the PCEP and the PCAP."', '---'
+El Python Institute publica el temario de cada examen como una lista de **objetivos** numerados. ⟹The Python Institute publishes the syllabus of each exam as a list of numbered **objectives**. 
+Esta página los recorre todos, resumidos en castellano, y dice en qué capítulos del libro se trabaja cada uno.⟹This page goes through all of them, in summary, and says in which chapters of the book each one is worked on.
+Los temarios son los de la **versión 1.5**, revisada por el Python Institute el **2 de noviembre de 2026**. ⟹The syllabuses are those of **version 1.5**, revised by the Python Institute on **November 2, 2026**. 
+El texto oficial completo, en inglés, está en ⟹The complete official text is in 
+[el temario del PCEP]⟹[the PCEP syllabus]
+ y [el temario del PCAP]⟹ and [the PCAP syllabus]
+:::{note} Cómo se comprueba⟹:::{note} How it is checked
+La página la escribe el script `herramientas/cobertura.py`. Para cada objetivo, ⟹The page is written by the script `herramientas/cobertura.py`. For each objective, 
+busca en los capítulos indicados los términos que ese objetivo exige: ✓ si están todos, ◐ si falta alguno ⟹it looks in the chapters given for the terms that the objective requires: ✓ if they are all there, ◐ if one is missing 
+(y dice cuál) y ✗ si no hay ninguno. Si un capítulo cambia, se vuelve a ejecutar y la página se pone al día sola.⟹(and it says which) and ✗ if there are none. If a chapter changes, it is run again and the page updates itself.
+ preguntas en {ex["minutos"]} minutos; se aprueba con el {ex["aprobado"]} %. ⟹ questions in {ex["minutos"]} minutes; the passing score is {ex["aprobado"]}%. 
+Puedes practicarlo entero en el [simulacro]⟹You can practice the whole of it in the [mock exam]
+.replace(".", ",")⟹
+{peso_txt} % | {ok} de ⟹{peso_txt}% | {ok} of 
+### Sección {num}⟹### Section {num}
+{items} preguntas del examen ({peso_txt} %) · {banco.get(num, 0)} preguntas en el banco del libro⟹{items} questions in the exam ({peso_txt}%) · {banco.get(num, 0)} questions in the question bank
+| Objetivo | Qué pide | Dónde está en el libro | |⟹| Objective | What it asks for | Where it is in the book | |
+{estado} falta: ⟹{estado} missing: 
+{total_ok} de {total} objetivos cubiertos⟹{total_ok} of {total} objectives covered
+| Sección | Preguntas del examen | Peso | Objetivos cubiertos | Preguntas en el banco |⟹| Section | Questions in the exam | Weight | Objectives covered | Questions in the bank |
+## De un vistazo⟹## At a glance
+## Lo que no entra en el libro⟹## What the book leaves out
+Nada del temario oficial se queda fuera: todos los objetivos tienen al menos un capítulo. ⟹Nothing in the official syllabus is left out: every objective has at least one chapter. 
+Lo que el libro **añade** por su cuenta, porque ayuda a entender, es la parte de pensar antes de programar ⟹What the book **adds** of its own, because it helps you understand, is the part about thinking before programming 
+(especificación, algoritmo y trazas), los generadores y el laboratorio.⟹(specification, algorithm and traces), generators and the lab.
+estado, "falta:"⟹estado, "missing:"
+print("escrito capitulos/cobertura.md")⟹print("written chapters/coverage.md")

@@ -12,3 +12,4 @@
 course-module-1.md | texto | Tarea 12: otro texto con las mismas frecuencias (the 4, eats 3). Sesión 11: «Programar» → «Programmer» (también tres erres).
 course-project-1.md | texto | Los datos de partida van sin la línea de Fran: con ella (como en el original) la sesión de prueba del texto no puede salir, porque Fran ya estaría en la lista. Y «el menú es el único sitio con input» → «el menú y ask_grade».
 preguntas/pcap.py | texto | P19-3 con «piñata» (6 caracteres, 7 bytes) y P19-6 con otra frase (11 16 3), porque dependen de palabras españolas.
+coverage.md | cifras | en español el objetivo 3.4.1 sale ✓ porque la prueba «del » encuentra la palabra española; el capítulo 11 no enseña a borrar una clave (del, pop) y en inglés sale ◐
