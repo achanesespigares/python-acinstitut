@@ -2,6 +2,7 @@
 
 Dos libros al día, del 27 de diciembre de 2026 al 3 de enero de 2027. Uno por ejecución (0:34 y 11:34, hora de Madrid).
 Si la ejecución no puede adjuntar repositorios (`add_repo`), se hace el primer libro pendiente cuyo repositorio sí esté adjunto, y se le dice a Tony cuáles faltan.
+Una ejecución programada no puede añadir repositorios: solo ve los que tenía el chat donde se creó la tarea. Para los que falten, Tony crea la tarea de nuevo en un chat con los 16 añadidos.
 Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (completo y comprobado, en la rama `en`) · `publicado`.
 
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
