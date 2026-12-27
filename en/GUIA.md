@@ -150,4 +150,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   Si cambia el grabador, se vuelve a grabar en una copia y solo se guardan las trazas que cambian por eso.
 - Probar también cada enlace a la propia web (descargas, CSV, zip) en la web publicada. `construye.py --web` de R se para si un capítulo enlaza una
   descarga que no está; copiar esa comprobación a los libros con descargas.
+- La consola de cada visualizador tiene que decir lo mismo que el lenguaje al ejecutar el programa sin grabador. En R lo comprueba
+  `en/comprobaciones/consola.R` (encontró una salida de más en el original); hacer lo mismo en cada libro antes de publicar, también con
+  programas de laboratorio que no salen en los capítulos: funciones que acaban imprimiendo, argumentos que faltan, errores atrapados.
 - No se crean versiones, etiquetas ni DOI.
