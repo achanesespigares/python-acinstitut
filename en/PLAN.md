@@ -8,7 +8,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
 |---|---|---|---|---|---|
 | 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | publicado | 27·XII·2026, en https://python.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px); el español, idéntico. Falta verlo en Safari y Firefox, que no se pueden instalar en la nube |
-| 2 | R | r-acinstitut | how your code thinks | pendiente | 27·XII·2026, 11:34: la ejecución no tenía `add_repo` ni este repositorio adjunto; se pasa al primero pendiente que sí lo está (TypeScript) |
+| 2 | R | r-acinstitut | how your code thinks | en marcha | 27·XII·2026, ejecución de las 16:50: empezado (repositorio adjunto y con permiso) |
 | 3 | SQL | sql-acinstitut | how your code thinks | pendiente | |
 | 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |
 | 5 | Julia | julia-acinstitut | how your code thinks | pendiente | |
