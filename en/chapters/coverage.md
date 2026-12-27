@@ -78,7 +78,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 | **3.1.3** | Multidimensional lists | [Lists in depth](22-lists-in-depth.md) | ✓ |
 | **3.2.1** | Tuples: immutability, nesting and differences from lists | [Tuples and sets](23-tuples-and-sets.md) | ✓ |
 | **3.3.1** | Sets: creating, adding, removing and membership | [Tuples and sets](23-tuples-and-sets.md) | ✓ |
-| **3.4.1** | Dictionaries: access, changes, deletion and going through them with `keys()`, `values()` and `items()` | [Dictionaries](11-dictionaries.md) | ◐ missing: `del |pop\(` |
+| **3.4.1** | Dictionaries: access, changes, deletion and going through them with `keys()`, `values()` and `items()` | [Dictionaries](11-dictionaries.md) | ◐ missing: `\bdel\b` |
 | **3.5.1** | Building strings: quotes, escapes, multiline strings, indexes, slices and immutability | [Strings](10-strings.md) · [Strings and formatting](26-strings-and-formatting.md) | ✓ |
 | **3.5.2** | Transforming strings: upper and lower case, `find()`, `split()`, `join()`, `strip()`, `replace()` | [Strings](10-strings.md) · [Strings in depth](19-strings-in-depth.md) · [Strings and formatting](26-strings-and-formatting.md) | ✓ |
 | **3.5.3** | Formatting: f-strings, `format()` and the `%` operator | [Strings and formatting](26-strings-and-formatting.md) | ✓ |

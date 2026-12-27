@@ -37,31 +37,73 @@ def tabla(ruta):
 
 
 def textos_js(s):
-    """Los literales de un .js/.mjs, sin los comentarios ni las expresiones regulares."""
-    i, n, previo = 0, len(s), ""
-    while i < n:
-        c = s[i]
-        if s.startswith("//", i):
-            i = s.find("\n", i) if "\n" in s[i:] else n
-        elif s.startswith("/*", i):
-            i = s.find("*/", i) + 2
-        elif c == "/" and (previo in "=(,:[!&|?{};\n" or not previo):
-            j, clase = i + 1, False
-            while s[j] != "/" or clase:
-                if s[j] == "\\": j += 1
-                elif s[j] == "[": clase = True
-                elif s[j] == "]": clase = False
-                j += 1
-            i, previo = j + 1, "/"
-        elif c in "\"'`":
-            j = i + 1
-            while s[j] != c:
-                j += 2 if s[j] == "\\" else 1
-            yield s.count("\n", 0, i) + 1, s[i + 1:j]
-            i, previo = j + 1, c
-        else:
-            if not c.isspace(): previo = c
-            i += 1
+    """Los literales de un .js/.mjs, sin los comentarios ni las expresiones regulares. En una plantilla `…${código}…`
+    se leen por separado sus trozos de texto y las cadenas que haya dentro del código."""
+    salida = []
+
+    def código(i, cierre):                                           # lee hasta la llave que cierra un ${…}, o hasta el final
+        n, previo, llaves = len(s), "", 0
+        while i < n:
+            c = s[i]
+            if s.startswith("//", i):
+                i = s.find("\n", i) if "\n" in s[i:] else n
+            elif s.startswith("/*", i):
+                i = s.find("*/", i) + 2
+            elif c == "/" and (previo in "=(,:[!&|?{};>\n" or not previo):
+                j, clase = i + 1, False
+                while s[j] != "/" or clase:
+                    if s[j] == "\\": j += 1
+                    elif s[j] == "[": clase = True
+                    elif s[j] == "]": clase = False
+                    j += 1
+                i, previo = j + 1, "/"
+            elif c in "\"'":
+                j = i + 1
+                while s[j] != c:
+                    j += 2 if s[j] == "\\" else 1
+                salida.append((s.count("\n", 0, i) + 1, s[i + 1:j]))
+                i, previo = j + 1, c
+            elif c == "`":
+                i, previo = plantilla(i), c
+            else:
+                if cierre and c == "}" and not llaves:
+                    return i + 1
+                llaves += (c == "{") - (c == "}")
+                if not c.isspace(): previo = c
+                i += 1
+        return i
+
+    def plantilla(i):
+        trozos, línea, j = [], s.count("\n", 0, i) + 1, i + 1
+        while s[j] != "`":
+            if s[j] == "\\":
+                trozos.append(s[j:j + 2]); j += 2
+            elif s.startswith("${", j):
+                trozos.append("${}"); j = código(j + 2, True)
+            else:
+                trozos.append(s[j]); j += 1
+        salida.append((línea, "".join(trozos)))
+        return j + 1
+
+    código(0, False)
+    return salida
+
+
+def textos_html(s):
+    """Los textos y los atributos que se leen de una página, y los literales de sus <script>."""
+    def en_blanco(m):                                                # se quita sin mover el número de línea
+        return re.sub(r"[^\n]", " ", m.group())
+    fuera = re.sub(r"<style.*?</style>|<!--.*?-->", en_blanco, s, flags=re.S)
+    for m in re.finditer(r"<script[^>]*>(.*?)</script>", fuera, re.S):
+        antes = s.count("\n", 0, m.start(1))
+        for n, t in textos_js(m[1]):
+            yield antes + n, t
+    fuera = re.sub(r"<script.*?</script>", en_blanco, fuera, flags=re.S)
+    for m in re.finditer(r'\b(?:aria-label|title|alt|placeholder|content)="([^"]*)"', fuera):
+        yield s.count("\n", 0, m.start()) + 1, m[1]
+    for m in re.finditer(r">([^<>]+)<", fuera):
+        if m[1].strip():
+            yield s.count("\n", 0, m.start(1)) + 1, m[1]
 
 
 def textos_py(s):
@@ -98,7 +140,7 @@ def traduce(origen, tab, destino):
         marcas[k] = en
         s = s.replace(es, k)
     s = re.sub(r"\x00\d+\x01", lambda m: marcas[m.group()], s)
-    lee = textos_py if str(origen).endswith(".py") else textos_js
+    lee = {".py": textos_py, ".html": textos_html}.get(Path(origen).suffix, textos_js)
     for n, t in lee(s):
         if parece_español(t) and not any(d in t for d in dejados):
             fallos.append(f"{origen} (línea {n} del resultado): sin traducir: {' '.join(t.split())[:140]}")

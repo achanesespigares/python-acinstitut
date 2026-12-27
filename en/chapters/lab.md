@@ -33,7 +33,7 @@ In the rest of the book, the viewers show programs that are already written. Her
 
 ## The full lab
 
-This lab has a sibling: [“Mirar y ver · how your code thinks”](https://python.antonychanes.com/mirar-y-ver/). It is organized into eight areas (Variables, Decisions, Patterns, Functions, Collections, Algorithms, Physics and code, and Your code) and 22 stations. Each station has several versions of the same program, one of them with a typical trap, and an automatic check at the end.
+This lab has a sibling: [“Mirar y ver · how your code thinks”](https://python.antonychanes.com/en/mirar-y-ver/). It is organized into eight areas (Variables, Decisions, Patterns, Functions, Collections, Algorithms, Physics and code, and Your code) and 22 stations. Each station has several versions of the same program, one of them with a typical trap, and an automatic check at the end.
 
 Both run on the same Python, which the browser downloads only once, and they pass programs to each other:
 

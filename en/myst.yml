@@ -12,16 +12,69 @@ project:
   github: https://github.com/achanesespigares/python-acinstitut
   jupyter:
     lite: true
-  exclude: [herramientas/**, preguntas/**]
+  exclude: [herramientas/**, preguntas/**, mirar-y-ver/**]
   toc:
     - file: index.md
+    - file: chapters/00-how-to-read.md
     - file: chapters/lab.md
+    - title: Block 0 · Thinking before programming
+      children:
+        - file: chapters/01-specification.md
+        - file: chapters/02-algorithm.md
+        - file: chapters/03-traces.md
+    - title: Block 1 · Storing and deciding
+      children:
+        - file: chapters/04-variables-assignment.md
+        - file: chapters/05-data-types.md
+        - file: chapters/06-conditionals.md
     - title: Block 2 · Repeating
       children:
         - file: chapters/07-loops.md
+        - file: chapters/08-going-through-lists.md
+    - title: Block 3 · Organizing
+      children:
+        - file: chapters/09-functions.md
+        - file: chapters/10-strings.md
+        - file: chapters/11-dictionaries.md
+    - title: Block 3+ · The whole PCEP
+      children:
+        - file: chapters/21-how-python-works.md
+        - file: chapters/22-lists-in-depth.md
+        - file: chapters/23-tuples-and-sets.md
+        - file: chapters/24-functions-in-depth.md
+        - file: chapters/25-loops-in-depth.md
+        - file: chapters/26-strings-and-formatting.md
+        - file: chapters/27-csv-math-random.md
+    - title: Block 4 · Towards the PCAP
+      children:
+        - file: chapters/12-modules.md
+        - file: chapters/13-exceptions.md
+        - file: chapters/14-classes.md
+    - title: Block 5 · PCAP in depth
+      children:
+        - file: chapters/15-comprehensions.md
+        - file: chapters/16-functions-as-values.md
+        - file: chapters/17-files.md
+        - file: chapters/18-classes-in-depth.md
+        - file: chapters/19-strings-in-depth.md
+        - file: chapters/20-testing-and-debugging.md
+    - title: Practicing for the exam
+      children:
+        - file: chapters/coverage.md
+        - file: chapters/mock-exam-pcep.md
+        - file: chapters/mock-exam-pcap.md
+    - title: The course in 30 sessions
+      children:
+        - file: chapters/course-map.md
+        - file: chapters/course-module-1.md
+        - file: chapters/course-module-2.md
+        - file: chapters/course-project-1.md
+        - file: chapters/course-project-2.md
 site:
   template: book-theme
   nav:
+    - title: Español
+      url: https://python.antonychanes.com
     - title: antonychanes.com
       url: https://antonychanes.com
   options:

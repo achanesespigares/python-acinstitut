@@ -1,0 +1,6 @@
+# mirar-y-ver/fuente/tracer.py
+input() se ha quedado sin entradas: escríbelas en la caja «Entradas», una por línea⟹input() has run out of inputs: write them in the “Inputs” box, one per line
+más de %d pasos: ¿bucle infinito?⟹more than %d steps: an infinite loop?
+más de 50 llamadas anidadas: ¿falta el caso base?⟹more than 50 nested calls: is the base case missing?
+'SyntaxError en la línea %s: %s'⟹'SyntaxError on line %s: %s'
+' en la línea %s' % ln⟹' on line %s' % ln

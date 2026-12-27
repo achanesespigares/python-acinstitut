@@ -1,5 +1,4 @@
 # herramientas/cobertura.py
-=del |pop
 CAP = RAIZ / "capitulos"⟹CAP = RAIZ / "chapters"
 simulacro-pcep.md⟹mock-exam-pcep.md
 simulacro-pcap.md⟹mock-exam-pcap.md
@@ -159,3 +158,4 @@ Lo que el libro **añade** por su cuenta, porque ayuda a entender, es la parte d
 (especificación, algoritmo y trazas), los generadores y el laboratorio.⟹(specification, algorithm and traces), generators and the lab.
 estado, "falta:"⟹estado, "missing:"
 print("escrito capitulos/cobertura.md")⟹print("written chapters/coverage.md")
+r"del |pop\("⟹r"\bdel\b"
