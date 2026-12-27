@@ -10,7 +10,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | publicado | 27·XII·2026, en https://python.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px); el español, idéntico. Falta verlo en Safari y Firefox, que no se pueden instalar en la nube |
 | 2 | R | r-acinstitut | how your code thinks | publicado | 27·XII·2026, en https://r.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px): 31 capítulos, portada, los visualizadores hasta el final, el laboratorio y las descargas. A la vez, con el sí de Tony, corregidos en el original los capítulos 1 a 4, 6, 7, 9 a 18, 20, 22 a 25 y 27 a 29, el grabador de trazas (avisos), la cabecera en tabletas, el mapa del sitio y el README del proyecto descargable. Sin volver a ejecutar aquí: Quarto, los tiempos del capítulo 23 y los ejemplos en Python y Julia. Falta verlo en Safari y Firefox |
 | 3 | SQL | sql-acinstitut | how your code thinks | en marcha | Empezado el 28·XII·2026 a las 0:35 en el chat del libro de R, a petición de Tony. Otra ejecución que lo vea así coge el siguiente |
-| 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |
+| 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | en marcha | Empezado el 28·XII·2026 a las 0:40 en la ejecución programada de las 0:34 |
 | 5 | Julia | julia-acinstitut | how your code thinks | pendiente | |
 | 6 | C | c-acinstitut | how your code thinks | pendiente | |
 | 7 | C++ | cpp-acinstitut | how your code thinks | pendiente | |
