@@ -48,6 +48,12 @@ Todas las celdas se pueden ejecutar aquí mismo, sin instalar nada: Python funci
 **[Volumen 2 · Las librerías](https://librerias.antonychanes.com).** Empieza donde acaba este: tablas con pandas, cálculo con NumPy, gráficos, archivos de Excel y dos trabajos completos.
 :::
 
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · Python · cómo piensa tu código. Volumen 1: El lenguaje* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25642500](https://zenodo.org/records/25642500)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25642499](https://zenodo.org/records/25642499), que lleva siempre a la última.
+:::
+
 :::{note} Licencia
 Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 :::
