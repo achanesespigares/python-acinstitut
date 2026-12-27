@@ -1,6 +1,7 @@
 # Mirar y ver en inglés · plan y estado
 
 Dos libros al día, del 27 de diciembre de 2026 al 3 de enero de 2027. Uno por ejecución (0:34 y 11:34, hora de Madrid).
+Si la ejecución no puede adjuntar repositorios (`add_repo`), se hace el primer libro pendiente cuyo repositorio sí esté adjunto, y se le dice a Tony cuáles faltan.
 Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (completo y comprobado, en la rama `en`) · `publicado`.
 
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
@@ -14,7 +15,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | 7 | C++ | cpp-acinstitut | how your code thinks | pendiente | |
 | 8 | Rust | rust-acinstitut | how your code thinks | pendiente | |
 | 9 | Go | go-acinstitut | how your code thinks | pendiente | |
-| 10 | TypeScript | typescript-acinstitut | how your code thinks | en marcha | Empezado el 27·XII·2026, 11:34. Los 24 capítulos, los programas y los visualizadores, traducidos y comprobados; falta la relectura |
+| 10 | TypeScript | typescript-acinstitut | how your code thinks | traducido | 27·XII·2026. Los 24 capítulos, los programas y los 135 visualizadores, comprobados y releídos por otro agente; recorrido en Chromium (1280 y 390 px). Sin ver en Safari y Firefox, ni el paso del workflow en GitHub. Falta el sí de Tony para publicarlo |
 | 11 | SageMath | sage-acinstitut | how your code thinks | pendiente | |
 | 12 | MATLAB | matlab-acinstitut | how your code thinks | pendiente | |
 | 13 | Lean 4 | lean-acinstitut | how your code thinks | pendiente | |

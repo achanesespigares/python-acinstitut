@@ -7,7 +7,8 @@ El modelo ya hecho es el volumen 1 de Python, completo, en esta misma carpeta: `
 
 **Un solo código, dos idiomas.** No se copia ni se retoca el código de un visualizador para hacerlo en inglés: sus frases van en
 `en/textos/<archivo>.txt` («español⟹inglés», con el trozo del código tal cual) y `traduce.py` genera el archivo. Se para si queda
-algo en español o si una frase de la tabla ya no está en el original. El texto en español no se toca nunca.
+algo en español o si una frase de la tabla ya no está en el original.
+Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la corta (`you are`). El texto en español no se toca nunca.
 
 ## Qué hay en la carpeta `en/` de cada libro
 
@@ -17,6 +18,7 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
 - `construye.py`: monta el libro en `en/_obra` (que va en `.gitignore`), vuelve a grabar los programas y, con `--web`, construye con `BASE_URL=/en`.
   Se adapta a cada libro: mira su README, su `herramientas/` y su `.github/workflows/publicar.yml`.
 - `parejas.txt` y `diferencias.txt` (ver `compara.py`). `estilo-en.css`: el retoque del menú para el enlace «Español»; vale tal cual para todos los libros.
+  La versión buena es la de `typescript-acinstitut`: coloca bien la cabecera entre 640 y 1279 px y en móviles de 360 px. Se copia de allí.
 - Lo que un programa del libro genera (la página del temario, los cuadernos de Colab, las diapositivas) no se traduce a mano: se traduce el
   generador con una tabla y `construye.py` lo escribe. Lo que tiene que verse desde GitHub o no se puede compilar al publicar se copia a `en/`
   (`notebooks/`, `slides/`, `downloads/`).
@@ -24,6 +26,10 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
   por `=` es un trozo que se deja como está: si la frase empieza así, se coge un poco más de código por delante.
 - Los programas de `programas/`, los datos y los archivos para descargar, también en inglés, dentro de `en/`.
 - En `.github/workflows/publicar.yml`, el paso «Edición en inglés, en /en», como en `python-acinstitut`.
+- Si el libro guarda grabado lo que contestó su lenguaje (`datos/`), el inglés guarda lo suyo en `en/datos/`: `construye.py --graba` lo vuelve a
+  grabar y `--web` solo lo lee. Así, publicar no depende de la versión que haya instalada ese día. Modelo: `typescript-acinstitut/en/construye.py`.
+- `comprobaciones/`: las de `typescript-acinstitut/en/comprobaciones/` se adaptan a cada libro (`datos.py`, lo grabado en los dos idiomas;
+  `visualizadores.py`, los datos de cada visualizador; `bloques.py`, los bloques de código; `afirmaciones.py`, lo que dicen los ejercicios).
 
 ## Cómo suena
 
@@ -31,6 +37,8 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
 - Usos de Estados Unidos, no británicos: `graded`, no `marked`; `toward`, no `towards`; `the other way around`, no `round`; `take an exam`, no `sit`; `second to last`, no `last but one`; `passing score`, no `pass mark`; `ATM`.
 - `data` va en singular (`the data comes`, `a piece of data`). «Un texto» de Python es `a string`; en general, `text`, sin artículo.
 - Una variable «vale» algo: `is`, `has the value`; no `is worth`.
+- «Al ejecutar» es `when the program runs` o `at runtime`; no `while running`. «Se aprende la función» es `the function is defined`; no `is learned`.
+- El sitio de una lista es su `position`, no su `place`. Apuntar es `write down`, no `note down`. Un impreso se `fills out`. Fiarse es `take it on faith`, no `on trust`. Un horario es un `schedule`, no un `timetable`.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -67,12 +75,22 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
 | puesto · variante · cajas y flechas (Mirar y ver) | station · version · boxes and arrows |
 | Volumen · Bloque · Hacia el PCAP · a fondo | Volume · Block · Toward the PCAP · in depth |
 | Ejecutar y ver · Pista · Memoria · Pantalla | Run and watch · Hint · Memory · Screen |
+| ficha (de tipos, que se tacha) · ficha (de un alumno) | tile · card |
+| unión · unión etiquetada · etiqueta (de una unión) | union · tagged union · tag |
+| estrechar un tipo · deducir un tipo · borrar los tipos | narrow · infer · erase |
+| hueco (de un genérico) · tipos que se calculan | blank · types that are computed |
+| frontera (por donde entran datos) · control en la frontera | boundary · check |
+| tarea y microtarea · bucle de eventos · promesa cumplida / rechazada | task and microtask · event loop · fulfilled / rejected promise |
+| estado · acción · evento (en una página) | state · action · event |
+| guardarropa (de un teatro) | coat check |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
 ## Los programas
 
 - Se traducen los nombres, los textos y los comentarios (`notas` → `grades`, `suma` → `total`), con las convenciones de cada lenguaje. Nunca un nombre que tape una función del lenguaje (`sum`, `list`, `max`).
+  Ni uno que ya exista donde se ejecuta: en JavaScript y TypeScript, `name`, `print`, `status`, `length`, `event`, `screen` son del navegador y un archivo suelto no compila (`nombre` → `firstName`).
+  Se ve compilando cada bloque tal cual, sin añadirle nada.
 - **Ningún resultado se escribe a mano.** Con los programas en inglés se vuelve a ejecutar el grabador del libro, y las cifras del texto se comprueban contra lo que sale.
 - Si aquí no se puede ejecutar un lenguaje (GPU, MATLAB…), se traduce solo lo que no cambia la salida y se apunta en `PLAN.md` qué ha quedado sin volver a ejecutar.
 - Los nombres de persona de los ejemplos se quedan. Los archivos de ejemplo se traducen con sus columnas.
