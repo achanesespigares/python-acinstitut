@@ -145,4 +145,9 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
 - Antes de publicar, mirar también la web en español de ese libro: que la cabecera no desborde entre 320 y 1440 px (los nombres largos no caben) y que
   `sitemap.xml` y `robots.txt` no lleven `http://pre.render` (paso «Mapa del sitio» del workflow). Se corrige solo si Tony lo dice. Modelo: `typescript-acinstitut`.
+- Cuando Tony pide corregir el original antes de publicar: se corrige en la rama `en`, se cambia el lado español de `en/textos` si la frase es de un
+  visualizador, y se borran de `en/diferencias.txt` las notas de erratas que ya no son diferencias. Un agente que no lo haya escrito comprueba cada frase nueva.
+  Si cambia el grabador, se vuelve a grabar en una copia y solo se guardan las trazas que cambian por eso.
+- Probar también cada enlace a la propia web (descargas, CSV, zip) en la web publicada. `construye.py --web` de R se para si un capítulo enlaza una
+  descarga que no está; copiar esa comprobación a los libros con descargas.
 - No se crean versiones, etiquetas ni DOI.
