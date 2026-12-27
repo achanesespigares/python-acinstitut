@@ -5,7 +5,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
 |---|---|---|---|---|---|
-| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | traducido | 27·XII·2026. Completo y comprobado en Chromium (1280 y 390 px). Falta verlo en Safari y Firefox, que no se pueden instalar en la nube. La portada de `main` cambió el 26·XII (cómo citar): ya está en la inglesa; en la rama `en` entra al publicar, al traer lo último de `main` |
+| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | publicado | 27·XII·2026, en https://python.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px); el español, idéntico. Falta verlo en Safari y Firefox, que no se pueden instalar en la nube |
 | 2 | R | r-acinstitut | how your code thinks | pendiente | |
 | 3 | SQL | sql-acinstitut | how your code thinks | pendiente | |
 | 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |
