@@ -15,7 +15,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | 7 | C++ | cpp-acinstitut | how your code thinks | pendiente | |
 | 8 | Rust | rust-acinstitut | how your code thinks | pendiente | |
 | 9 | Go | go-acinstitut | how your code thinks | pendiente | |
-| 10 | TypeScript | typescript-acinstitut | how your code thinks | traducido | 27·XII·2026. Los 24 capítulos, los programas y los 135 visualizadores, comprobados y releídos por otro agente; recorrido en Chromium (1280 y 390 px). Sin ver en Safari y Firefox, ni el paso del workflow en GitHub. Falta el sí de Tony para publicarlo |
+| 10 | TypeScript | typescript-acinstitut | how your code thinks | publicado | 27·XII·2026, en https://typescript.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px). A la vez, con el sí de Tony, corregidos en el original los capítulos 3, 14, 16, 21 y 23, la cabecera en tabletas y móviles, y las direcciones del mapa del sitio. Falta verlo en Safari y Firefox |
 | 11 | SageMath | sage-acinstitut | how your code thinks | pendiente | |
 | 12 | MATLAB | matlab-acinstitut | how your code thinks | pendiente | |
 | 13 | Lean 4 | lean-acinstitut | how your code thinks | pendiente | |

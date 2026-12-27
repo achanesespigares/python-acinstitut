@@ -123,4 +123,6 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - La rama se ve en GitHub, porque los repositorios son públicos, pero no cambia la web.
 - Solo se publica un libro si Tony lo dice para ese libro. Entonces: traer lo último de `main` a `en`, volver a pasar las comprobaciones, unir `en` en `main`, esperar a la publicación y recorrer la web.
 - El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
+- Antes de publicar, mirar también la web en español de ese libro: que la cabecera no desborde entre 320 y 1440 px (los nombres largos no caben) y que
+  `sitemap.xml` y `robots.txt` no lleven `http://pre.render` (paso «Mapa del sitio» del workflow). Se corrige solo si Tony lo dice. Modelo: `typescript-acinstitut`.
 - No se crean versiones, etiquetas ni DOI.
