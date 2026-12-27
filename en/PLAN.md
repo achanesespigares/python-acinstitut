@@ -14,7 +14,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | 7 | C++ | cpp-acinstitut | how your code thinks | pendiente | |
 | 8 | Rust | rust-acinstitut | how your code thinks | pendiente | |
 | 9 | Go | go-acinstitut | how your code thinks | pendiente | |
-| 10 | TypeScript | typescript-acinstitut | how your code thinks | en marcha | Empezado el 27·XII·2026, 11:34. Hechos: programas, visualizadores, portada y capítulos 0 a 9 |
+| 10 | TypeScript | typescript-acinstitut | how your code thinks | en marcha | Empezado el 27·XII·2026, 11:34. Los 24 capítulos, los programas y los visualizadores, traducidos y comprobados; falta la relectura |
 | 11 | SageMath | sage-acinstitut | how your code thinks | pendiente | |
 | 12 | MATLAB | matlab-acinstitut | how your code thinks | pendiente | |
 | 13 | Lean 4 | lean-acinstitut | how your code thinks | pendiente | |
