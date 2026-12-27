@@ -26,3 +26,19 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 
 Después del 3 de enero: Python volumen 2 (Las librerías), Ciberseguridad, FrontEnd e IA. Los tres últimos tienen partes que
 caducan y se revisan cada mes.
+
+## Fallos conocidos, para más adelante
+
+Apuntados por decisión de Tony. No se corrigen de paso al traducir otro libro: se hace cuando él lo diga.
+
+- **R, laboratorio: el código de una función enseña el del grabador** (28·XII·2026; en las dos lenguas).
+  - *Qué se ve:* con `f <- function(x) x + 1`, `body(f)`, `deparse(f)` y `as.list(f)` enseñan `.entra("f", 1L)`, `on.exit(.sale())`, `.va(1L)`…
+    También `substitute(arg)`, si en el argumento hay una función anónima o un `tryCatch()`. Escribir `f` a secas sale bien. Ningún visualizador
+    del libro lo enseña; donde más cerca queda es el capítulo 22, que habla de `substitute()` y `deparse()`.
+  - *Causa (conocida):* `herramientas/trazar.R` reescribe el cuerpo de cada función para fotografiarla paso a paso (`instrumenta()`, `anonimas()`,
+    `vigila()`), y esas funciones de R devuelven el cuerpo reescrito.
+  - *Arreglo probado en una copia, a medias:* poner en el entorno `ayudas` un `body()` y un `deparse()` propios que pasen el resultado por `limpia()`,
+    que ya quita las marcas. Con eso salen bien `body(f)`, `deparse(f)` y `deparse(substitute(arg))`.
+  - *Lo que falta:* `as.list(f)` y `substitute()` a secas (no se puede envolver sin más, porque mira el entorno de quien la llama), y las llaves de
+    más: `function(x) x + 1` vuelve como `{ x + 1 }`, porque `instrumenta()` no apunta que el original no las tenía.
+  - *Al corregirlo:* volver a grabar en una copia (no debe cambiar ninguna traza) y pasar `en/comprobaciones/consola.R` y `laboratorio.cjs`.
