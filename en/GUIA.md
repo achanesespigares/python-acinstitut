@@ -104,4 +104,5 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Todo va a la rama `en` de cada repositorio, con un commit por capítulo o dos, para poder retomarlo si se corta. **Nunca a `main`**: cada push a `main` publica la web.
 - La rama se ve en GitHub, porque los repositorios son públicos, pero no cambia la web.
 - Solo se publica un libro si Tony lo dice para ese libro. Entonces: traer lo último de `main` a `en`, volver a pasar las comprobaciones, unir `en` en `main`, esperar a la publicación y recorrer la web.
+- El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
 - No se crean versiones, etiquetas ni DOI.

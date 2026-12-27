@@ -60,11 +60,10 @@ jobs:
           python3 mirar-y-ver/fuente/construir.py _build/html/mirar-y-ver/index.html
       - name: Edición en inglés, en /en
         # Un solo código: en/construye.py genera los visualizadores en inglés, vuelve a grabar los
-        # programas y construye la web con la dirección /en.
+        # programas y construye la web con la dirección /en. Si el inglés va atrasado, en/publica.py
+        # deja un aviso y no para el español.
         run: |
-          python3 en/compara.py --completo
-          python3 en/construye.py --web
-          cp -r en/_obra/_build/html _build/html/en
+          python3 en/publica.py
           cp -r _build/html/pyodide _build/html/en/pyodide
           sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
           sed -i "s#</urlset>#  <url>\n    <loc>${SITIO}/en/mirar-y-ver/</loc>\n  </url>\n</urlset>#" _build/html/en/sitemap.xml
