@@ -43,7 +43,7 @@ Elige una respuesta primero.⟹Choose an answer first.
 "Esta pregunta pide " + n + " respuestas."⟹"This question asks for " + n + " answers."
 "Simulacro"⟹"Mock exam"
 <tr><th>Sección</th><th>Preguntas</th></tr>⟹<tr><th>Section</th><th>Questions</th></tr>
-" preguntas · " + minutos + " minutos · para aprobar, " + aprobado + " %. Cada simulacro saca preguntas distintas del banco, que tiene " + banco.length + ".</p>"⟹" questions · " + minutos + " minutes · pass mark, " + aprobado + "%. Each mock exam draws different questions from a bank of " + banco.length + ".</p>"
+" preguntas · " + minutos + " minutos · para aprobar, " + aprobado + " %. Cada simulacro saca preguntas distintas del banco, que tiene " + banco.length + ".</p>"⟹" questions · " + minutos + " minutes · passing score, " + aprobado + "%. Each mock exam draws different questions from a bank of " + banco.length + ".</p>"
 Empezar el simulacro⟹Start the mock exam
 Ir a la pregunta ⟹Go to question 
 ◀ Anterior⟹◀ Previous
@@ -103,7 +103,7 @@ No se ha podido cargar Python en este navegador. Comprueba la conexión (la prim
 Falta la traza: ejecuta herramientas/trazar.py sobre este capítulo.⟹The trace is missing: run herramientas/trazar.py on this chapter.
 Ábrelo en Mirar y ver ↗</a><span>el mismo programa en cajas y flechas, para predecir cada paso o cambiarlo⟹Open it in Mirar y ver ↗</a><span>the same program as boxes and arrows, to predict each step or change it
 No se ha podido cargar el diagrama. Comprueba la conexión y vuelve a pulsar el botón.⟹The flowchart could not be loaded. Check your connection and press the button again.
-"¿sigue?"⟹"goes on?"
+"¿sigue?"⟹"another pass?"
 sorted lo usa como clave para ordenar⟹sorted uses it as the sorting key
 sort lo usa como clave para ordenar⟹sort uses it as the sorting key
 map lo guarda para el resultado⟹map keeps it for the result
@@ -129,8 +129,8 @@ esc(pyVal(b.attrs[nuevo])) + ": queda guardado dentro del objeto " + obj⟹esc(p
 "El atributo <code>" + prefijo + "." + camb + "</code> del objeto " + obj + " cambia: valía "⟹"The attribute <code>" + prefijo + "." + camb + "</code> of the object " + obj + " changes: it was "
 " y ahora vale "⟹" and now it is "
 Variables globales⟹Global variables
-el <code>*</code> junta todos los argumentos sueltos en una tupla⟹the <code>*</code> gathers all the loose arguments into a tuple
-el <code>**</code> junta los argumentos con nombre en un diccionario⟹the <code>**</code> gathers the named arguments into a dictionary
+el <code>*</code> junta todos los argumentos sueltos en una tupla⟹the <code>*</code> gathers all the separate arguments into a tuple
+el <code>**</code> junta los argumentos con nombre en un diccionario⟹the <code>**</code> gathers the keyword arguments into a dictionary
 una fila por línea ejecutada⟹one row per line that runs
 "una fila por vuelta"⟹"one row per pass"
 Cada fila es el estado de las variables justo después de ejecutar esa línea: así se hace una traza a mano.⟹Each row shows the variables right after that line runs: this is how you trace a program by hand.
@@ -143,7 +143,7 @@ El programa está listo. Pulsa «Paso» para ejecutar la primera línea.⟹The p
 " Nadie atiende el error: el programa se detiene aquí y Python escribe el <b>traceback</b> en la pantalla."⟹" Nothing handles the error: the program stops here and Python prints the <b>traceback</b> on the screen."
 " Python abandona el resto del <code>try</code> y busca un <code>except</code> que encaje."⟹" Python leaves the rest of the <code>try</code> and looks for an <code>except</code> that matches."
 </code> se interrumpe por el error: no llega al <code>return</code> y no devuelve nada. Su marco desaparece y la excepción sale hacia la línea que la llamó.⟹</code> is cut short by the error: it never reaches the <code>return</code> and returns nothing. Its frame disappears and the exception goes out to the line that called it.
-" Allí tampoco la atiende nadie: el programa se detiene y en la pantalla aparece el <b>traceback</b>. Se lee de abajo arriba: la última línea dice qué error ha sido, y las de encima, por dónde ha pasado."⟹" Nothing handles it there either: the program stops and the <b>traceback</b> appears on the screen. Read it from the bottom up: the last line says what the error was, and the ones above, where it went through."
+" Allí tampoco la atiende nadie: el programa se detiene y en la pantalla aparece el <b>traceback</b>. Se lee de abajo arriba: la última línea dice qué error ha sido, y las de encima, por dónde ha pasado."⟹" Nothing handles it there either: the program stops and the <b>traceback</b> appears on the screen. Read it from the bottom up: the last line says what the error was, and the ones above it, the path it took."
 "<code>yield</code> entrega "⟹"<code>yield</code> hands over "
 ", que llega a <code>"⟹", which reaches <code>"
 ". El generador <code>"⟹". The generator <code>"
@@ -246,7 +246,7 @@ return "Se define <code>" + nom + "</code>. Como dentro tiene <code>yield</code>
 return "Este <code>"⟹return "This <code>"
 "</code> encaja con el error: se ejecuta su bloque, el plan B."⟹"</code> matches the error: its block runs, plan B."
 " La excepción queda guardada en <code>"⟹" The exception is stored in <code>"
-"Se comprueba la condición del <code>while</code>: " + (r ? "es <b>True</b>, así que da otra vuelta." : "es <b>False</b>, así que sale del bucle.")⟹"The <code>while</code> condition is checked: " + (r ? "it is <b>True</b>, so the loop goes round again." : "it is <b>False</b>, so the program leaves the loop.")
+"Se comprueba la condición del <code>while</code>: " + (r ? "es <b>True</b>, así que da otra vuelta." : "es <b>False</b>, así que sale del bucle.")⟹"The <code>while</code> condition is checked: " + (r ? "it is <b>True</b>, so the loop makes another pass." : "it is <b>False</b>, so the program leaves the loop.")
 "Se evalúa la condición del <code>" + kw + "</code>: es <b>True</b>, así que entra en esta rama."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>True</b>, so the program takes this branch."
 " Las ramas que quedan ya no se comprueban."⟹" The remaining branches are not checked."
 "Se evalúa la condición del <code>" + kw + "</code>: es <b>False</b>, así que pasa a comprobar la siguiente condición."⟹"The <code>" + kw + "</code> condition is evaluated: it is <b>False</b>, so the program goes on to check the next condition."
@@ -307,7 +307,7 @@ Aún no hay variables.⟹No variables yet.
 <tr><th>clave</th><th>valor</th></tr>⟹<tr><th>key</th><th>value</th></tr>
 <span>Marco</span>⟹<span>Frame</span>
 sin variables locales⟹no local variables
-" se interrumpe: no devuelve nada, el error sale hacia fuera</div>"⟹" is cut short: it returns nothing, the error goes outside</div>"
+" se interrumpe: no devuelve nada, el error sale hacia fuera</div>"⟹" is cut short: it returns nothing, the error goes out to the caller</div>"
 " entrega <b>"⟹" hands over <b>"
 "</b> y se queda en pausa</div>"⟹"</b> and pauses</div>"
 ■ el generador ⟹■ the generator 

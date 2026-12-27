@@ -50,7 +50,7 @@ print("2 + 3")
 
 A shop wants a program that works out what a customer pays with a percentage discount.
 
-1. Write the **inputs**: what data the program needs and of what type they are.
+1. Write the **inputs**: what data the program needs and what type each piece is.
 2. Write the **output**: what it returns and in what unit.
 3. Write the **preconditions**: which values make no sense (a discount of 150%?).
 4. Write **three test examples** with their result, worked out by hand. One must be an edge case.
@@ -121,7 +121,7 @@ print(a, b)
 | Time | What you do |
 |---|---|
 | 0:00 | Going over assignment 2. |
-| 0:15 | **Situation**: the score of a match; whoever keeps it on the board always knows how things stand. |
+| 0:15 | **Situation**: the score of a game; whoever keeps it on the board always knows how things stand. |
 | 0:25 | **Predict**: the program above, with a trace table on paper. Then, the viewer. |
 | 0:45 | Building it: the trace table, with the chapter. |
 | 1:20 | Exercises from the chapter. |
@@ -209,7 +209,7 @@ print(-7 // 2)
 |---|---|
 | 0:00 | Going over assignment 4. |
 | 0:15 | **Situation**: sharing 7 candies between 2 people: each one gets 3 and there is 1 left over. |
-| 0:25 | **Predict**. Almost everyone gets the last two lines wrong: it is the moment to talk about precedence and about integer division with negatives. |
+| 0:25 | **Predict**. Almost everyone gets the second and last lines wrong: it is the moment to talk about precedence and about integer division with negatives. |
 | 0:45 | Building it: types, literals (`0b`, `0o`, `0x`, `1e3`), operators and their precedence. |
 | 1:20 | Exercises from both chapters. |
 | 1:45 | Exam-style questions from chapter 5 and assignment 5. |
@@ -265,7 +265,7 @@ else:
 2. If it is not between 0 and 10, write `Invalid grade` and go no further.
 3. If it is valid, write the mark: Fail (< 5), Sufficient (< 6), Fair (< 7), Good (< 9) or Excellent.
 4. Order the conditions so that each one only has to check one limit.
-5. Test the borders: 4.99, 5, 9, 10 and 10.5.
+5. Test the boundaries: 4.99, 5, 9, 10 and 10.5.
 
 **Check.** A 6.5 is Fair and a 9 is Excellent.
 
@@ -337,7 +337,7 @@ for n in range(1, 10):
 | Time | What you do |
 |---|---|
 | 0:00 | Going over assignment 7. |
-| 0:15 | **Situation**: calling the roll and skipping those who have already left; closing the register when the bell rings. |
+| 0:15 | **Situation**: calling the roll and skipping those who have already left; closing the attendance book when the bell rings. |
 | 0:25 | **Predict** and viewer. |
 | 0:40 | Building it: `break`, `continue`, the sentinel value, `while True`, nested loops. |
 | 1:20 | Exercises from the chapter. |
@@ -528,7 +528,7 @@ for k, v in stock.items():
 
 ## Session 13 · Functions
 
-**Goal.** To give a piece of program a name, pass data to it and receive a result, and understand what each function can see.
+**Goal.** To give a name to a piece of a program, pass data to it and receive a result, and understand what each function can see.
 
 **In the book.** [Functions](09-functions.md) and [Functions in depth](24-functions-in-depth.md).
 
@@ -568,7 +568,7 @@ Go back to three earlier assignments and turn them into functions that **return*
 
 1. `seconds_to_hms(total)` returns a tuple `(h, m, s)` (assignment 5).
 2. `mark(grade)` returns the text of the mark (assignment 6).
-3. `average_of(*numbers)` accepts any amount of numbers and returns their average, or `None` if it receives none.
+3. `average_of(*numbers)` accepts as many numbers as you like and returns their average, or `None` if it receives none.
 4. Below them, test each function with the cases from the original assignments.
 
 **Check.** `seconds_to_hms(4000)` returns `(1, 6, 40)` and `average_of()` returns `None`.
@@ -602,11 +602,11 @@ finally:
 | Time | What you do |
 |---|---|
 | 0:00 | Going over assignment 13. |
-| 0:15 | **Situation**: a cash machine that, if the card fails, tells you so and gives you the card back instead of shutting down. |
+| 0:15 | **Situation**: an ATM that, if the card fails, tells you so and gives you the card back instead of shutting down. |
 | 0:25 | **Predict** and viewer. |
 | 0:40 | Building it: `try`/`except`, the loop that keeps asking until the value is valid, reading and writing a CSV, `math` and `random`. |
 | 1:10 | Exercises from both chapters. |
-| 1:30 | **Project workshop**: the teacher goes round the pairs. |
+| 1:30 | **Project workshop**: the teacher goes around to each pair. |
 | 1:50 | Milestone 3. |
 
 **Milestone 3 of the project.** The complete manager: it reads the CSV, has the menu, doesn't break with bad data and saves the changes.
@@ -636,7 +636,7 @@ More than ten presentations don't fit in one hour. You can share them out betwee
 (solutions-module-1)=
 ## Solutions
 
-### What comes out in the “Predict” programs
+### Output of the “Predict” programs
 
 | Session | Output | The key |
 |---|---|---|

@@ -66,6 +66,8 @@ jobs:
           python3 en/construye.py --web
           cp -r en/_obra/_build/html _build/html/en
           cp -r _build/html/pyodide _build/html/en/pyodide
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
+          sed -i "s#</urlset>#  <url>\n    <loc>${SITIO}/en/mirar-y-ver/</loc>\n  </url>\n</urlset>#" _build/html/en/sitemap.xml
       - name: Mapa del sitio y robots.txt con la dirección real
         # MyST deja «http://pre.render» como dirección provisional; aquí se pone la de verdad y se
         # añade «Mirar y ver», que se construye aparte.

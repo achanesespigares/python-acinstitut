@@ -13,17 +13,17 @@ What you write on the board disappears when you wipe it; what you write in your 
 
 ## The question
 
-How does a program write data to a file, and how does it read them another day? And what is the difference between a text file and a file of bytes?
+How does a program write data to a file, and how does it read it back another day? And what is the difference between a text file and a file of bytes?
 
 ## The idea
 
-Python talks to files through **streams**: a channel through which data go out or come in, in order, like water through a pipe. You open it with `open`:
+Python talks to files through **streams**: a channel through which data goes out or comes in, in order, like water through a pipe. You open it with `open`:
 
 ```python
 f = open("grades.txt", "w")      # file name and mode
 ```
 
-| Mode | What for | If the file doesn't exist | If it does |
+| Mode | Used for | If the file doesn't exist | If it does |
 |---|---|---|---|
 | `"r"` | reading (the default mode) | error `FileNotFoundError` | reads it |
 | `"w"` | writing | creates it | **empties it** and writes from scratch |
@@ -118,7 +118,7 @@ except FileNotFoundError as e:
 
 ### 4 · Binary streams and `bytearray`
 
-A text file stores characters; a binary one stores **bytes**, numbers from 0 to 255. To work with bytes you can change there is `bytearray`, a list of bytes that can be modified one box at a time.
+A text file stores characters; a binary one stores **bytes**, numbers from 0 to 255. For bytes that you can change, there is `bytearray`, a list of bytes that can be modified one box at a time.
 
 :::{tip} Predict
 Which number will be in each box when the loop ends? How many bytes will the file take up?
@@ -158,7 +158,7 @@ print(Path("bytes.bin").read_bytes())
 
 A path can be:
 
-- **relative**, like `Path("greeting.txt")`: it is understood from the folder the program is run from;
+- **relative**, like `Path("greeting.txt")`: it is relative to the folder the program is run from;
 - **absolute**, like `/Users/tony/greeting.txt` or `C:\Users\tony\greeting.txt`: it starts at the root of the disk and doesn't depend on where you are.
 
 `p.is_absolute()` tells you which, `p.resolve()` turns a relative path into an absolute one, and `Path(".").iterdir()` goes through what is in a folder:
@@ -170,7 +170,7 @@ print(sorted(f.name for f in Path(".").iterdir() if f.suffix in (".txt", ".bin")
 
 ### 6 · The three standard streams
 
-Every program is born with three open streams, in the `sys` module:
+Every program starts with three streams already open, in the `sys` module:
 
 | Stream | What it is | Example |
 |---|---|---|
@@ -188,7 +188,7 @@ print("And this comes out through the error channel", file=sys.stderr)
 ## Connections
 
 - You go through an open file with `for` just like a list: it is one more thing that hands over values one at a time.
-- `with` is a ready-packed `try … finally`: whatever happens inside, on the way out it gets closed.
+- `with` is a prepackaged `try … finally`: whatever happens inside, on the way out it gets closed.
 - Reading a file of grades and saving the result in another one is the skeleton of a great many real programs.
 
 ## What is still missing
@@ -197,13 +197,13 @@ We already know how to make simple classes. But how does a class protect its dat
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"17","titulo":"Exam-style questions","etiqueta":"PCEP"}}
 ```
 
-And these are like those in the PCAP exam, which goes deeper:
+And these are like the ones on the PCAP exam, which goes deeper:
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"17","titulo":"Exam-style questions","etiqueta":"PCAP"}}
@@ -246,7 +246,7 @@ The answers are at the end of the chapter.
    print(counter)
    ```
 
-3. Just **two**. Mode `"w"` empties the file when it opens it, so the second opening deletes the `one`. To keep it you would have to use `"a"`.
+3. Only the text **two**. Mode `"w"` empties the file when it opens it, so opening it a second time deletes the `one`. To keep it you would have to use `"a"`.
 4. Wrap it in a `try`:
 
    ```python

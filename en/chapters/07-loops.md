@@ -20,7 +20,7 @@ How do we ask a program to repeat something without writing the same line over a
 A **loop** repeats a block of code. Every loop has three parts, just like the countdown:
 
 1. **Start**: the value you begin with (`n = 5`).
-2. **Condition**: the question that decides whether to go round again (`n > 0`).
+2. **Condition**: the question that decides whether to go around again (`n > 0`).
 3. **Progress**: what changes on each pass to get closer to the end (`n = n - 1`).
 
 Python has two loops:
@@ -117,11 +117,11 @@ If you predicted 7, you were right: 2⁶ = 64 is still not past 100, and 2⁷ = 
 
 ## What is still missing
 
-We have repeated things with numbers we generated ourselves. What if the data already exist, like the grades of a whole class? For that Python has lists, and going through them is the subject of the next chapter: [Going through lists](08-going-through-lists.md).
+We have repeated things with numbers we generated ourselves. What if the data already exists, like the grades of a whole class? For that Python has lists, and going through them is the subject of the next chapter: [Going through lists](08-going-through-lists.md).
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"07","titulo":"Exam-style questions","etiqueta":"PCEP"}}

@@ -17,7 +17,7 @@ So far we have used the types that Python comes with: numbers, strings, lists, d
 
 ## The idea
 
-A **class** is the cutter, the blueprint; an **object** (or **instance**) is each cookie. The class defines two things:
+A **class** is the cookie cutter; an **object** (or **instance**) is each cookie. The class defines two things:
 
 - the **attributes**: the data each object has (the owner, the balance);
 - the **methods**: the functions each object knows how to carry out (deposit, withdraw).
@@ -152,7 +152,7 @@ print(isinstance(sa, Account))          # True: a SavingsAccount is also an Acco
 
 ## Connections
 
-- You were already using objects without knowing it: a list is an object of the class `list`, and `append` is one of its methods. `grades.append(8)` is the same thing as `c.deposit(50)`.
+- You were already using objects without knowing it: a list is an object of the class `list`, and `append` is one of its methods. `grades.append(8)` works just like `c.deposit(50)`.
 - Exceptions are classes: `InvalidGrade(Exception)` in the previous chapter was inheritance.
 
 ## What is still missing
@@ -161,7 +161,7 @@ We have encapsulated the data, but nothing stops anyone from writing `c.balance 
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"14","titulo":"Exam-style questions","etiqueta":"PCAP"}}
@@ -169,7 +169,7 @@ Questions like those in the PCAP exam on what you have seen in this chapter. The
 
 ## Exercises
 
-1. **Add a method** `withdraw(self, amount)` to `Account` that takes the amount off only if the balance is high enough, and raises a `ValueError` if it isn't.
+1. **Add a method** `withdraw(self, amount)` to `Account` that subtracts the amount only if the balance is high enough, and raises a `ValueError` if it isn't.
 2. **What does it print?**
 
    ```python
@@ -187,7 +187,7 @@ Questions like those in the PCAP exam on what you have seen in this chapter. The
    print(x.n, y.n)
    ```
 
-3. **A rectangle.** Write a class `Rectangle` with attributes `base` and `height` and a method `area()`. Create one of 3 × 4 and print its area.
+3. **A rectangle.** Write a class `Rectangle` with attributes `base` and `height` and a method `area()`. Create a 3 × 4 rectangle and print its area.
 
 The answers are at the end of the chapter.
 

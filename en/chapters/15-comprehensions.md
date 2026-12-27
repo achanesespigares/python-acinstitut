@@ -113,7 +113,7 @@ passed = [n for g in groups for n in g if n >= 5]
 print(all_grades, passed)
 ```
 
-It is equivalent to `for g in groups:` and, inside it, `for n in g:`. If you write it the other way round (`for n in g for g in groups`), Python complains because `g` doesn't exist yet.
+It is equivalent to `for g in groups:` and, inside it, `for n in g:`. If you write it the other way around (`for n in g for g in groups`), Python complains because `g` doesn't exist yet.
 
 And a comprehension can have another one inside, to make lists of lists, like a table:
 
@@ -178,7 +178,7 @@ match point:
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Where is the point?","etiqueta":"match · case · capture","idea":"(0, 0) doesn't match because the second number is not 0. (0, y) does: the 0 is the same and y captures the 3. The case lines below are no longer looked at.","columnas":["point","y"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"Where is the point?","etiqueta":"match · case · capture","idea":"(0, 0) doesn't match because the second number is not 0. (0, y) does: the 0 is the same and y captures the 3. The cases below it are never checked.","columnas":["point","y"],"fila_en":"cada_linea"}}
 ```
 
 The most useful patterns:
@@ -199,17 +199,17 @@ An `if … elif` evaluates conditions; a `match` compares **the shape** of a sin
 
 ## Connections
 
-- A comprehension is the running-total pattern from [Going through lists](08-going-through-lists.md), written on one line. If the line gets hard to read, go back to the loop: clarity comes first.
+- A comprehension is the running-total pattern from [Going through lists](08-going-through-lists.md), with a list in place of the total, written on one line. If the line gets hard to read, go back to the loop: clarity comes first.
 - The `else` on the `for` saves you the typical flag variable (`found = False`) in searches.
-- `match` shines with data that have structure: tuples, lists, dictionaries and objects.
+- `match` shines with data that has structure: tuples, lists, dictionaries and objects.
 
 ## What is still missing
 
-In `sorted(students, key=…)` you have to pass **a function** as data, to say what to sort by. Can you store a function in a variable or pass it to another function, as if it were a number? Yes, and that opens an enormous door.
+In `sorted(students, key=…)` you have to pass **a function** as data, to say what to sort by. Can you store a function in a variable or pass it to another function, as if it were a number? Yes, and that opens up a whole world of possibilities.
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"15","titulo":"Exam-style questions","etiqueta":"PCAP"}}

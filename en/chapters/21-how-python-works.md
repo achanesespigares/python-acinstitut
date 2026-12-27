@@ -27,7 +27,7 @@ There are two ways to translate a program:
 | Advantage | faster when it runs | more convenient for trying things out and fixing them |
 | Examples | C, C++, Rust | Python, JavaScript |
 
-Python is an **interpreted** language, although with a step in between: the official interpreter, CPython, first turns your code into **bytecode** (some simple instructions of Python's own) and then runs it. That is why you can try out a single line and see the result right away.
+Python is an **interpreted** language, although with a step in between: the official interpreter, CPython, first turns your code into **bytecode** (simple instructions specific to Python) and then runs it. That is why you can try out a single line and see the result right away.
 
 Like any language, a programming language has three levels:
 
@@ -41,7 +41,7 @@ Python detects lexical and syntax errors **before it starts**: the program never
 
 ## Building it
 
-### 1 · Asking for data, converting them and showing them
+### 1 · Asking for data, converting it and showing it
 
 `input()` shows a message, waits for the user to type and press Enter, and returns what they typed. Always as **text**, even if it is a number.
 
@@ -88,7 +88,7 @@ print(keyword.kwlist)
 ```
 
 - An **expression** is something that is worked out and gives a value: `3 + 4`, `len(name)`, `x > 0`.
-- A **statement** is a complete order: `x = 3 + 4`, `if x > 0:`, `import math`.
+- A **statement** is a complete instruction: `x = 3 + 4`, `if x > 0:`, `import math`.
 
 Python marks blocks with **indentation**: all the lines in a block must start in exactly the same column. The usual choice is 4 spaces. If a line is out of place, you get an `IndentationError`.
 
@@ -138,7 +138,7 @@ When an expression has several operators, Python follows an order of **precedenc
 | 7 | `and` | |
 | 8 | `or` | |
 
-Parentheses overrule everything. Three cases that come up in exams:
+Parentheses overrule everything. Four cases that come up in exams:
 
 ```{code-cell} python
 print(2 ** 3 ** 2)      # 2 ** 9 = 512: powers are grouped from the right
@@ -170,7 +170,7 @@ print(x)
 
 ### 5 · Valid names and good names
 
-A name (identifier) can have letters, digits and `_`, but it **can't start with a digit** or be a keyword. Python tells capitals apart: `grade` and `Grade` are different variables.
+A name (identifier) can have letters, digits and `_`, but it **can't start with a digit** or be a keyword. Python is case-sensitive: `grade` and `Grade` are different variables.
 
 | Name | Valid? | Why |
 |---|---|---|
@@ -199,7 +199,7 @@ We now know how each piece is written. Lists are the structure we will use most:
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"21","titulo":"Exam-style questions","etiqueta":"PCEP"}}

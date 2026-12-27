@@ -13,7 +13,7 @@ In a family, the last name belongs to everyone and the first name to each person
 
 ## The question
 
-Which data belong to the class and which to each object? How does a class hide its internal data? If a class inherits from two others, and both have the same method, which one is used?
+Which data belongs to the class and which to each object? How does a class hide its internal data? If a class inherits from two others, and both have the same method, which one is used?
 
 ## The idea
 
@@ -52,7 +52,7 @@ print(Student.total, a.total)
 ```
 
 :::{warning} Trap · `self.total = self.total + 1`
-If you wrote `self.total = self.total + 1` in `__init__`, the right-hand side would read the class's `total` (0), but the assignment would create a **new** attribute in the object. The class's one would still be 0 and each student would have their own `total = 1`. To change the class's one you have to name the class: `Student.total`.
+If you wrote `self.total = self.total + 1` in `__init__`, the right-hand side would read the class's `total` (0), but the assignment would create a **new** attribute in the object. The class attribute would still be 0 and each student would have their own `total = 1`. To change the class attribute you have to name the class: `Student.total`.
 :::
 
 ### 2 · Hidden names: name mangling
@@ -210,7 +210,7 @@ except ValueError as e:
 
 - **Default values** (`balance=0`): the argument can be left out.
 - **Keyword arguments** (`balance=50`): you can understand the call without looking at the definition.
-- **Checking and raising** an exception if the data are impossible: better an error when the object is created than a broken object.
+- **Checking and raising** an exception if the data is impossible: better an error when the object is created than a broken object.
 
 :::{warning} Trap · a list as a default value
 `def __init__(self, transactions=[])` looks harmless, but the list is created **only once**, when the function is defined, and it is shared by all the objects that don't pass their own: what one writes down appears in the others. That is why you write `transactions=None` and create a new list inside, as above.
@@ -233,12 +233,12 @@ In objects of your own classes, `==` compares identity as long as you don't defi
 
 ### 8 · `__str__`, `__repr__` and properties
 
-- `__str__` decides what comes out with `print(obj)` and `str(obj)`: a text for people.
-- `__repr__` decides what comes out in the console and inside lists: a text for programmers, ideally like the code that would create the object.
+- `__str__` decides what comes out with `print(obj)` and `str(obj)`: text for people.
+- `__repr__` decides what comes out in the console and inside lists: text for programmers, ideally like the code that would create the object.
 - With `@property`, a method is used as if it were an attribute, without parentheses. It is a way to give read-only access to a hidden piece of data.
 
 :::{warning} Trap · the signature of `__str__`
-`__str__` receives only `self` and **has to return a string**. If you add parameters to it, `print(obj)` raises a `TypeError` because Python calls it with no arguments; and if it returns a number, so too: `__str__ returned non-string`.
+`__str__` receives only `self` and **has to return a string**. If you add parameters to it, `print(obj)` raises a `TypeError` because Python calls it with no arguments; and it also raises one if it returns a number: `__str__ returned non-string`.
 :::
 
 ```{code-cell} python
@@ -272,7 +272,7 @@ Strings seemed simple: letters in a row. But what is a letter *really* to the co
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"18","titulo":"Exam-style questions","etiqueta":"PCAP"}}
@@ -301,7 +301,7 @@ The answers are at the end of the chapter.
 
 ## Answers
 
-1. It prints **5 1 1**. `a.value = 5` creates a new attribute in `a`, which hides the class's one for `a` only. `b` and the class still have 1.
+1. It prints **5 1 1**. `a.value = 5` creates a new attribute in `a`, which hides the class attribute for `a` only. `b` and the class still have 1.
 2. `{'_Box__secret': 7}`.
 3. One solution:
 

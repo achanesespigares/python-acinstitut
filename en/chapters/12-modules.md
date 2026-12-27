@@ -27,7 +27,7 @@ A **module** is a `.py` file with functions, variables and classes ready to use.
 | `from module import *` | `from math import *` | `sqrt(16)`, but not recommended |
 
 :::{important} Why you write `math.sqrt` and not just `sqrt`
-The prefix `math.` says which toolbox each tool comes from. That way, a `sqrt` function of your own and the one in `math` can live side by side without treading on each other: each module is its own **namespace**. With `from math import *` you bring all the names into your program at once, and they can clash with yours without you noticing.
+The prefix `math.` says which toolbox each tool comes from. That way, a `sqrt` function of your own and the one in `math` can live side by side without stepping on each other: each module is its own **namespace**. With `from math import *` you bring all the names into your program at once, and they can clash with yours without you noticing.
 :::
 
 ## Building it
@@ -193,7 +193,7 @@ def name():                          def greet():
     return "Ana"                         return "Hello, " + name()
 ```
 
-When you run `names.py`, its first line asks `greetings` for `greet`, so Python starts loading `greetings.py`. But the first line of `greetings.py` asks `names` for `name`, and loading `names` asks `greetings` for `greet` again… which is half loaded and has not got as far as defining `greet`. The result is an `ImportError` along the lines of `cannot import name 'greet'`. The usual solution is to move what they share into a third module that both depend on.
+When you run `names.py`, its first line asks `greetings` for `greet`, so Python starts loading `greetings.py`. But the first line of `greetings.py` asks `names` for `name`, and loading `names` asks `greetings` for `greet` again… but `greetings` is only half loaded and hasn't gotten as far as defining `greet`. The result is an `ImportError` along the lines of `cannot import name 'greet'`. The usual solution is to move what they share into a third module that both depend on.
 
 Finally, the external packages that `pip` installs come from **PyPI** (the *Python Package Index*, pypi.org), Python's public package repository.
 
@@ -208,13 +208,13 @@ So far, if something went wrong (an `int("hello")`, a division by 0), the progra
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"12","titulo":"Exam-style questions","etiqueta":"PCEP"}}
 ```
 
-And these are like those in the PCAP exam, which goes deeper:
+And these are like the ones on the PCAP exam, which goes deeper:
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"12","titulo":"Exam-style questions","etiqueta":"PCAP"}}

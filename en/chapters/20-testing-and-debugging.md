@@ -163,7 +163,7 @@ AI assistants can draft, explain, complete, reorganize (*refactor*), document an
 - **examples** of inputs and expected outputs;
 - the **constraints**: “no external libraries”, “a high school student should be able to understand it”.
 
-If the answer doesn't convince you, refine the request, or ask for alternatives and compare them.
+If you're not happy with the answer, refine the request, or ask for alternatives and compare them.
 
 **Always check, and check independently.** Generated code can look perfect and be wrong. Before you use it:
 - **read it and understand it**: the person reviews and approves, and is still the one responsible for the result;
@@ -185,7 +185,7 @@ This completes the PCAP syllabus. The next step is no longer learning separate p
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"20","titulo":"Exam-style questions","etiqueta":"PCAP"}}

@@ -96,7 +96,7 @@ print(a, b)
 
 ## Connections
 
-- Assignment is the first of the three pieces every algorithm is built from. The other two are the **conditional** and the **iteration**, in the next chapters.
+- Assignment is the first of the three pieces every algorithm is built from. The other two are **conditionals** and **iteration**, in the next chapters.
 - The running total `total = total + grade` in the chapter [Going through lists](08-going-through-lists.md) is this chapter's scoreboard inside a loop.
 
 ## What is still missing
@@ -105,7 +105,7 @@ We have pictured variables as boxes with a number inside. With numbers that work
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"04","titulo":"Exam-style questions","etiqueta":"PCEP"}}

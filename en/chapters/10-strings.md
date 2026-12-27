@@ -48,7 +48,7 @@ print(vowels)
 {"config":{"titulo":"Counting vowels","etiqueta":"for · in · counter","idea":"The for goes through the string character by character, just as it went through a list. The in operator asks whether the letter is inside the string of vowels.","lista":"word","cabecera":3,"puntero":"letter","foco":"vuelta","columnas":["letter","vowels"],"fila_en":"fin_iteracion"}}
 ```
 
-It comes to **5**: “education” has all five vowels, one of each. The program only counts the characters in that string of vowels. Try `word = "café"` and run the cell again: the `é` doesn't count, because for Python it is a different character from `e`. If you want it to count, add it to the string: `"aeiouáéíóú"`.
+It comes to **5**: “education” has all five vowels, one of each. The program only counts the characters that are in the string `"aeiou"`. Try `word = "café"` and run the cell again: the `é` doesn't count, because for Python it is a different character from `e`. If you want it to count, add it to the string: `"aeiouáéíóú"`.
 
 ### 2 · Turning a word around
 
@@ -106,7 +106,7 @@ print(phrase)                     # the original has not changed
 
 - Everything you learned in [Going through lists](08-going-through-lists.md) works for strings: the `for`, the indexes, the counter and the running total.
 - `input()` returns a string: now you know how to go through it, slice it and convert it.
-- Counting characters is the first step towards counting **frequencies**, which is exactly what the dictionaries in the next chapter are for.
+- Counting characters is the first step toward counting **frequencies**, which is exactly what the dictionaries in the next chapter are for.
 
 ## What is still missing
 
@@ -114,7 +114,7 @@ We have counted vowels. What if we wanted to know how many times **each** letter
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"10","titulo":"Exam-style questions","etiqueta":"PCEP"}}
@@ -130,7 +130,7 @@ The answers are at the end of the chapter.
 
 ## Answers
 
-1. `"python"[1:4]` → `'yth'` (positions 1, 2 and 3). `"python"[-2]` → `'o'` (the last but one). `len("good night")` → `10`, because the space is a character too.
+1. `"python"[1:4]` → `'yth'` (positions 1, 2 and 3). `"python"[-2]` → `'o'` (the second to last). `len("good night")` → `10`, because the space is a character too.
 2. One solution:
 
    ```python

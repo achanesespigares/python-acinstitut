@@ -12,11 +12,11 @@ A teacher keeps their group's grades in a file, `grades.csv`, and wants to stop 
 - shows a **menu** that repeats until the user chooses to quit;
 - **lists** the whole group with their grades, the final grade and the mark;
 - **adds** new students, asking for their grades without breaking if something odd is typed;
-- **finds** a student by name, whatever the capitals;
+- **finds** a student by name, ignoring upper and lower case;
 - gives a **summary** of the group: average, best grade and how many pass;
 - **saves** the changes to the same file on quitting.
 
-The final grade weights the two midterms at 30% each and the lab work at 40%. A missing grade (an empty box) counts as 0.
+The final grade weights the two midterms at 30% each and the lab work at 40%. A missing grade (an empty field) counts as 0.
 
 ## The starting data
 
@@ -52,13 +52,13 @@ Elena,6.0,5.0,7.5
 | 12 | **1 · Design** | The specification of each menu option (inputs, output, odd cases) and the algorithm for the final grade and the summary, in plain language. How a student is going to be stored in memory. |
 | 13 | **2 · Functions** | `final_grade`, `mark`, `find` and `summary`, tested with a list of students written by hand in the code. |
 | 14 | **3 · Complete program** | Loading and saving the CSV, the menu, and a way of asking for grades that doesn't break. |
-| 15 | **4 · Presentation** | 5 minutes: a live demonstration, one function explained from the inside and one error that was hard to find. |
+| 15 | **4 · Presentation** | 5 minutes: a live demonstration, an explanation of how one function works inside and one error that was hard to find. |
 
 ## The minimum version and the extensions
 
 To pass the project, the **minimum version** is enough: the five menu options working with the starting file.
 
-Extensions, for those who have time to spare (each one adds to the rubric):
+Extensions, for those who have time to spare (each one adds points in the rubric):
 
 - changing the grades of an existing student;
 - deleting a student, asking for confirmation;
@@ -70,12 +70,12 @@ Extensions, for those who have time to spare (each one adds to the rubric):
 
 | Criterion | 0 | 1 | 2 |
 |---|---|---|---|
-| **It works** | Some minimum option fails | Everything works with good data | Everything works with bad data too |
+| **It works** | One of the required options fails | Everything works with good data | Everything works with bad data too |
 | **Design** | No specification | Incomplete specification | Clear specification and algorithm, handed in on time |
 | **Functions** | Everything in one block | There are functions, but they mix calculation and `input` | Each function does one thing and returns its result |
 | **Errors** | It breaks with an odd value | It handles some cases | It handles invalid grades and a missing file |
 | **Readability** | Meaningless names | Clear names | Clear names, useful comments, a well lined-up table |
-| **Presentation** | It can't be followed | The use is clear | The use and one function from the inside are clear |
+| **Presentation** | It can't be followed | It is clear how to use it | It is clear how to use it and how one function works inside |
 | **Extensions** | None | One | Two or more |
 
 Project grade: the sum of the seven criteria, out of 14, converted to a scale of 10.
@@ -268,7 +268,7 @@ David        3.0   4.0     —   2.10  Fail
 Elena        6.0   5.0   7.5   6.30  Fair
 ```
 
-If you then add Fran with 8, `seven` (rejected), 7 and the lab work left blank, the summary is: group average 5.99, best Carla, 4 passed out of 6. On saving, Fran's line is `Fran,8.0,7.0,` with the lab box empty.
+If you then add Fran with 8, `seven` (rejected), 7 and the lab work left blank, the summary is: group average 5.99, best Carla, 4 passed out of 6. On saving, Fran's line is `Fran,8.0,7.0,` with the lab field empty.
 
 ### Decisions worth discussing in class
 

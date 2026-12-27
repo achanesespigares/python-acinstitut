@@ -17,7 +17,7 @@ Can we know what a program does without running it? And why would we want to, if
 
 ## The idea
 
-A **trace** is the run of a program done by hand, in a table:
+A **trace** is a program run by hand, written down in a table:
 
 - **one column per variable** (and another for what gets printed);
 - **one row for each line that runs**, with the values right after running it.
@@ -98,7 +98,7 @@ print(average)
 {"config":{"titulo":"A trace that finds an error","etiqueta":"trace · debugging","idea":"The average is worked out on line 4, when total is only 12. The 6 is added afterwards, too late: the order of the lines matters.","columnas":["total","average"],"fila_en":"cada_linea"}}
 ```
 
-It prints `4.0`: the division happens before the last grade is added. All you need is to move line 4 to after the last sum. This kind of error, an error of **order**, is one of the most common, and a trace uncovers it right away.
+It prints `4.0`: the division happens before the last grade is added. Just move line 4 below the last addition. This kind of error, an error of **order**, is one of the most common, and a trace uncovers it right away.
 
 ## Connections
 

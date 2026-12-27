@@ -33,7 +33,7 @@ print(type(r(1, 6)))
 
 | Time | What you do |
 |---|---|
-| 0:00 | Comments on the PCEP mock exam from session 15: which sections went worst. If there are presentations of project 1 left, they are done now. |
+| 0:00 | Going over the PCEP mock exam from session 15: which sections went worst. If there are presentations of project 1 left, they are done now. |
 | 0:20 | **Situation**: a toolbox; you don't take everything out just to tighten a screw. |
 | 0:30 | **Predict**. `round(2.5)` gives 2: rounding to the even number, a classic exam question. |
 | 0:45 | Building it: forms of `import`, `dir`, `__name__`, `sys.path`, packages and subpackages, `pip` and PyPI, and what happens when an import fails. |
@@ -143,7 +143,7 @@ print(a.n, b.n, a is b)
 4. Add `change(degrees)`, which raises or lowers the temperature and updates the highest one if necessary.
 5. Create a thermometer at 20 °C, raise it by 5 and lower it by 8. Print the temperature, the highest one and the °F.
 
-**Check.** It ends up at 17 °C, with a highest temperature of 25 °C, which is 62.6 °F.
+**Check.** It ends up at 17 °C, which is 62.6 °F, with a highest temperature of 25 °C.
 
 ---
 
@@ -234,7 +234,7 @@ print(hasattr(c, "__secret"), hasattr(c, "_Box__secret"))
 
 ### Assignment 20 · Products with a protected price
 
-1. Create the class `Product` with two class attributes: `created = 0` and `VAT = 0.21`.
+1. Create the class `Product` with two class attributes: `created = 0` and `VAT = 0.21` (the sales tax in Spain).
 2. In the constructor, store the name and call `set_price(price)`. Only if the price is valid, add 1 to `Product.created`.
 3. `set_price` stores the price in `self.__price` and raises `ValueError` if it is not positive.
 4. Add `get_price()` and `price_with_vat()`, rounded to the cent.
@@ -280,7 +280,7 @@ print(isinstance(D(), C), issubclass(C, B))
 | Time | What you do |
 |---|---|
 | 0:00 | Going over assignment 20. |
-| 0:15 | **Situation**: asking about a doubt: first the person sitting next to you, then the subject teacher, then your tutor. Always in the same order. |
+| 0:15 | **Situation**: asking a question: first the person sitting next to you, then the subject teacher, then your homeroom teacher. Always in the same order. |
 | 0:25 | **Predict**. The MRO is drawn as a diamond. |
 | 0:45 | Building it: multiple inheritance, `__mro__`, `isinstance`, `issubclass`, `hasattr`, `getattr`, `is` versus `==`, `__repr__`. |
 | 1:20 | Exercises from the chapter. |
@@ -365,7 +365,7 @@ print(list(map(lambda s: s[0][0], students)))
 | Time | What you do |
 |---|---|
 | 0:00 | Going over assignment 22. |
-| 0:15 | **Situation**: sorting a league table by points and, if there is a tie, in alphabetical order. |
+| 0:15 | **Situation**: sorting the league standings by points and, if there is a tie, in alphabetical order. |
 | 0:25 | **Predict**. The `-` in front of the grade reverses only that criterion. |
 | 0:45 | Building it: `match` with sequence patterns, `lambda`, `key`, `map`, `filter`. |
 | 1:20 | Exercises from both chapters. |
@@ -508,7 +508,7 @@ print("3".isdigit(), "3.5".isdigit(), " hello ".strip().title())
 
 ### Assignment 26 · The Caesar cipher
 
-1. Write `caesar(text, k)`, which shifts each letter `k` positions along the English alphabet, going round to the start when it gets to z.
+1. Write `caesar(text, k)`, which shifts each letter `k` positions along the English alphabet, wrapping around to the start when it gets to z.
 2. Capitals stay capitals and lowercase letters stay lowercase. Anything that isn't a letter stays the same.
 3. Use `ord`, `chr` and the remainder `%` 26.
 4. Check that `caesar(caesar(t, k), -k)` returns `t`.
@@ -548,7 +548,7 @@ print(report([]))
 |---|---|
 | 0:00 | Going over assignment 26. |
 | 0:15 | **Situation**: a chain of faults: the car won't start because the battery won't charge because the belt is broken. |
-| 0:25 | **Predict** and viewer: the traceback shows the call stack the other way round. |
+| 0:25 | **Predict** and viewer: the traceback shows the call stack the other way around. |
 | 0:45 | Building it: `assert`, tracebacks, `unittest`, debugging by hypothesis. |
 | 1:20 | Exercises from the chapter. |
 | 1:45 | Exam-style questions, assignment 27 and milestone 2. |
@@ -556,11 +556,11 @@ print(report([]))
 ### Assignment 27 · Tests for the mark
 
 1. Take `mark(grade)` from assignment 13 and change it so that it **raises** `ValueError` if the grade is not between 0 and 10, instead of returning a text.
-2. Write a class `MarkTests(unittest.TestCase)` with three tests: the borders (5, 9, 10), just below them (4.99, 8.99) and out of range, with `assertRaises`.
+2. Write a class `MarkTests(unittest.TestCase)` with three tests: the boundaries (5, 9, 10), just below them (4.99, 8.99) and out of range, with `assertRaises`.
 3. In Colab, run them with `unittest.main(argv=["ignored"], exit=False)`.
 4. Break the function on purpose (change a `<` to `<=`) and see which test fails.
 
-**Check.** All three tests pass with the right function; with `grade <= 5`, the one for the borders fails.
+**Check.** All three tests pass with the right function; with `grade <= 5`, the one for the boundaries fails.
 
 **Milestone 2 of the project.** The project's classes, exceptions and tests.
 
@@ -637,16 +637,16 @@ print(is_prime(9), is_prime(7), is_prime(2))
 
 | Time | What you do |
 |---|---|
-| 0:00 | **Presentations**: 7 minutes per team. A demonstration, one class from the inside, one test that failed and how it was fixed, and what the AI was asked for and what was corrected. |
+| 0:00 | **Presentations**: 7 minutes per team. A demonstration, how one class works inside, one test that failed and how it was fixed, and what the AI was asked for and what was corrected. |
 | 1:30 | Cross-questions: each team asks another one a question. |
-| 1:45 | End of the course: how to sit the PCEP and the PCAP, and where to go from here. |
+| 1:45 | End of the course: how to take the PCEP and the PCAP, and where to go from here. |
 
 ---
 
 (solutions-module-2)=
 ## Solutions
 
-### What comes out in the “Predict” programs
+### Output of the “Predict” programs
 
 | Session | Output | The key |
 |---|---|---|
@@ -661,7 +661,7 @@ print(is_prime(9), is_prime(7), is_prime(2))
 | 24 | `10 6` · `[3, 2, 1] 10` | `triple(double(1))` is 3 · 2; 4 + 3 + 2 + 1 = 10. |
 | 25 | `3 three` · `bytearray(b'Abc')` | 65 is the code for `A`. |
 | 26 | `65 b True True` · `['a', 'b', '', 'c'] x-y-z` · `True False Hello` | Capitals have lower codes than lowercase letters. |
-| 27 | `Average: 5.0` and then `ZeroDivisionError` | The traceback ends on the line in `average`, the division; the cause is whoever called it with an empty list. |
+| 27 | `Average: 5.0` and then `ZeroDivisionError` | The traceback ends on the line in `average`, the division; the cause is in the code that called it with an empty list. |
 | 28 | `True True None` | `return True` is inside the loop: only the divisor 2 is looked at. With 2 the loop makes no passes and the function returns `None`. |
 
 ### Assignment 16
@@ -791,7 +791,7 @@ for s in shapes:
     print(s)
 ```
 
-What comes out, in order: Rectangle with area 1.00, Circle with area 3.14, Rectangle with area 12.00 and Circle with area 12.57. The children inherit the `__str__` from `Shape`, and that `__str__` calls the `area()` of each one: that is polymorphism. (The `lambda` in the `key` is seen in depth in session 23; here it is enough to read it as “sort by area”.)
+What comes out, in order: Rectangle with area 1.00, Circle with area 3.14, Rectangle with area 12.00 and Circle with area 12.57. The children inherit the `__str__` from `Shape`, and that `__str__` calls the `area()` of each one: that is polymorphism. (The `lambda` in the `key` is covered in depth in session 23; here it is enough to read it as “sort by area”.)
 
 ### Assignment 20
 
@@ -827,7 +827,7 @@ except ValueError as e:
 print(notebook.price_with_vat(), Product.created)   # 2.42 2
 ```
 
-The counter goes up **after** `set_price`: if the price is not valid, the exception comes out first and the broken product doesn't count. You have to write `Product.created += 1`; with `self.created += 1` each object would create its own attribute and the class's one would still be 0.
+The counter goes up **after** `set_price`: if the price is not valid, the exception comes out first and the broken product doesn't count. You have to write `Product.created += 1`; with `self.created += 1` each object would create its own attribute and the class attribute would still be 0.
 
 ### Assignment 21
 
@@ -1016,7 +1016,7 @@ secret = caesar("Hello, World!", 3)
 print(secret, caesar(secret, -3), caesar("xyz", 3))   # Khoor, Zruog! Hello, World! abc
 ```
 
-The `% 26` goes round the alphabet, with a negative `k` too: in Python `-1 % 26` is 25.
+The `% 26` wraps around the alphabet, with a negative `k` too: in Python `-1 % 26` is 25.
 
 ### Assignment 27
 
@@ -1039,7 +1039,7 @@ def mark(grade):
 
 
 class MarkTests(unittest.TestCase):
-    def test_borders(self):
+    def test_boundaries(self):
         self.assertEqual(mark(5), "Sufficient")
         self.assertEqual(mark(9), "Excellent")
         self.assertEqual(mark(10), "Excellent")
@@ -1058,7 +1058,7 @@ class MarkTests(unittest.TestCase):
 unittest.main(argv=["ignored"], exit=False)   # Ran 3 tests ... OK
 ```
 
-With `if grade <= 5:` in the first branch, a 5 would give Fail and `test_borders` would fail: border tests are the ones that catch a `<` written as `<=`.
+With `if grade <= 5:` in the first branch, a 5 would give Fail and `test_boundaries` would fail: boundary tests are the ones that catch a `<` written as `<=`.
 
 ### Assignment 28
 

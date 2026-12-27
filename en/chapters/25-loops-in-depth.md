@@ -9,11 +9,11 @@ description: "Loops in depth: skipping, nesting and stopping in time. Python ste
 
 ## Starting point
 
-When you mark exams, you skip the blank ones, go on to the next pile when you finish one and stop when you get to the sheet that says “end”. It isn't a rigid walk from beginning to end: it has shortcuts, levels and a signal to stop.
+When you grade exams, you skip the blank ones, go on to the next pile when you finish one and stop when you get to the sheet that says “end”. It isn't a rigid walk from beginning to end: it has shortcuts, levels and a signal to stop.
 
 ## The question
 
-How do you skip a pass without leaving the loop? How do you repeat something until the user says enough, without knowing how many times it will be? And what happens when you put one loop inside another?
+How do you skip a pass without leaving the loop? How do you repeat something until the user says stop, without knowing how many times it will be? And what happens when you put one loop inside another?
 
 ## The idea
 
@@ -75,7 +75,7 @@ When you run the cells here, in the browser, `input()` doesn't work: the cell ke
 ```
 
 :::{warning} Trap · the infinite loop
-If nothing inside the `while` changes the variable in the condition, the condition never becomes false and the program doesn't end. In the example, if you forgot the last line (reading the next value), the loop would add the 7 forever. In a notebook, you stop it with the stop button; in the terminal, with `Ctrl+C`.
+If nothing inside the `while` changes the variable in the condition, the condition never becomes false and the program doesn't end. In the example, if you forgot the last line of the loop (reading the next value), the loop would add the 7 forever. In a notebook, you stop it with the stop button; in the terminal, with `Ctrl+C`.
 :::
 
 ### 3 · The walrus operator `:=`
@@ -119,7 +119,7 @@ for row in range(1, 4):
 The empty `print()` at the end is in the outer loop: it makes the line break after each row. Going through a table box by box, with its viewer, is in [Lists in depth](22-lists-in-depth.md).
 
 :::{important} `break` only leaves one loop
-In nested loops, `break` and `continue` act on the **innermost** loop they are in. To leave both at once, the usual thing is to put the loops in a function and use `return`.
+In nested loops, `break` and `continue` act on the **innermost** loop they are in. To leave both at once, the usual solution is to put the loops in a function and use `return`.
 :::
 
 ### 6 · `pass`: the gap Python insists on
@@ -139,7 +139,7 @@ print(compute_grade())
 ## Connections
 
 - `break` and `continue` will be joined by the `else` of loops, in [Comprehensions, for…else and match](15-comprehensions.md): a block that runs only if the loop ends without a `break`.
-- The sentinel pattern is the template for any program that reads data until they run out: from a keyboard, a file or a network.
+- The sentinel pattern is the template for any program that reads data until it runs out: from a keyboard, a file or a network.
 - Two nested loops go through a table; three, a cube.
 
 ## What is still missing
@@ -148,7 +148,7 @@ Much of our data comes in as text that has to be cleaned up and presented: names
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"25","titulo":"Exam-style questions","etiqueta":"PCEP"}}

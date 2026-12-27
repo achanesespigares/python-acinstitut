@@ -9,7 +9,7 @@ description: "Exceptions: having a plan B when something goes wrong. Python step
 
 ## Starting point
 
-You are on your way to take the subway and the station is closed for repairs. You don't freeze at the entrance: you take the bus. You had a plan B, even if you hadn't thought it out loud.
+You are on your way to take the subway and the station is closed for repairs. You don't freeze at the entrance: you take the bus. You had a plan B, even if you had never put it into words.
 
 ## The question
 
@@ -39,7 +39,7 @@ The most common exceptions:
 |---|---|---|
 | `ValueError` | the value is no good, even if the type is right | `int("twelve")` |
 | `ZeroDivisionError` | dividing by 0 | `5 / 0` |
-| `TypeError` | operating with types that don't go together | `"5" + 3` |
+| `TypeError` | combining types that don't go together | `"5" + 3` |
 | `IndexError` | a position that doesn't exist in a list | `[1, 2][5]` |
 | `KeyError` | a key that doesn't exist in a dictionary | `{"a": 1}["b"]` |
 | `NameError` | a variable that doesn't exist | `print(x)` without having created `x` |
@@ -113,7 +113,7 @@ print(r)
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Raising your own exceptions","etiqueta":"raise · propagation","idea":"raise raises a ValueError inside root. The function is cut short without reaching the return, its frame disappears and the error goes outside, where the except handles it.","columnas":["x","e","r"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"Raising your own exceptions","etiqueta":"raise · propagation","idea":"raise raises a ValueError inside root. The function is cut short without reaching the return, its frame disappears and the error passes to the code that called it, where the except handles it.","columnas":["x","e","r"],"fila_en":"cada_linea"}}
 ```
 
 With `except ValueError as e`, the variable `e` holds the **exception object**, and you can print its message. Its attribute `e.args` is the tuple with the arguments it was created with: here, `('negative number',)`.
@@ -186,7 +186,7 @@ print(convert("8", 0))
 
 It prints `4.0`, then `Can't do it: ValueError` and `None`, and finally `Can't do it: ZeroDivisionError` and `None`. The variable `e` holds the exception that came up, whichever of the two it was.
 
-At the very top of the hierarchy is not `Exception` but **`BaseException`**. Below it comes `Exception`, the parent of almost every error in a program, and also a few exceptions that are not errors in the program: `SystemExit` (raised by `sys.exit()`), `KeyboardInterrupt` (when you press Ctrl+C to stop a program) and `GeneratorExit`.
+The very top of the hierarchy is not `Exception` but **`BaseException`**. Below it comes `Exception`, the parent of almost every error in a program, and also a few exceptions that are not errors in the program: `SystemExit` (raised by `sys.exit()`), `KeyboardInterrupt` (when you press Ctrl+C to stop a program) and `GeneratorExit`.
 
 ```text
 BaseException
@@ -202,7 +202,7 @@ BaseException
 
 That is why `except Exception:` catches the program's errors but lets Ctrl+C stop it, while an `except:` with no type, or `except BaseException:`, catches everything, even that. The advice is to always catch the most specific thing you can.
 
-Sometimes you want to **make a note** of an error and let it keep going up so that whoever called handles it. A bare `raise`, with nothing after it and inside an `except`, **raises** the same exception **again**:
+Sometimes you want to **make a note** of an error and let it keep going up so that the caller handles it. A bare `raise`, with nothing after it and inside an `except`, **raises** the same exception **again**:
 
 ```{code-cell} python
 def read_grade(text):
@@ -231,13 +231,13 @@ The function gives a warning, `raise` raises the same `ValueError` again, the fu
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"13","titulo":"Exam-style questions","etiqueta":"PCEP"}}
 ```
 
-And these are like those in the PCAP exam, which goes deeper:
+And these are like the ones on the PCAP exam, which goes deeper:
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"13","titulo":"Exam-style questions","etiqueta":"PCAP"}}

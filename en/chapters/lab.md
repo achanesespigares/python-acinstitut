@@ -40,7 +40,7 @@ Both run on the same Python, which the browser downloads only once, and they pas
 - **Open in Mirar y ver ↗**, next to “Run and watch”, takes your program to Mirar y ver: there you see it as **boxes and arrows** (which name points to which object), you can **predict** each step before taking it, or draw a **chart** with its variables. Every viewer in the book has the same link underneath.
 - **Open in the book's lab ↗**, in “Your code” in Mirar y ver, brings it back here, where classes, files, generators and exceptions with their `except` are shown in more detail.
 
-Every viewer, including the one in this lab, has the **Flowchart** button (or the D key): it draws the program's flowchart below the code and, step by step, lights up the block that just ran, marks the next one with a dotted border and counts how many times each condition has gone out through Yes and through No.
+Every viewer, including the one in this lab, has the **Flowchart** button (or the D key): it draws the program's flowchart below the code and, step by step, lights up the block that just ran, marks the next one with a dotted border and counts how many times each condition has come out Yes and how many times No.
 
 ## Ideas for practice
 

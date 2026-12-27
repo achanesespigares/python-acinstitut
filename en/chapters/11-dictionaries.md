@@ -112,7 +112,7 @@ What if you wanted to store several grades per student? A dictionary's value can
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"11","titulo":"Exam-style questions","etiqueta":"PCEP"}}
@@ -130,7 +130,7 @@ Questions like those in the PCEP exam on what you have seen in this chapter. The
    ```
 
 2. **Counting words.** Adapt the letter counter to count how many times each word appears in `"the cat and the dog and the fish"`. Hint: `text.split()` splits the text into a list of words.
-3. **The best grade.** With `grades = {"Ana": 7, "Biel": 5, "Carla": 9}`, write a program that prints the name of the student with the highest grade. Hint: it is the reigning champion, but keeping the name.
+3. **The best grade.** With `grades = {"Ana": 7, "Biel": 5, "Carla": 9}`, write a program that prints the name of the student with the highest grade. Hint: use the reigning champion, but store the name.
 
 The answers are at the end of the chapter.
 

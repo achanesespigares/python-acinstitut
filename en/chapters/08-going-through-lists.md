@@ -46,7 +46,7 @@ print("Total:", total)
 {"config":{"titulo":"Going through a list and adding up","etiqueta":"for · item by item","idea":"The loop doesn't use positions: on each pass, Python hands the variable grade the next item in the list.","lista":"grades","cabecera":3,"puntero":"grade","foco":"vuelta","columnas":["grade","total"],"fila_en":"fin_iteracion"}}
 ```
 
-`total` is a **running total**: it starts at 0, and on each pass it gets whatever `grade` brings added to it. Look at the trace table: the column `total` is the sum so far, up to that box.
+`total` is a **running total**: it starts at 0, and on each pass the value in `grade` is added to it. Look at the trace table: the column `total` is the sum so far, up to that box.
 
 ### 2 · Going by position
 
@@ -66,7 +66,7 @@ print("Average:", total / len(grades))
 {"config":{"titulo":"Going by position","etiqueta":"for · with an index","idea":"Here the loop goes through positions: i is 0, 1, 2… and grades[i] looks up the box at that position.","lista":"grades","cabecera":3,"puntero":"i","foco":"i","columnas":["i","grades[i]","total"],"fila_en":"fin_iteracion","soltar":5}}
 ```
 
-`range(len(grades))` produces the numbers 0, 1, 2, 3 and 4: exactly the positions of a list with 5 boxes. The last one is 4, not 5. That is what comes of starting to count positions at 0.
+`range(len(grades))` produces the numbers 0, 1, 2, 3 and 4: exactly the positions of a list with 5 boxes. The last one is 4, not 5. That is because positions start at 0.
 
 ### 3 · The reigning champion
 
@@ -115,7 +115,7 @@ Here the loop is a `while`, because we don't know in advance how many boxes we w
 
 ## Connections
 
-- The **sum** leads to the average, and the average to statistics: the chapter on functions will start with `average(numbers)`.
+- The **sum** leads to the average, and the average to statistics: you will write your own `average` function in [Testing and debugging](20-testing-and-debugging.md).
 - The **reigning champion** is the seed of sorting algorithms: sorting is finding the maximum over and over again.
 - The **running total**, the **counter** and the **reigning champion** are the three patterns you will recognize in almost every program that goes through data.
 
@@ -125,7 +125,7 @@ To find the 6 we looked at the boxes one by one. If the list were **sorted**, wo
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"08","titulo":"Exam-style questions","etiqueta":"PCEP"}}
@@ -157,6 +157,6 @@ The answers are at the end of the chapter.
 
 ## Answers
 
-1. The table has 5 passes: `grade` is 7, 4, 9, 6, 3 and `passed` is 1, 1, 2, 3, 3. It prints **3**. `passed` is a **counter**: it adds 1 every time the condition holds.
+1. The table has 5 rows, one per pass: `grade` is 7, 4, 9, 6, 3 and `passed` is 1, 1, 2, 3, 3. It prints **3**. `passed` is a **counter**: it adds 1 every time the condition holds.
 2. It prints **1** and **4**: the positions of the grades below 5 (the 4 and the 3). Careful: it prints positions, not grades.
-3. It prints **It is not there**. When `i` reaches 5, the first part of the `and`, `i < len(grades)`, is already `False`, and Python doesn't evaluate the second: it never tries to read `grades[5]`. If you wrote the two conditions the other way round, the program would give an `IndexError`. Order matters.
+3. It prints **It is not there**. When `i` reaches 5, the first part of the `and`, `i < len(grades)`, is already `False`, and Python doesn't evaluate the second: it never tries to read `grades[5]`. If you wrote the two conditions the other way around, the program would give an `IndexError`. Order matters.

@@ -78,14 +78,14 @@ Extensions:
 
 | Criterion | 0 | 1 | 2 |
 |---|---|---|---|
-| **It works** | Some minimum operation fails | Everything works with good data | Everything works, even loading a file that doesn't exist |
+| **It works** | One of the required operations fails | Everything works with good data | Everything works, even loading a file that doesn't exist |
 | **Class design** | No inheritance | Inheritance, but with repeated code in the children | Clean inheritance: what is common in the parent, what is specific in each child |
 | **Exceptions** | Generic errors | Exceptions of your own, but with no hierarchy | A hierarchy of your own, with clear messages |
 | **Tests** | None | Tests that only cover what works | Tests of the error cases and of saving and loading |
 | **Package and style** | Everything in one file | A package with modules | A package with modules, clear names and docstrings |
 | **Git and teamwork** | No repository | A repository with commits | Branches, reviews and commits with messages that explain |
 | **Use of AI** | No record | Incomplete record | A record with what was checked and what was corrected |
-| **Presentation** | It can't be followed | The use is clear | The design is clear, and an error and its fix are explained |
+| **Presentation** | It can't be followed | It is clear how to use it | The design is clear, and an error and its fix are explained |
 | **Extensions** | None | One | Two or more |
 
 Project grade: the sum of the nine criteria, out of 18, converted to a scale of 10.
@@ -98,7 +98,7 @@ The delicate moment is session 28: teams that haven't shared out the work well r
 
 ## Reference solution
 
-One possible solution, for the teacher only. It is five files, each in its own Colab cell. The four tests pass.
+One possible solution, for the teacher only. It consists of five files, each in its own Colab cell. The four tests pass.
 
 ### `library/__init__.py`
 

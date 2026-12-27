@@ -3,11 +3,11 @@ title: How to read this book
 description: "How to read this book. Python step by step, with viewers and flowcharts."
 ---
 
-Every chapter follows the same path, that of the genetic-constructive method: an everyday **starting point**, the **question** that makes it general, the smallest **idea** that holds it up, **building it** in code, its **connections** with other topics and **what is still missing**, which leaves the door open to the next chapter.
+Every chapter follows the same path, the one used in the genetic-constructive method: an everyday **starting point**, the **question** that makes it general, the smallest **idea** that holds it up, **building it** in code, its **connections** with other topics and **what is still missing**, which leaves the door open to the next chapter.
 
 ## The viewers
 
-Below the key programs you will find a viewer like the ones in the next chapters. This is how to use it:
+Below the key programs you will find a viewer. This is how to use it:
 
 - **Step ▶** runs the next line. **◀** goes back.
 - The line marked **▶** is the one that just ran; the one marked **▷** runs next.

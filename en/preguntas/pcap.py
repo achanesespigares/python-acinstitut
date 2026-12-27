@@ -84,13 +84,13 @@ P("P13-3", "13", 2, "What does this program print?", ["ValueError ('bad',)", "Ex
   "`as e` stores the exception object, which is still a `ValueError` even though `except Exception` catches it. `e.args` is the tuple of arguments.",
   code='try:\n    raise ValueError("bad")\nexcept Exception as e:\n    print(type(e).__name__, e.args)', v="salida", mono=True)
 P("P13-4", "13", 2, "What does this program print?", ["L", "I", "L\nI", "It raises IndexError"], 0,
-  "`IndexError` is a subclass of `LookupError`, so the first `except` already catches it and the second one is never looked at.",
+  "`IndexError` is a subclass of `LookupError`, so the first `except` already catches it and the second one is never checked.",
   code='try:\n    [1, 2][3]\nexcept LookupError:\n    print("L")\nexcept IndexError:\n    print("I")', v="salida", mono=True)
 P("P13-5", "13", 2, "What does this program print?", ["True False", "True True", "False False", "False True"], 0,
   "`ZeroDivisionError` comes below `ArithmeticError`; `ValueError` doesn't, it comes directly below `Exception`.",
   code="print(issubclass(ZeroDivisionError, ArithmeticError), issubclass(ValueError, ArithmeticError))", v="salida")
 P("P13-6", "13", 2, "What does this program print?", ["g", "It raises ZeroDivisionError", "None", "1"], 0,
-  "The error is born in `f`, which doesn't handle it: it propagates to `g`, which catches it and returns `\"g\"`.",
+  "The error starts in `f`, which doesn't handle it: it propagates to `g`, which catches it and returns `\"g\"`.",
   code='def f():\n    return 1 / 0\n\ndef g():\n    try:\n        return f()\n    except ZeroDivisionError:\n        return "g"\n\nprint(g())', v="salida")
 P("P13-7", "13", 2, "What does this program print?", ["inside\noutside", "inside", "outside", "It raises ValueError"], 0,
   "A bare `raise` inside an `except` raises the same exception again, and the outer `try` catches it.",
@@ -106,7 +106,7 @@ P("P13-10", "13", 2, "What does this program print?", ["V 12", "It raises Invali
   code='class InvalidGrade(ValueError):\n    pass\n\ntry:\n    raise InvalidGrade("12")\nexcept ValueError as e:\n    print("V", e)', v="salida")
 
 P("P13-11", "13", 2, "What does this program print?", ["Z", "V", "Z\nV", "It raises ZeroDivisionError"], 0,
-  "An `except` with a tuple handles any of its types. `1 / 0` raises `ZeroDivisionError`, which is in the tuple of the first one: it prints Z and the second is not looked at.",
+  "An `except` with a tuple handles any of its types. `1 / 0` raises `ZeroDivisionError`, which is in the tuple of the first one: it prints Z and the second one is never checked.",
   code='try:\n    1 / 0\nexcept (ValueError, ZeroDivisionError):\n    print("Z")\nexcept Exception:\n    print("V")', v="salida", mono=True)
 P("P13-12", "13", 2, "What does this program print?", ["False True", "True True", "True False", "False False"], 0,
   "`KeyboardInterrupt` (Ctrl+C) is not an error in the program: it comes directly below `BaseException`, not below `Exception`. That is why `except Exception` doesn't keep you from stopping the program with Ctrl+C.",
@@ -120,7 +120,7 @@ P("P19-1", "19", 3, "What does this program print?", ["32 d", "-32 d", "32 c", "
   "Lowercase letters are 32 code points after uppercase ones (`a` = 97, `A` = 65). `chr(ord(\"c\") + 1)` is the next letter.",
   code='print(ord("a") - ord("A"), chr(ord("c") + 1))', v="salida")
 P("P19-2", "19", 3, "What does this program print?", ["True True", "False False", "True False", "False True"], 0,
-  "Code points are compared: `Z` (90) goes before `a` (97), and in `\"10\" < \"9\"` what decides is `\"1\" < \"9\"`. They are texts, not numbers.",
+  "Code points are compared: `Z` (90) goes before `a` (97), and in `\"10\" < \"9\"` what decides is `\"1\" < \"9\"`. They are text, not numbers.",
   code='print("Zebra" < "apple", "10" < "9")', v="salida")
 P("P19-3", "19", 3, "What does this program print?", [r"b'pi\xc3\xb1ata' 7", "b'piñata' 6", r"b'pi\xf1ata' 6", "'piñata' 7"], 0,
   "In UTF-8, `ñ` takes up two bytes (`c3 b1`). That is why the string has 6 characters but 7 bytes.",
@@ -169,27 +169,27 @@ P("P14-6", "14", 4, "What does this program print?", ["A True", "A False", "It r
 P("P14-7", "14", 4, "What does this program print?", ["11", "10", "1", "It raises AttributeError"], 0,
   "`super().__init__()` runs the `__init__` of `A` (which sets `v = 1`) and then `B` adds 10 to it.",
   code="class A:\n    def __init__(self):\n        self.v = 1\n\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        self.v += 10\n\nprint(B().v)", v="salida")
-P("P14-8", "14", 4, "Which principle consists in bringing together in an object its data and the methods that handle them, protecting the internal details?",
+P("P14-8", "14", 4, "Which principle means keeping an object's data together with the methods that work on it, and protecting the internal details?",
   ["Encapsulation", "Inheritance", "Polymorphism", "Recursion"], 0,
   "That is encapsulation. Inheritance reuses one class in another, and polymorphism lets different objects respond to the same method.")
 
 P("P18-1", "18", 4, "What does this program print?", ["5 0 0", "5 5 5", "5 5 0", "0 0 0"], 0,
-  "`a.n = 5` creates an instance attribute in `a` that **hides** the class's one for `a` only. `b` and the class still have 0.",
+  "`a.n = 5` creates an instance attribute in `a` that **hides** the class attribute for `a` only. `b` and the class still have 0.",
   code="class X:\n    n = 0\n\na = X()\nb = X()\na.n = 5\nprint(a.n, b.n, X.n)", v="salida")
 P("P18-2", "18", 4, "What does this program print?", ["2", "1", "0", "It raises AttributeError"], 0,
-  "`X.n` is a class attribute, just one for everybody. Each new object adds one to it.",
+  "`X.n` is a class attribute, just one, shared by all the objects. Each new object adds one to it.",
   code="class X:\n    n = 0\n    def __init__(self):\n        X.n += 1\n\nX()\nX()\nprint(X.n)", v="salida")
 P("P18-3", "18", 4, "What does this program print?", ["[1, 2]", "[1]", "[2]", "[]"], 0,
   "`items` is a **class** attribute and is mutable: `self.items.append` modifies the list shared by all the objects.",
   code="class X:\n    items = []\n    def __init__(self, v):\n        self.items.append(v)\n\na = X(1)\nb = X(2)\nprint(a.items)", v="salida", mono=True)
 P("P18-4", "18", 4, "What does this program print?", ["{'_C__s': 1}", "{'__s': 1}", "{'s': 1}", "{}"], 0,
-  "An attribute that starts with two underscores is stored with the name of the class in front: it is name mangling.",
+  "An attribute that starts with two underscores is stored with the name of the class in front: this is name mangling.",
   code="class C:\n    def __init__(self):\n        self.__s = 1\n\nprint(C().__dict__)", v="salida", mono=True)
 P("P18-5", "18", 4, "What happens when you run this program?", ["It prints 1", "It raises AttributeError", "It prints None", "It raises NameError"], 1,
   "Outside the class, `__s` doesn't exist under that name: it is called `_C__s`.",
   code="class C:\n    def __init__(self):\n        self.__s = 1\n\nprint(C().__s)", v="error", err="AttributeError")
 P("P18-6", "18", 4, "What does this program print?", ["BA", "B", "A", "AB"], 0,
-  "`B.f` overrides `A.f`, but it calls the parent's one with `super().f()` and adds its own part in front.",
+  "`B.f` overrides `A.f`, but it calls the parent's version with `super().f()` and adds its own part in front.",
   code='class A:\n    def f(self):\n        return "A"\n\nclass B(A):\n    def f(self):\n        return "B" + super().f()\n\nprint(B().f())', v="salida")
 P("P18-7", "18", 4, "What does this program print?", ["C", "A", "B", "It raises AttributeError"], 0,
   "The MRO of `D` is `D, B, C, A`. `B` has no `f`, so Python keeps looking and finds it in `C` before it gets to `A`.",
@@ -204,7 +204,7 @@ P("P18-10", "18", 4, "What does this program print?", ["1 0 False", "1 None Fals
   "`getattr(obj, name, default)` returns the default value if the attribute doesn't exist, without raising an error.",
   code='class P:\n    def __init__(self):\n        self.x = 1\n\np = P()\nprint(getattr(p, "x"), getattr(p, "y", 0), hasattr(p, "y"))', v="salida")
 P("P18-11", "18", 4, "What does this program print?", ["woof meow", "meow woof", "woof", "It raises AttributeError"], 0,
-  "It is polymorphism: objects of different classes respond to the same method `speak`, each in its own way.",
+  "This is polymorphism: objects of different classes respond to the same method `speak`, each in its own way.",
   code='class Cat:\n    def speak(self):\n        return "meow"\n\nclass Dog:\n    def speak(self):\n        return "woof"\n\nprint(*[a.speak() for a in [Dog(), Cat()]])', v="salida")
 P("P18-12", "18", 4, "What does this program print?", ["True False", "True True", "False False", "False True"], 0,
   "The two lists have the same value (`==`), but they are two different objects (`is`).",
@@ -271,7 +271,7 @@ P("P16-5", "16", 5, "What does this program print?", ["8", "9", "6", "It raises 
   "`power(3)` returns a function that **remembers** `e = 3` even though `power` has already finished: it is a closure.",
   code="def power(e):\n    return lambda b: b ** e\n\ncube = power(3)\nprint(cube(2))", v="salida")
 P("P16-6", "16", 5, "What does this program print?", ["['ccc', 'bb', 'a']", "['a', 'bb', 'ccc']", "['ccc', 'a', 'bb']", "[3, 2, 1]"], 0,
-  "`key=len` sorts by length and `reverse=True`, from highest to lowest.",
+  "`key=len` sorts by length and `reverse=True` puts the longest first.",
   code='print(sorted(["bb", "a", "ccc"], key=len, reverse=True))', v="salida", mono=True)
 P("P16-7", "16", 5, "What does this program print?", ["20 f", "20 g", "f 20", "It raises TypeError"], 0,
   "`g = f` doesn't copy the function: it is another label for the same function object, which is still called `f`.",
@@ -279,7 +279,7 @@ P("P16-7", "16", 5, "What does this program print?", ["20 f", "20 g", "f 20", "I
 P("P16-8", "16", 5, "When is a function with `def` better than a lambda?",
   ["When the logic doesn't fit in one expression or is going to be used in several places", "Whenever it has parameters",
    "Never: lambdas are always clearer", "When it is passed as the key to sorted"], 0,
-  "A lambda is a single expression, meant to be used and thrown away. If the logic grows or is reused, a function with a name is easier to read and to test.")
+  "A lambda is a single expression, meant to be used just once. If the logic grows or is reused, a function with a name is easier to read and to test.")
 
 P("P17-1", "17", 5, "Which mode opens a file for **reading bytes**?", ['"rb"', '"rt"', '"w+"', '"a"'], 0,
   "The `b` means binary mode; the `t` (or nothing) is text mode. `\"w+\"` reads and writes, but as text, and empties the file.", mono=True)
@@ -287,13 +287,13 @@ P("P17-2", "17", 5, "What does this program print?", ["bytearray(b'Abc')", "byte
   "A `bytearray` can be modified one box at a time; each box is a number from 0 to 255, and 65 is `A`.",
   code='data = bytearray(b"abc")\ndata[0] = 65\nprint(data)', v="salida", mono=True)
 P("P17-3", "17", 5, "What does this program print?", ["3 255", "3 -1", "6 255", "3 b'\\xff'"], 0,
-  "Three bytes are written. Reading in mode `\"rb\"` gives you `bytes`, and one position of a `bytes` is an integer.",
+  "Three bytes are written. Reading in mode `\"rb\"` gives you `bytes`, and each position in a `bytes` object is an integer.",
   code='with open("x.bin", "wb") as f:\n    f.write(bytes([1, 2, 255]))\nwith open("x.bin", "rb") as f:\n    b = f.read()\nprint(len(b), b[2])', v="salida", mono=True)
 P("P17-4", "17", 5, "What does this program print?", ["grades.txt .txt 2026", "grades .txt data", "grades.txt txt 2026", "grades.txt .txt data/2026"], 0,
   "The operator `/` joins pieces of a path. `name` is the name with its extension, `suffix` the extension with its dot and `parent` the folder that contains it.",
   code='from pathlib import Path\np = Path("data") / "2026" / "grades.txt"\nprint(p.name, p.suffix, p.parent.name)', v="salida", mono=True)
 P("P17-5", "17", 5, "What happens when you run this program?", ["It raises FileExistsError", "It empties the file", "Nothing happens", "It raises PermissionError"], 0,
-  "Mode `\"x\"` creates the file and fails if it already exists: the second opening raises `FileExistsError`.",
+  "Mode `\"x\"` creates the file and fails if it already exists: the second `open` raises `FileExistsError`.",
   code='with open("n.txt", "x") as f:\n    pass\nwith open("n.txt", "x") as f:\n    pass', v="error", err="FileExistsError")
 P("P17-6", "17", 5, "Which stream do error messages and tracebacks come out of?", ["sys.stderr", "sys.stdout", "sys.stdin", "sys.path"], 0,
   "`sys.stderr` is the error output; `sys.stdout`, the normal one, and `sys.stdin`, the input. `sys.path` is not a stream.", mono=True)
@@ -312,7 +312,7 @@ P("P20-3", "20", 6, "What happens when you run this program?", ["It raises Asser
   code='def double(x):\n    return x * 3\n\nassert double(2) == 4, "double is wrong"', v="error", err="AssertionError")
 P("P20-4", "20", 6, "In a traceback, where do the type of error and its message appear?",
   ["On the last line", "On the first line", "On the middle line", "Nowhere: you have to work it out from the code"], 0,
-  "You read a traceback from the bottom up: the last line says what the error was, and the ones above, where the program went through.")
+  "You read a traceback from the bottom up: the last line says what the error was, and the ones above it, the path the program took to get there.")
 P("P20-5", "20", 6, "In `unittest`, which methods of a `TestCase` are run as tests?",
   ["The ones that start with test", "All the methods in the class", "The ones that end in _test", "Only the main method"], 0,
   "`unittest` looks for the methods whose name starts with `test` and runs each one as an independent test.")
@@ -331,7 +331,7 @@ P("P20-9", "20", 6, "What is a **branch** for in Git?",
   ["For working on a change in parallel without touching the main line", "For deleting the project's history",
    "For copying the repository to another computer", "For running the tests automatically"], 0,
   "Each improvement is made on its own branch and is merged into the main one, normally with a reviewed pull request, when it is ready.")
-P("P20-10", "20", 6, "When does a **conflict** come up on merging two branches?",
+P("P20-10", "20", 6, "When does a **conflict** come up when you merge two branches?",
   ["When both have changed the same lines in a file", "When both branches have commits",
    "When one branch has more files than the other", "When you use a pull request"], 0,
   "Git doesn't know which of the two changes to keep, and a person has to decide. You prevent conflicts with short-lived branches, by merging often and by talking with your team.")
@@ -346,4 +346,4 @@ P("P20-12", "20", 6, "An AI assistant proposes some code. What should you do bef
 P("P20-13", "20", 6, "What should you never paste into an AI assistant?",
   ["API keys and other people's personal data", "The text of an exercise",
    "A Python error message", "A code example with made-up data"], 0,
-  "Credentials, personal data and code you can't share are protected. If you need an example, use made-up data.")
+  "Credentials, personal data and code you can't share must be protected. If you need an example, use made-up data.")

@@ -9,7 +9,7 @@ description: "Conditionals: doing one thing or another depending on what happens
 
 ## Starting point
 
-In the morning you look out of the window: if it's raining, you take your umbrella; if not, you leave it at home. You don't think twice about it. You have made a decision with a yes-or-no question.
+In the morning you look out the window: if it's raining, you take your umbrella; if not, you leave it at home. You don't think twice about it. You have made a decision with a yes-or-no question.
 
 ## The question
 
@@ -125,14 +125,14 @@ print(year, "leap year:", leap)
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Is it a leap year?","etiqueta":"elif · breaking it down","idea":"Each question uses the remainder % to find out whether year is a multiple of something. 1900 is not a multiple of 400, but it is a multiple of 100: it is not a leap year, and it ends there.","columnas":["year","leap"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"config":{"titulo":"Is it a leap year?","etiqueta":"elif · breaking it down","idea":"Each question uses the remainder % to find out whether year is a multiple of something. 1900 is not a multiple of 400, but it is a multiple of 100: it is not a leap year, and no more questions are asked.","columnas":["year","leap"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 Change the year in the cell (try 2000, 2024 and 2026) and run it again.
 
 ### Compound conditions
 
-You can combine several conditions into one with `and` (both must hold), `or` (one is enough) and `not` (turns it around). The leap year fits on one line:
+You can combine several conditions into one with `and` (both must hold), `or` (one is enough) and `not` (turns it around). The leap-year test fits on one line:
 
 ```{code-cell} python
 year = 2024
@@ -171,7 +171,7 @@ With 9.5 it prints all three lines; with a 7, just `Pass` and `The end`; with a 
 
 ## Connections
 
-- `if` is the second piece of every algorithm. With assignment and iteration, you now have all three.
+- `if` is the second piece of every algorithm. Together with assignment and iteration, it completes the set of three.
 - Inside a loop, an `if` becomes a filter or a reigning champion, as you will see in [Going through lists](08-going-through-lists.md).
 
 ## What is still missing
@@ -180,7 +180,7 @@ What if you had to give a mark to all 30 students in the class? Would you copy t
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"06","titulo":"Exam-style questions","etiqueta":"PCEP"}}

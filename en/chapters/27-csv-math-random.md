@@ -105,10 +105,10 @@ print(math.sqrt(16), math.pi, math.factorial(5), math.hypot(3, 4))
 | `math.ceil(x)` | rounds **up** (to the integer greater than or equal to it) | `3` | `-2` |
 | `math.floor(x)` | rounds **down** (to the integer less than or equal to it) | `2` | `-3` |
 | `math.trunc(x)` | **removes** the decimals | `2` | `-2` |
-| `round(x)` | rounds to the nearest one | `3` | `-2` |
+| `round(x)` | rounds to the nearest integer | `3` | `-2` |
 
 :::{warning} Trap · negatives and `round`
-With negatives, “down” means towards the smaller number: `floor(-2.5)` is `-3`, while `trunc(-2.5)` is `-2`. And `round` rounds ties (`.5`) to the nearest **even** number: `round(2.5)` gives `2` and `round(3.5)` gives `4`.
+With negatives, “down” means toward the smaller number: `floor(-2.5)` is `-3`, while `trunc(-2.5)` is `-2`. And `round` rounds ties (`.5`) to the nearest **even** number: `round(2.5)` gives `2` and `round(3.5)` gives `4`.
 :::
 
 ### 4 · The `random` module: chance you can repeat
@@ -149,7 +149,7 @@ This completes the PCEP syllabus. What comes next is the PCAP, and it starts wit
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"27","titulo":"Exam-style questions","etiqueta":"PCEP"}}
@@ -161,7 +161,7 @@ Questions like those in the PCEP exam on what you have seen in this chapter. The
 2. **Adding a row.** Add the row `Carla,8` at the end of `grades.csv` without deleting the previous ones.
 3. **What does it print?** `print(math.ceil(4.01), math.floor(-0.5), math.trunc(9.99), round(0.5))`
 4. **Teams.** With `random`, split `["Ana", "Biel", "Carla", "Dani"]` into two teams of two, at random.
-5. **A loaded die?** Simulate 1000 rolls of a die with `randint` and count how many times each number comes up using a dictionary.
+5. **A loaded die?** Simulate 1000 rolls of a die with `randint` and use a dictionary to count how many times each number comes up.
 
 The answers are at the end of the chapter.
 

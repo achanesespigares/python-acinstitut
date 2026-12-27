@@ -1,15 +1,15 @@
 ---
 title: Tuples and sets
-subtitle: Collections you don't touch and collections with no repeats
+subtitle: Collections you can't change and collections with no repeats
 kernelspec:
   name: python3
   display_name: Python 3
-description: "Tuples and sets: collections you don't touch and collections with no repeats. Python step by step, with viewers and flowcharts."
+description: "Tuples and sets: collections you can't change and collections with no repeats. Python step by step, with viewers and flowcharts."
 ---
 
 ## Starting point
 
-A date of birth doesn't change: if it did, it would be someone else's. A shopping list, on the other hand, changes every day. And on the guest list for a party it makes no sense to write anyone down twice. Each type of collection answers one of these needs.
+A date of birth doesn't change: if it did, it would be someone else's. A shopping list, on the other hand, changes every day. And on the guest list for a party it makes no sense to write anyone down twice. Each type of collection meets one of these needs.
 
 ## The question
 
@@ -23,7 +23,7 @@ How do you store a group of values that must never change? And how do you store 
 | Does it have order and positions? | yes | yes | **no** |
 | Can it be modified? | yes | **no** | yes (adding and removing) |
 | Does it allow repeats? | yes | yes | **no** |
-| What for | data that change | fixed data, several values together | membership, removing repeats |
+| What for | data that changes | fixed data, several values together | membership, removing repeats |
 
 ## Building it
 
@@ -68,7 +68,7 @@ print(student, student[1][0])
 
 ### 3 · Packing and unpacking
 
-Python puts values together into a tuple automatically (it **packs** them) and can share them out among several variables (it **unpacks** them). That way a function can return several values at once.
+Python puts values together into a tuple automatically (it **packs** them) and can spread them across several variables (it **unpacks** them). That way a function can return several values at once.
 
 :::{tip} Predict
 `minmax` returns two things. How do they get to `low` and `high`?
@@ -97,7 +97,7 @@ for name, grade in [("Ana", 7), ("Biel", 9)]:
     print(name, "got a", grade)
 ```
 
-If the number of variables doesn't match the number of values, you get `ValueError: too many values to unpack`.
+If the number of variables doesn't match the number of values, you get a `ValueError`: `too many values to unpack` if there are too many values, or `not enough values to unpack` if there are too few.
 
 ### 4 · Sets: no repeats and no order
 
@@ -169,7 +169,7 @@ $ python -m timeit -s "numbers = set(range(10_000))" "9_999 in numbers"
 
 What comes after `-s` is prepared once and is not timed. The rest, the search, is repeated: `timeit` tries 1, 2, 5, 10, 20, 50… loops until all of them together take at least 0.2 seconds, and does that batch 5 times. Of the 5, it keeps the fastest (“best of 5”) and divides it by the number of loops. Searching in the list took 51.5 microseconds (millionths of a second); in the set, 16.9 nanoseconds (billionths). Some three thousand times less.
 
-The list looks box by box, and to get to 9,999 it compares ten thousand times. The set works out where the number should be, like the keys of a dictionary, and looks only there. That is why, with more items, the list takes longer and the set doesn't:
+The list looks box by box, and to get to 9,999 it makes ten thousand comparisons. The set works out where the number should be, like the keys of a dictionary, and looks only there. That is why, with more items, the list takes longer and the set doesn't:
 
 | Items | `in` on the list | `in` on the set |
 |---|---|---|
@@ -197,7 +197,7 @@ Each measurement is a thousand searches (`number=1000`), so, multiplied by a tho
 
 The measurement changes every time. **Why look at the fastest?** The `timeit` documentation explains it: the lowest measurement is as fast as your machine can run that code, and the higher ones are not due to Python going slower, but to other programs getting in the way while you measure. That is why it advises you to keep the minimum, and not the average. We checked this by keeping the computer's two cores busy with two other tasks: the five measurements came out between 103.4 and 111.4 µs, twice as much. The code was the same; what had changed was the machine.
 
-**Measure what matters.** With the five names in a group, searching for `"Eva"` in a list took 31.9 ns, and in a set, 10.4 ns. That is 20 nanoseconds: with so few data, you choose the set if you want no repeats, not for its speed. And don't trust a single measurement: repeat it, and if you change the code, measure again on the same computer. These figures are from our test computer, with Python 3.14.6; on yours you will get different ones, but the list should still be far behind the set.
+**Measure what matters.** With the five names in a group, searching for `"Eva"` in a list took 31.9 ns, and in a set, 10.4 ns. The difference is about 20 nanoseconds: with so little data, you choose the set if you want no repeats, not for its speed. And don't trust a single measurement: repeat it, and if you change the code, measure again on the same computer. These figures are from our test computer, with Python 3.14.6; on yours you will get different ones, but the list should still be far behind the set.
 
 ## Connections
 
@@ -212,7 +212,7 @@ The measurement changes every time. **Why look at the fastest?** The `timeit` do
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"23","titulo":"Exam-style questions","etiqueta":"PCEP"}}

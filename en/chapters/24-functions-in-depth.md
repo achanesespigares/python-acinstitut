@@ -64,7 +64,7 @@ for call in ["final_price()", "final_price(100, 10, 5, 3)", "final_price(100, pr
 
 ### 2 · Any number of arguments: `*args`
 
-A parameter with `*` in front gathers all the loose arguments that come in into a **tuple**.
+A parameter with `*` in front gathers all the separate arguments it receives into a **tuple**.
 
 :::{tip} Predict
 In the first call, what is `grades` inside the function? And in the second?
@@ -82,10 +82,10 @@ print(average(5))
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"An average for any number of grades","etiqueta":"*args · tuple","idea":"The * in *grades gathers all the loose arguments into a tuple: (6, 8, 10) in the first call and (5,) in the second. Inside, you go through grades like any other tuple.","columnas":["total"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"An average for any number of grades","etiqueta":"*args · tuple","idea":"The * in *grades gathers all the separate arguments into a tuple: (6, 8, 10) in the first call and (5,) in the second. Inside, you go through grades like any other tuple.","columnas":["total"],"fila_en":"cada_linea"}}
 ```
 
-### 3 · Free keyword arguments: `**kwargs`
+### 3 · Any keyword arguments: `**kwargs`
 
 Two asterisks gather into a **dictionary** the keyword arguments that don't match any parameter:
 
@@ -108,7 +108,7 @@ everything(1)
 everything(1, 5, 7, 8, x=3)
 ```
 
-By convention they are called `args` and `kwargs`, but what matters is the asterisks. And the other way round: a `*` in the **call** shares a list out into loose arguments: `average(*[6, 8, 10])` is the same as `average(6, 8, 10)`.
+By convention they are called `args` and `kwargs`, but what matters is the asterisks. And the other way around: a `*` in the **call** spreads a list out into separate arguments: `average(*[6, 8, 10])` is the same as `average(6, 8, 10)`.
 
 ### 4 · To return or not to return
 
@@ -150,13 +150,13 @@ print(counter, x)
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Two variables with the same name","etiqueta":"global · local · shadowing","idea":"add_one declares global counter, so it changes the one outside. try_it doesn't declare it: its counter = 100 creates a new local variable that hides the global one only while the function lasts. Outside, counter is still 2.","columnas":["counter","x"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"Two variables with the same name","etiqueta":"global · local · shadowing","idea":"add_one declares global counter, so it changes the one outside. try_it doesn't declare it: its counter = 100 creates a new local variable that hides the global one only while the function runs. Outside, counter is still 2.","columnas":["counter","x"],"fila_en":"cada_linea"}}
 ```
 
 When a local variable has the same name as a global one, it **shadows** it: inside the function, that name refers to the local one.
 
 :::{warning} Trap · reading and assigning the same variable
-If a function **assigns** a variable at any point, Python considers it local in the **whole** function. That is why this fails:
+If a function **assigns to** a variable at any point, Python considers it local in the **whole** function. That is why this fails:
 
 ```python
 total = 0
@@ -168,7 +168,7 @@ Either you declare `global total` or, much better, you pass the value as an argu
 :::
 
 :::{important} Few globals
-When a function changes global variables, the program gets hard to follow: to understand what `counter` is, you have to read every function that touches it. The advice is that each function receives what it needs through its parameters and hands over its result with `return`.
+When a function changes global variables, the program gets hard to follow: to know what value `counter` has, you have to read every function that touches it. The advice is that each function receives what it needs through its parameters and hands over its result with `return`.
 :::
 
 ## Connections
@@ -183,7 +183,7 @@ In `average` we went through `grades` with a `for`. Loops have more tools than t
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"24","titulo":"Exam-style questions","etiqueta":"PCEP"}}

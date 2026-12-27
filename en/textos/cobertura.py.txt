@@ -140,13 +140,13 @@ El texto oficial completo, en inglés, está en ⟹The complete official text is
 :::{note} Cómo se comprueba⟹:::{note} How it is checked
 La página la escribe el script `herramientas/cobertura.py`. Para cada objetivo, ⟹The page is written by the script `herramientas/cobertura.py`. For each objective, 
 busca en los capítulos indicados los términos que ese objetivo exige: ✓ si están todos, ◐ si falta alguno ⟹it looks in the chapters given for the terms that the objective requires: ✓ if they are all there, ◐ if one is missing 
-(y dice cuál) y ✗ si no hay ninguno. Si un capítulo cambia, se vuelve a ejecutar y la página se pone al día sola.⟹(and it says which) and ✗ if there are none. If a chapter changes, it is run again and the page updates itself.
+(y dice cuál) y ✗ si no hay ninguno. Si un capítulo cambia, se vuelve a ejecutar y la página se pone al día sola.⟹(and it says which) and ✗ if there are none. If a chapter changes, the script is run again and the page is updated.
  preguntas en {ex["minutos"]} minutos; se aprueba con el {ex["aprobado"]} %. ⟹ questions in {ex["minutos"]} minutes; the passing score is {ex["aprobado"]}%. 
 Puedes practicarlo entero en el [simulacro]⟹You can practice the whole of it in the [mock exam]
 .replace(".", ",")⟹
 {peso_txt} % | {ok} de ⟹{peso_txt}% | {ok} of 
 ### Sección {num}⟹### Section {num}
-{items} preguntas del examen ({peso_txt} %) · {banco.get(num, 0)} preguntas en el banco del libro⟹{items} questions in the exam ({peso_txt}%) · {banco.get(num, 0)} questions in the question bank
+{items} preguntas del examen ({peso_txt} %) · {banco.get(num, 0)} preguntas en el banco del libro⟹{items} questions in the exam ({peso_txt}%) · {banco.get(num, 0)} questions in the bank of this book
 | Objetivo | Qué pide | Dónde está en el libro | |⟹| Objective | What it asks for | Where it is in the book | |
 {estado} falta: ⟹{estado} missing: 
 {total_ok} de {total} objetivos cubiertos⟹{total_ok} of {total} objectives covered
@@ -158,4 +158,4 @@ Lo que el libro **añade** por su cuenta, porque ayuda a entender, es la parte d
 (especificación, algoritmo y trazas), los generadores y el laboratorio.⟹(specification, algorithm and traces), generators and the lab.
 estado, "falta:"⟹estado, "missing:"
 print("escrito capitulos/cobertura.md")⟹print("written chapters/coverage.md")
-r"del |pop\("⟹r"\bdel\b"
+r"del |pop\("⟹"del "

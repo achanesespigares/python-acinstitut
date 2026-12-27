@@ -9,7 +9,7 @@ The Python Institute publishes the syllabus of each exam as a list of numbered *
 The syllabuses are those of **version 1.5**, revised by the Python Institute on **November 2, 2026**. The complete official text is in [the PCEP syllabus](https://pythoninstitute.org/pcep-exam-syllabus) and [the PCAP syllabus](https://pythoninstitute.org/pcap-exam-syllabus).
 
 :::{note} How it is checked
-The page is written by the script `herramientas/cobertura.py`. For each objective, it looks in the chapters given for the terms that the objective requires: ✓ if they are all there, ◐ if one is missing (and it says which) and ✗ if there are none. If a chapter changes, it is run again and the page updates itself.
+The page is written by the script `herramientas/cobertura.py`. For each objective, it looks in the chapters given for the terms that the objective requires: ✓ if they are all there, ◐ if one is missing (and it says which) and ✗ if there are none. If a chapter changes, the script is run again and the page is updated.
 :::
 
 ## At a glance
@@ -41,7 +41,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 1 · Programming and Python fundamentals
 
-6 questions in the exam (17%) · 18 questions in the question bank
+6 questions in the exam (17%) · 18 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -54,7 +54,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 2 · Control flow: conditionals and loops
 
-8 questions in the exam (23%) · 17 questions in the question bank
+8 questions in the exam (23%) · 17 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -69,7 +69,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 3 · Collections: lists, tuples, sets, dictionaries and strings
 
-9 questions in the exam (26%) · 31 questions in the question bank
+9 questions in the exam (26%) · 31 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -78,14 +78,14 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 | **3.1.3** | Multidimensional lists | [Lists in depth](22-lists-in-depth.md) | ✓ |
 | **3.2.1** | Tuples: immutability, nesting and differences from lists | [Tuples and sets](23-tuples-and-sets.md) | ✓ |
 | **3.3.1** | Sets: creating, adding, removing and membership | [Tuples and sets](23-tuples-and-sets.md) | ✓ |
-| **3.4.1** | Dictionaries: access, changes, deletion and going through them with `keys()`, `values()` and `items()` | [Dictionaries](11-dictionaries.md) | ◐ missing: `\bdel\b` |
+| **3.4.1** | Dictionaries: access, changes, deletion and going through them with `keys()`, `values()` and `items()` | [Dictionaries](11-dictionaries.md) | ◐ missing: `del ` |
 | **3.5.1** | Building strings: quotes, escapes, multiline strings, indexes, slices and immutability | [Strings](10-strings.md) · [Strings and formatting](26-strings-and-formatting.md) | ✓ |
 | **3.5.2** | Transforming strings: upper and lower case, `find()`, `split()`, `join()`, `strip()`, `replace()` | [Strings](10-strings.md) · [Strings in depth](19-strings-in-depth.md) · [Strings and formatting](26-strings-and-formatting.md) | ✓ |
 | **3.5.3** | Formatting: f-strings, `format()` and the `%` operator | [Strings and formatting](26-strings-and-formatting.md) | ✓ |
 
 ### Section 4 · Functions and exceptions
 
-7 questions in the exam (20%) · 16 questions in the question bank
+7 questions in the exam (20%) · 16 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -99,7 +99,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 5 · Files and importing modules
 
-5 questions in the exam (14%) · 14 questions in the question bank
+5 questions in the exam (14%) · 14 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -115,7 +115,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 1 · Modules and packages
 
-5 questions in the exam (12%) · 14 questions in the question bank
+5 questions in the exam (12%) · 14 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -127,7 +127,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 2 · Exceptions
 
-5 questions in the exam (12%) · 13 questions in the question bank
+5 questions in the exam (12%) · 13 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -139,7 +139,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 3 · Strings
 
-4 questions in the exam (9.5%) · 10 questions in the question bank
+4 questions in the exam (9.5%) · 10 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -150,7 +150,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 4 · Object-oriented programming
 
-12 questions in the exam (28.5%) · 25 questions in the question bank
+12 questions in the exam (28.5%) · 25 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -169,7 +169,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 5 · Advanced constructs and input and output
 
-10 questions in the exam (24%) · 24 questions in the question bank
+10 questions in the exam (24%) · 24 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|
@@ -186,7 +186,7 @@ The page is written by the script `herramientas/cobertura.py`. For each objectiv
 
 ### Section 6 · Testing, debugging, teamwork and AI
 
-6 questions in the exam (14%) · 13 questions in the question bank
+6 questions in the exam (14%) · 13 questions in the bank of this book
 
 | Objective | What it asks for | Where it is in the book | |
 |---|---|---|---|

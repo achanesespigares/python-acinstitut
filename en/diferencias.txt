@@ -14,3 +14,13 @@ course-project-1.md | texto | Los datos de partida van sin la línea de Fran: co
 preguntas/pcap.py | texto | P19-3 con «piñata» (6 caracteres, 7 bytes) y P19-6 con otra frase (11 16 3), porque dependen de palabras españolas.
 coverage.md | cifras | en español el objetivo 3.4.1 sale ✓ porque la prueba «del » encuentra la palabra española; el capítulo 11 no enseña a borrar una clave (del, pop) y en inglés sale ◐
 mirar-y-ver | texto | Contar vocales con «look and see» (33 pasos en vez de 29): «mirar y ver» no se lee en inglés. El resto de programas da los mismos pasos y el mismo chequeo que en español.
+01-specification.md | texto | El programa que falla en un caso límite está en el capítulo 20 (en el original se anuncia para el de bucles).
+03-traces.md | texto | «mover la línea 4 al final» → «justo debajo de la última suma»: al final del todo, después del print, no funcionaría.
+08-going-through-lists.md | texto | La función media se escribe en el capítulo 20, no en el de funciones; «Por eso las posiciones empiezan en 0» → «porque empiezan en 0».
+21-how-python-works.md | texto | Son cuatro casos, no tres.
+23-tuples-and-sets.md | texto | Se añade el otro mensaje de ValueError (not enough values to unpack); la diferencia es de «unos 20» nanosegundos.
+course-module-1.md | texto | Sesión 5: fallan la segunda línea y la última (no «las dos últimas»).
+course-module-2.md | texto | Tarea 18: los 62.6 °F son de los 17 °C. El IVA se explica como el impuesto de España.
+mirar-y-ver | texto | «a nunca aparece a la izquierda de un =» → «no vuelve a aparecer» (la primera línea es a = [1, 2, 3]); «cuando y se hace negativa», sin «vuelve».
+index.md | texto | La cita con DOI es la de la edición original en español, y se dice.
+en/notebooks | texto | El enlace a la página del proyecto (en español sale «None») y sin la raya suelta delante de las tareas.

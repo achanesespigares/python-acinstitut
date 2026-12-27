@@ -72,7 +72,7 @@ print(joined, total, average)
 :::{warning} Trap · `input()` always returns text
 What the user types at an `input()` arrives as a `str`, even if it is a number. If you are going to do arithmetic with it, convert it first: `age = int(input("How old are you? "))`.
 
-The four basic conversions are named after the type they convert to: `int("42")` gives `42`, `float("3.5")` gives `3.5`, `str(7)` gives `"7"` and `bool(0)` gives `False`. With `bool()`, zero and the empty text `""` are `False`, and almost everything else, like `bool("hello")`, is `True`. If the text doesn't look like a number, `int("hello")` raises a `ValueError`.
+The four basic conversions are named after the type they convert to: `int("42")` gives `42`, `float("3.5")` gives `3.5`, `str(7)` gives `"7"` and `bool(0)` gives `False`. With `bool()`, zero and the empty string `""` are `False`, and almost everything else, like `bool("hello")`, is `True`. If the text doesn't look like a number, the conversion fails: `int("hello")` raises a `ValueError`.
 :::
 
 ### 3 · Hours and minutes: integer division and remainder
@@ -84,12 +84,12 @@ How many hours and minutes are 135 minutes? Work it out in your head before you 
 ```{code-cell} python
 minutes = 135
 hours = minutes // 60
-rest = minutes % 60
-print(hours, "h", rest, "min")
+remainder = minutes % 60
+print(hours, "h", remainder, "min")
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Hours and minutes","etiqueta":"// and % · integer division","idea":"// gives the whole quotient of the division and % gives the remainder. Together they split a quantity into large units and what is left over.","columnas":["minutes","hours","rest"],"fila_en":"cada_linea","mostrar_tipos":true}}
+{"config":{"titulo":"Hours and minutes","etiqueta":"// and % · integer division","idea":"// gives the whole quotient of the division and % gives the remainder. Together they split a quantity into large units and what is left over.","columnas":["minutes","hours","remainder"],"fila_en":"cada_linea","mostrar_tipos":true}}
 ```
 
 | Operator | What it does | Example |
@@ -110,7 +110,7 @@ print(hours, "h", rest, "min")
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"05","titulo":"Exam-style questions","etiqueta":"PCEP"}}
@@ -132,8 +132,8 @@ The answers are at the end of the chapter.
 
 ## Answers
 
-1. `7 / 7` → `1.0` (`float`: the division `/` always gives a `float`). `7 // 2` → `3` (`int`). `"7" * 3` → `"777"` (`str`: repeating a text). `3 > 2` → `True` (`bool`).
-2. `age` is a text (`"17"`), and Python doesn't know how to add a text and a number: it gives a `TypeError`. Fix it by converting: `age_next_year = int(age) + 1`, which gives `18`.
+1. `7 / 7` → `1.0` (`float`: the division `/` always gives a `float`). `7 // 2` → `3` (`int`). `"7" * 3` → `"777"` (`str`: the string is repeated). `3 > 2` → `True` (`bool`).
+2. `age` is a string (`"17"`), and Python doesn't know how to add a string and a number: it raises a `TypeError`. Fix it by converting: `age_next_year = int(age) + 1`, which gives `18`.
 3. One solution:
 
    ```python
@@ -144,4 +144,4 @@ The answers are at the end of the chapter.
    print(hours, minutes, secs)
    ```
 
-   It prints `1 6 40`: 4000 s are 1 h, 6 min and 40 s.
+   It prints `1 6 40`: 4000 s is 1 h, 6 min and 40 s.

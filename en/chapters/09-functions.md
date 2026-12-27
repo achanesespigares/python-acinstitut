@@ -1,15 +1,15 @@
 ---
 title: Functions
-subtitle: Giving a piece of program a name
+subtitle: Giving a name to a piece of a program
 kernelspec:
   name: python3
   display_name: Python 3
-description: "Functions: giving a piece of program a name. Python step by step, with viewers and flowcharts."
+description: "Functions: giving a name to a piece of a program. Python step by step, with viewers and flowcharts."
 ---
 
 ## Starting point
 
-Your calculator has a √ key. You press it, give it a number, and it gives you back the square root. You don't know what sums it does inside, and you don't need to: you know **what you give it** and **what it gives back**. And you can use it as many times as you like.
+Your calculator has a √ key. You press it, give it a number, and it gives you back the square root. You don't know what calculations it does inside, and you don't need to: you know **what you give it** and **what it gives back**. And you can use it as many times as you like.
 
 ## The question
 
@@ -17,7 +17,7 @@ When the same calculation comes up several times in a program, do we have to wri
 
 ## The idea
 
-A **function** is a piece of program with a name. You define it once and **call** it as many times as you need:
+A **function** is a piece of a program with a name. You define it once and **call** it as many times as you need:
 
 ```python
 def rectangle_area(base, height):    # parameters: what you give it
@@ -118,7 +118,7 @@ What if a function called itself? It sounds like a vicious circle, but if each c
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"09","titulo":"Exam-style questions","etiqueta":"PCEP"}}

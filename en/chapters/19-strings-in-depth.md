@@ -80,7 +80,7 @@ print(sorted("hello"))               # sorted puts the characters in order and g
 
 ### 2 · Comparing strings
 
-Python compares two strings character by character, from left to right, like a dictionary: the first character that differs decides, and what decides is its **code point**.
+Python compares two strings character by character, from left to right, the way a printed dictionary orders words: the first character that differs decides, and what decides is its **code point**.
 
 :::{tip} Predict
 At which position do `"cast"` and `"camp"` differ? Which one is smaller?
@@ -125,7 +125,7 @@ The `is…` methods answer `True` or `False` about **all** the characters in the
 | `isspace()` | spaces | `False` | `False` | `False` | `True` |
 | `islower()` / `isupper()` | lowercase / uppercase | `False` | `True` / `False` | `True` / `False` | `False` |
 
-The first three only differ with special characters: `"²".isdecimal()` is `False` but `"²".isdigit()` is `True`, and `"½"` is only `isnumeric()`. To check that a text can be converted to `int`, the safest is `isdecimal()`. And you can combine them with `and`, `or` and `not`: `s.isalnum() and not s.isdigit()` asks for letters and digits, but not just digits.
+The first three only differ with special characters: `"²".isdecimal()` is `False` but `"²".isdigit()` is `True`, and `"½"` is only `isnumeric()`. To check that a string can be converted to `int`, the safest is `isdecimal()`. And you can combine them with `and`, `or` and `not`: `s.isalnum() and not s.isdigit()` accepts only letters and digits, but not digits alone.
 
 To search and count:
 
@@ -155,7 +155,7 @@ You now write long programs with classes, files and functions. How do you know t
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"19","titulo":"Exam-style questions","etiqueta":"PCAP"}}
@@ -191,4 +191,4 @@ The answers are at the end of the chapter.
        return len(s) == 5 and s.isdigit()
    ```
 
-4. `len("  the  sun   rises ".split())` gives **3**: `split()` with no arguments cuts at any amount of space and throws away the spaces at the ends.
+4. `len("  the  sun   rises ".split())` gives **3**: `split()` with no arguments splits at any run of spaces and drops the ones at the ends.

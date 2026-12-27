@@ -64,7 +64,7 @@ Two classic functions receive a function and a sequence:
 - `map(f, data)` applies `f` to each item;
 - `filter(f, data)` keeps the items for which `f` returns `True`.
 
-They return lazy objects, which compute as they are asked; that is why they are usually wrapped in `list(...)`:
+They return lazy objects, which compute each value only when you ask for it; that is why they are usually wrapped in `list(...)`:
 
 ```{code-cell} python
 data = [3, 8, 11, 6]
@@ -97,15 +97,15 @@ print(double(5), triple(5))
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"A function factory","etiqueta":"closure","idea":"Each call to multiplier makes a different times function, which remembers its own n. double remembers n = 2 and triple remembers n = 3: that is why the same code gives 10 and 15.","columnas":["double(1)","triple(1)"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"A function factory","etiqueta":"closure","idea":"Each call to multiplier makes a new function, times, which remembers its own n. double remembers n = 2 and triple remembers n = 3: that is why the same code gives 10 and 15.","columnas":["double(1)","triple(1)"],"fila_en":"cada_linea"}}
 ```
 
-Closures are useful for making functions that come ready configured (a `double`, a `triple`, a `with_tax`…) and for giving a function a small memory without needing a class. Among the global variables, `double` and `triple` appear as functions that **remember** their `n`. And in the frame of `times`, `n` appears next to `x` even though it is not a parameter.
+Closures are useful for making preconfigured functions (a `double`, a `triple`, a `with_tax`…) and for giving a function a small memory without needing a class. Among the global variables, `double` and `triple` appear as functions that **remember** their `n`. And in the frame of `times`, `n` appears next to `x` even though it is not a parameter.
 
 ### 4 · Going further · generators
 
 :::{note} Not in the current syllabus
-The PCAP-31-04 syllabus doesn't include generators, but the previous one did, and they turn up in any real code. They are well worth a look.
+The PCAP-31-04 syllabus doesn't include generators, but the previous one did, and they turn up all the time in real code. They are well worth a look.
 :::
 
 A **generator** is a function with `yield` instead of `return`. When you call it, nothing runs: it returns an object that **hands over values one at a time**, whenever it is asked for the next one. After each `yield` it pauses, with its variables untouched, and resumes right there.
@@ -128,21 +128,21 @@ for v in countdown(3):
 {"config":{"titulo":"The lazy countdown","etiqueta":"yield · pause and resume","idea":"Each pass of the for asks for a value. The generator runs up to the yield, hands over n and freezes. On the next pass it resumes on line 4, with its n untouched.","columnas":["v"],"fila_en":"cada_linea"}}
 ```
 
-The advantage is that it doesn't build the whole list: it works out each value when it is needed. That is why `range(1_000_000)` doesn't take up a million numbers in memory. You can also ask for a value by hand with `next(g)`, and when there are none left, it raises `StopIteration`.
+The advantage is that it doesn't build the whole list: it works out each value when it is needed. That is why `range(1_000_000)` doesn't store a million numbers in memory. You can also ask for a value by hand with `next(g)`, and when there are none left, it raises `StopIteration`.
 
 ## Connections
 
-- `key=lambda …` is the same idea as this book's genetic method: we don't give the result, we give the rule that produces it.
+- `key=lambda …` is the same idea as this book's genetic-constructive method: we don't give the result, we give the rule that produces it.
 - A closure remembers its surroundings just as an object keeps its attributes. Often they are two ways of solving the same thing.
 - `for` works with anything that hands over values one at a time: lists, strings, files, `range` and generators.
 
 ## What is still missing
 
-Everything we have computed is lost when the program closes. How does a program save its data for next time? By writing them to a file.
+Everything we have computed is lost when the program closes. How does a program save its data for next time? By writing it to a file.
 
 ## Exam-style questions
 
-Questions like those in the PCAP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCAP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcap","capitulo":"16","titulo":"Exam-style questions","etiqueta":"PCAP"}}

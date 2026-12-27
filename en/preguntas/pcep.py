@@ -93,7 +93,7 @@ P("06-2", "06", 2, "What does this program print?", ["B", "C", "B\nC", "A\nB"], 
   "They are two **independent** `if` statements. The first one doesn't hold and has no `else`; the second one holds and prints `B`.",
   code='n = 4\nif n > 5:\n    print("A")\nif n > 3:\n    print("B")\nelse:\n    print("C")', v="salida", mono=True)
 P("06-3", "06", 2, "What does this program print?", ["pass", "excellent", "pass\nexcellent", "It prints nothing"], 0,
-  "The branches are in the wrong order: `9 >= 5` already holds, so the `excellent` branch **can't be reached** with any grade.",
+  "The branches are in the wrong order: `9 >= 5` already holds, so the `excellent` branch **can never be reached**, whatever the grade.",
   code='grade = 9\nif grade >= 5:\n    print("pass")\nelif grade >= 9:\n    print("excellent")', v="salida", mono=True)
 P("06-4", "06", 2, "What does this program print?", ["yes", "no", "It raises an error", "It prints nothing"], 1,
   "As a condition, the number 0 counts as false (and any other number, as true).",
@@ -159,7 +159,7 @@ P("22-2", "22", 3, "What does this program print?", ["[1, 2, 3]", "[9, 2, 3]", "
   "`a[:]` makes a copy: changing `b` doesn't touch `a`.",
   code="a = [1, 2, 3]\nb = a[:]\nb[0] = 9\nprint(a)", v="salida", mono=True)
 P("22-3", "22", 3, "What does this program print?", ["d ['b', 'd']", "d ['b', 'c', 'd']", "e ['b', 'd']", "c ['b', 'd']"], 0,
-  "`x[-2]` is the last but one, `'d'`. `x[1:4:2]` goes from position 1 to 3, two at a time: `'b'` and `'d'`.",
+  "`x[-2]` is the second to last, `'d'`. `x[1:4:2]` goes from position 1 to 3, two at a time: `'b'` and `'d'`.",
   code='x = ["a", "b", "c", "d", "e"]\nprint(x[-2], x[1:4:2])', v="salida", mono=True)
 P("22-4", "22", 3, "What does this program print?", ["[7, 3, 8]", "[5, 7, 3, 8]", "[7, 5, 3, 8]", "[3, 8]"], 0,
   "`insert(1, 7)` leaves `[5, 7, 3, 8]` and `del x[0]` removes the 5.",
@@ -196,7 +196,7 @@ P("11-1", "11", 3, "What does this program print?", ["3 5", "3 1", "2 5", "4 5"]
   "`d[\"a\"] = 5` changes the value of a key that already exists, and `d[\"c\"] = 3` adds a new one: there are now 3 pairs.",
   code='d = {"a": 1, "b": 2}\nd["a"] = 5\nd["c"] = 3\nprint(len(d), d["a"])', v="salida")
 P("11-2", "11", 3, "What happens when you run this program?", ["It prints None", "It raises KeyError", "It raises IndexError", "It prints 0"], 1,
-  "Reading a key that doesn't exist with square brackets raises `KeyError`. With `d.get(\"b\")` you would get `None`.",
+  "Using square brackets to read a key that doesn't exist raises `KeyError`. With `d.get(\"b\")` you would get `None`.",
   code='d = {"a": 1}\nprint(d["b"])', v="error", err="KeyError")
 P("11-3", "11", 3, "What does this program print?", ["True False", "True True", "False True", "False False"], 0,
   "`in` with a dictionary looks at the **keys**, not the values: `\"x\"` is a key, but `1` is a value.",
@@ -218,7 +218,7 @@ P("10-2", "10", 3, "What does this program print?", ["OLLEH", "HELLO", "olleh", 
   "`[::-1]` turns the string around and `upper()` puts it in uppercase.",
   code='print("hello"[::-1].upper())', v="salida")
 P("10-3", "10", 3, "What does this program print?", ["3 2", "3 3", "2 2", "3 1"], 0,
-  "There are three `a` in `banana`. `find` gives the **first** position of `n`, which is 2.",
+  "The letter `a` appears three times in `banana`. `find` gives the **first** position of `n`, which is 2.",
   code='s = "banana"\nprint(s.count("a"), s.find("n"))', v="salida")
 P("10-4", "10", 3, "What happens when you run this program?", ["s becomes 'Hello'", "It raises TypeError", "It raises IndexError", "It raises ValueError"], 1,
   "Strings are immutable: you can't change a character. You would have to make another one: `s = \"H\" + s[1:]`.",
@@ -234,7 +234,7 @@ P("26-3", "26", 3, "What does this program print?", ["3.14|007", "3.1|7", "3.14|
   "`:.2f` leaves two decimals and `:03` fills with zeros up to 3 digits.",
   code='x = 3.14159\nprint(f"{x:.2f}|{7:03}")', v="salida", mono=True)
 P("26-4", "26", 3, "What does this program print?", ["a-b-c", "-abc-", "abc", "['a', 'b', 'c']"], 0,
-  "`join` goes through the string character by character and puts the separator between every two.",
+  "`join` goes through the string character by character and puts the separator between each pair.",
   code='print("-".join("abc"))', v="salida", mono=True)
 P("26-5", "26", 3, "What does this program print?", ["Ana is 16 years old", "%s is %d years old", "Ana is 16.0 years old", "It raises TypeError"], 0,
   "In the old format with `%`, `%s` is replaced with a string and `%d` with an integer.",
@@ -299,7 +299,7 @@ P("13-5", "13", 4, "Which exception comes up when you use a variable that doesn'
 P("17-1", "17", 5, "Which mode opens a file to **add at the end** without deleting what was there?", ['"a"', '"w"', '"r"', '"x"'], 0,
   "`\"a\"` (*append*) writes after what is there. `\"w\"` empties the file when it opens it, `\"r\"` is for reading and `\"x\"` fails if the file already exists.", mono=True)
 P("17-2", "17", 5, "What does this program print?", ["two", "one\ntwo", "one", "It raises FileExistsError"], 0,
-  "Every time it is opened in mode `\"w\"`, the file is emptied: the second writing deletes the first.",
+  "Every time it is opened in mode `\"w\"`, the file is emptied: the second write deletes the first.",
   code='with open("f.txt", "w") as f:\n    f.write("one\\n")\nwith open("f.txt", "w") as f:\n    f.write("two\\n")\nwith open("f.txt") as f:\n    print(f.read().strip())', v="salida", mono=True)
 P("17-3", "17", 5, "What happens if `missing.txt` doesn't exist?", ["It raises FileNotFoundError", "It creates the empty file", "It prints an empty line", "It raises PermissionError"], 0,
   "The default mode is `\"r\"`, reading, and you can't read a file that doesn't exist.",

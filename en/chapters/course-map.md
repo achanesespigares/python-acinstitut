@@ -15,7 +15,7 @@ Each module ends with a **practical project** that the students build over the l
 
 ## The map of the course
 
-| Session | Topic | In the book | On leaving class |
+| Session | Topic | In the book | After class |
 |---|---|---|---|
 | **1** | Specifying a problem | [How to read](00-how-to-read.md) · [Specification](01-specification.md) | assignment 1 |
 | **2** | Designing the algorithm | [Algorithm](02-algorithm.md) | assignment 2 |
@@ -56,7 +56,7 @@ The details of each session are in [Module 1](course-module-1.md) and [Module 2]
 
 All the sessions follow the same plan, that of this book's method: first an everyday situation with an obvious answer, then the question that makes it general, and only then the code.
 
-| Time | Moment | What you do |
+| Time | Part | What you do |
 |---|---|---|
 | 0:00 – 0:15 | **Starting point** | The previous assignment is gone over aloud and the day's everyday situation is set out. |
 | 0:15 – 0:40 | **Predict and watch** | Each student writes on paper what the day's program will do; then the viewer is shown on the big screen and checked step by step. |
@@ -65,7 +65,7 @@ All the sessions follow the same plan, that of this book's method: first an ever
 | 1:45 – 2:00 | **Closing** | Exam-style questions from the chapter, live, and an introduction to the semi-guided assignment. |
 
 :::{tip} Predicting before running
-The golden rule of the course: **never run a program without first predicting what it will do**. If the prediction is wrong, the mistake is in the mental model, and that is exactly what the viewer helps to put right. Predicting wrongly costs no marks: it is the best information in the whole class.
+The golden rule of the course: **never run a program without first predicting what it will do**. If the prediction is wrong, the mistake is in the mental model, and that is exactly what the viewer helps to put right. A wrong prediction costs you nothing: it is the most useful information in the whole class.
 :::
 
 ## The tools
@@ -76,7 +76,7 @@ The golden rule of the course: **never run a program without first predicting wh
 
 ## The semi-guided assignments
 
-Each session ends with a **semi-guided assignment**: a small problem, the size of what was seen in class, split into steps and with a final check (“with these data, this is what must come out”). The idea is that students never get stuck in front of a blank screen, but that they are the ones who write the code.
+Each session ends with a **semi-guided assignment**: a small problem, the size of what was seen in class, split into steps and with a final check (“with this data, you should get this”). The idea is that students never get stuck in front of a blank screen, but that they are the ones who write the code.
 
 The solutions are at the end of each module. They are gone over at the beginning of the next session, during the starting point.
 
@@ -90,4 +90,4 @@ A suggestion, to be adapted:
 | The module's project (code, documentation and presentation) | 45% |
 | Mock exam at the end of the module | 30% |
 
-The mock exam is the one in the book: you can take it in class, under the same conditions as the official exam, and the mark comes out on the spot.
+The mock exam is the one in the book: you can take it in class, under the same conditions as the official exam, and you get your score right away.

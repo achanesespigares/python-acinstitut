@@ -6,7 +6,7 @@ description: "PCEP mock exam: 35 questions, 50 minutes, like the real one. Pytho
 
 ## What the exam is like
 
-The **PCEP** (*Certified Entry-Level Python Programmer*) is the Python Institute's entry-level certification. In its current version, PCEP-30-03, it has **35 questions** and **50 minutes**, and the pass mark is **70%**. The questions are shared out like this among the five sections of the syllabus:
+The **PCEP** (*Certified Entry-Level Python Programmer*) is the Python Institute's entry-level certification. In its current version, PCEP-30-03, it has **35 questions**, you get **50 minutes**, and the passing score is **70%**. The questions are shared out like this among the five sections of the syllabus:
 
 | Section | What it covers | Weight | Questions | Where it is in the book |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ The details of the exam are those of the official syllabus published by the Pyth
 
 ## The mock exam
 
-Every time you start, the mock exam picks 35 questions at random from the bank, keeping to the share for each section, and shuffles the order of the options. You can move between questions, flag them for review and submit whenever you like; if time runs out, it is submitted by itself.
+Every time you start, the mock exam picks 35 questions at random from the bank, keeping to the share for each section, and shuffles the order of the options. You can move between questions, flag them for review and submit whenever you like; if time runs out, it is submitted automatically.
 
 At the end you will see your mark, how many you got right in each section and the explanation of each mistake, with the step-by-step run of the questions that have code. All the questions are original: they were written for this book and checked by running the code.
 
@@ -30,6 +30,6 @@ At the end you will see your mark, how many you got right in each section and th
 
 :::{tip} How to get the most out of it
 - Take your first mock exam **before** you review: it will tell you which sections are weak.
-- Go over those sections with the questions at the end of each chapter, which are marked one by one.
+- Go over those sections with the questions at the end of each chapter, which are graded one by one.
 - Take the mock exam again: each time you get different questions. When you get past 80% comfortably, you are ready.
 :::

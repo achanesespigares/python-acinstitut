@@ -6,7 +6,7 @@ description: "PCAP mock exam: 42 questions, 65 minutes, like the real one. Pytho
 
 ## What the exam is like
 
-The **PCAP** (*Certified Associate Python Programmer*) is the Python Institute's associate-level certification, the next step after the PCEP. In its current version, PCAP-31-04, it has **42 questions** and **65 minutes**, and the pass mark is **72%**. The questions are shared out like this among the six sections of the syllabus:
+The **PCAP** (*Certified Associate Python Programmer*) is the Python Institute's associate-level certification, the next step after the PCEP. In its current version, PCAP-31-04, it has **42 questions**, you get **65 minutes**, and the passing score is **72%**. The questions are shared out like this among the six sections of the syllabus:
 
 | Section | What it covers | Weight | Questions | Where it is in the book |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ The details of the exam are those of the official syllabus published by the Pyth
 
 ## The mock exam
 
-Every time you start, the mock exam picks 42 questions at random from the bank, keeping to the share for each section, and shuffles the order of the options. Some questions ask for **several** answers, as in the real exam: the question tells you so. You can move between questions, flag them for review and submit whenever you like; if time runs out, it is submitted by itself.
+Every time you start, the mock exam picks 42 questions at random from the bank, keeping to the share for each section, and shuffles the order of the options. Some questions ask for **several** answers, as in the real exam: the question tells you so. You can move between questions, flag them for review and submit whenever you like; if time runs out, it is submitted automatically.
 
 At the end you will see your mark, how many you got right in each section and the explanation of each mistake, with the step-by-step run of the questions that have code. All the questions are original: they were written for this book and checked by running the code.
 
@@ -31,6 +31,6 @@ At the end you will see your mark, how many you got right in each section and th
 
 :::{tip} How to get the most out of it
 - Section 4, object orientation, is worth almost a third of the exam: if you are weak there, start with it.
-- Go over the questions at the end of each chapter, which are marked one by one, and take the mock exam again: each time you get different questions.
+- Go over the questions at the end of each chapter, which are graded one by one, and take the mock exam again: each time you get different questions.
 - When you get past 80% comfortably, you are ready.
 :::

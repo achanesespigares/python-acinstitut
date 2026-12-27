@@ -116,7 +116,7 @@ siguiente: [Sesión {siguiente["n"]}⟹siguiente: [Session {siguiente["n"]}
 "== Y ahora, la certificación"⟹"== And now, the certification"
 WEB + 'capitulos/cobertura/'⟹WEB + 'chapters/coverage/'
 [El temario oficial en el libro]⟹[The official syllabus in the book]
-situacion[Para presentarte al *PCEP* y al *PCAP*: repite los simulacros del libro hasta superar ⟹situacion[To sit the *PCEP* and the *PCAP*: repeat the book's mock exams until you pass them 
+situacion[Para presentarte al *PCEP* y al *PCAP*: repite los simulacros del libro hasta superar ⟹situacion[To take the *PCEP* and the *PCAP*: repeat the book's mock exams until you pass them 
 el aprobado con margen y repasa, objetivo a objetivo, lo que aún falle.]⟹with room to spare and review, objective by objective, whatever still goes wrong.]
 #show: diapos.with(sesion: {n}⟹#show: diapos.with(sesion: {n}
 f"Sesión {s['n']} · {plano(s['titulo'])}"⟹f"Session {s['n']} · {plano(s['titulo'])}"

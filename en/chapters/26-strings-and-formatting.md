@@ -9,11 +9,11 @@ description: "Strings and formatting: writing, cleaning up and presenting text. 
 
 ## Starting point
 
-The data people type come in untidy: “  aNA gaRCía  ”, with extra spaces and capitals at random. And the results a program gives have to look presentable: “Ana García: 7.5”, not “Ana García: 7.456666666”. Cleaning up what comes in and taking care of what goes out is half the work with text.
+The data people type comes in untidy: “  aNA gaRCía  ”, with extra spaces and capitals at random. And the results a program gives have to look presentable: “Ana García: 7.5”, not “Ana García: 7.456666666”. Cleaning up what comes in and taking care of what goes out is half the work with text.
 
 ## The question
 
-How do you write quotes, line breaks or tabs in a string? How do you fix a badly written text? And how do you put a number into a sentence with as many decimals as we want?
+How do you write quotes, line breaks or tabs in a string? How do you fix text that was typed badly? And how do you put a number into a sentence with as many decimals as we want?
 
 ## The idea
 
@@ -47,7 +47,7 @@ print(len("a\nb"))                   # \n is ONE character
 
 Triple quotes (`"""` or `'''`) let you write a string of several lines just as it is.
 
-### 2 · Cleaning up a text
+### 2 · Cleaning up text
 
 :::{tip} Predict
 How many characters does `raw` have? And `clean`? Does `raw` change at any point?
@@ -123,12 +123,12 @@ print("{1} scored {0:.1f}".format(grade, name))    # by position
 print("%s got a %.1f" % (name, grade))             # the old style, with %
 ```
 
-In the `%` style, `%s` is a string, `%d` an integer and `%.1f` a decimal with one digit. For new code, use f-strings: they are the easiest to read.
+In the `%` style, `%s` is a string, `%d` an integer and `%.1f` a number with one decimal place. For new code, use f-strings: they are the easiest to read.
 
 ## Connections
 
 - The fact that methods return new strings is a consequence of immutability, which you will study in depth, along with Unicode and code points, in [Strings in depth](19-strings-in-depth.md).
-- `split` turns a line of text into a list: it is the first step towards reading data from a file.
+- `split` turns a line of text into a list: it is the first step toward reading data from a file.
 - The format `:.2f` is the one used in any report with money or grades.
 
 ## What is still missing
@@ -137,7 +137,7 @@ Splitting lines at the commas with `split(",")` works… until a piece of data h
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"26","titulo":"Exam-style questions","etiqueta":"PCEP"}}

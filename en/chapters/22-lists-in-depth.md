@@ -17,7 +17,7 @@ What happens when you write `b = a` with a list? How do you make a real copy? Ho
 
 ## The idea
 
-A list stores values in order, each one at a position. You can count **from the beginning** (0, 1, 2…) or **from the end** (-1 is the last one, -2 the last but one…):
+A list stores values in order, each one at a position. You can count **from the beginning** (0, 1, 2…) or **from the end** (-1 is the last one, -2 the second to last…):
 
 ```text
           'a'   'b'   'c'   'd'   'e'
@@ -31,7 +31,7 @@ And most important of all: a variable doesn't contain the list, it **points** to
 
 ### 1 · Negative indexes and slices
 
-Slices work as they do in strings: `some_list[start:end:step]`, with the `end` left out.
+Slices work as they do in strings: `some_list[start:end:step]`, with the `end` not included.
 
 ```{code-cell} python
 letters = ["a", "b", "c", "d", "e"]
@@ -135,7 +135,7 @@ print(averages)
 ```
 
 ```{anywidget} ../widgets/traza.mjs
-{"config":{"titulo":"Each student's average","etiqueta":"list of lists · two indexes","idea":"Each row is a student and each column, an exam. The outer loop chooses the row with i; the inner one goes through its columns with j. grades[i][j] is the box in row i and column j.","matriz":"grades","fila":"i","col":"j","columnas":["i","j","total","averages"],"fila_en":"cada_linea"}}
+{"config":{"titulo":"Each student's average","etiqueta":"list of lists · two indexes","idea":"Each row is a student, and each column is an exam. The outer loop chooses the row with i; the inner one goes through its columns with j. grades[i][j] is the box in row i and column j.","matriz":"grades","fila":"i","col":"j","columnas":["i","j","total","averages"],"fila_en":"cada_linea"}}
 ```
 
 You change a box just as in an ordinary list, with its two indexes. And if you nest more levels, you get “cubes”: `cube[layer][row][column]`.
@@ -155,7 +155,7 @@ print(cube)
 ```
 
 :::{warning} Trap · `[[0] * 3] * 3`
-It looks like a 3 × 3 board, but it is **three labels on the same row**: when you change a box, it changes in all three rows. That is why the rows are made with a comprehension, as above, so that each one is a different list.
+It looks like a 3 × 3 board, but they are **three labels on the same row**: when you change a box, it changes in all three rows. That is why the rows are made with a comprehension, as above, so that each one is a different list.
 :::
 
 ## Connections
@@ -170,7 +170,7 @@ A list can be changed at any moment, and sometimes that is dangerous. Is there a
 
 ## Exam-style questions
 
-Questions like those in the PCEP exam on what you have seen in this chapter. They are marked on the spot, and the ones with code can be watched running step by step. There is a full mock exam at the end of the book.
+Questions like the ones on the PCEP exam, about what you have seen in this chapter. They are graded on the spot, and you can watch the ones with code run step by step. There is a full mock exam at the end of the book.
 
 ```{anywidget} ../widgets/traza.mjs
 {"config":{"tipo":"preguntas","banco":"pcep","capitulo":"22","titulo":"Exam-style questions","etiqueta":"PCEP"}}

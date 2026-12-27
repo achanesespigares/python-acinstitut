@@ -75,7 +75,7 @@ When you change the program later on, you run these lines again: if any of them 
 
 ### 3 · The price with a discount
 
-Another request: “Work out the final price of a product with its discount”.
+Another request: “Work out the final price of a product after the discount”.
 
 :::{card} Specification · Price with a discount
 **Input:** the price (a number greater than or equal to 0, in euros) and the discount (a percentage between 0 and 100).
@@ -97,7 +97,7 @@ Look at the last example: without it, nobody would have remembered to say that t
 ## Connections
 
 - The **functions** in block 3 are specifications turned into code: the parameters are the input and the `return` is the output.
-- Edge cases (the empty list, the 100% discount) are the ones that uncover the most errors. In the chapter on loops you will see a program that fails on exactly one of them.
+- Edge cases (the empty list, the 100% discount) are the ones that uncover the most errors. In the chapter [Testing and debugging](20-testing-and-debugging.md) you will see a program that fails on exactly one of them.
 
 ## What is still missing
 
@@ -114,5 +114,5 @@ The answers are at the end of the chapter.
 ## Answers
 
 1. **Input:** a whole number. **Output:** `True` if it is even and `False` if not. **Examples:** `4 → True`, `7 → False`, `0 → True` (0 is even: the remainder when you divide it by 2 is 0) and `-2 → True`.
-2. What happens if the second number is **0** is missing: you can't divide by 0. You have to rule it out in the input (“the second number is not 0”) or say what the program does in that case.
+2. It doesn't say what happens if the second number is **0**: you can't divide by 0. You have to rule it out in the input (“the second number is not 0”) or say what the program does in that case.
 3. For example: **a single grade** (if you drop the lowest, none is left: you would have to require at least two grades, or return that grade without dropping anything) and **several grades tied for the lowest**, like `[3, 3, 8]` (you have to decide whether to drop just one or all of them; the usual choice is to drop one: average of `[3, 8]` = 5.5).

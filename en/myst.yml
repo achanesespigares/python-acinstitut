@@ -45,7 +45,7 @@ project:
         - file: chapters/25-loops-in-depth.md
         - file: chapters/26-strings-and-formatting.md
         - file: chapters/27-csv-math-random.md
-    - title: Block 4 · Towards the PCAP
+    - title: Block 4 · Toward the PCAP
       children:
         - file: chapters/12-modules.md
         - file: chapters/13-exceptions.md
