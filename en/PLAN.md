@@ -8,7 +8,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
 |---|---|---|---|---|---|
 | 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | publicado | 27·XII·2026, en https://python.antonychanes.com/en/. Recorrido en la web real con Chromium (1280 y 390 px); el español, idéntico. Falta verlo en Safari y Firefox, que no se pueden instalar en la nube |
-| 2 | R | r-acinstitut | how your code thinks | en marcha | 27·XII·2026, ejecución de las 16:50: los 31 capítulos, la portada y el proyecto escritos; faltan los visualizadores, las grabaciones y las comprobaciones |
+| 2 | R | r-acinstitut | how your code thinks | traducido | 27·XII·2026. Completo y comprobado en la rama `en`: 31 capítulos, portada, 5 visualizadores, laboratorio (webR), proyecto descargable y paquete, todo vuelto a ejecutar con R 4.3.3. Sin volver a ejecutar aquí: Quarto (los informes se graban con knitr), los tiempos del capítulo 23, que son los medidos por Tony, y los ejemplos en Python y Julia. Falta verlo en Safari y Firefox |
 | 3 | SQL | sql-acinstitut | how your code thinks | pendiente | |
 | 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |
 | 5 | Julia | julia-acinstitut | how your code thinks | pendiente | |

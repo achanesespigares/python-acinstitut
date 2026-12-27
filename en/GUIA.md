@@ -14,7 +14,7 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 
 - `chapters/NN-name.md`: los capítulos, con el mismo número y el nombre en inglés (así la dirección también está en inglés).
 - `index.md`, `myst.yml` (idioma, títulos y menú en inglés; en `nav`, un enlace «Español» al libro original).
-- `textos/`: las tablas de frases. `traduce.py` y `compara.py`: copia exacta de los de `python-acinstitut`, rama `en`.
+- `textos/`: las tablas de frases. `traduce.py` y `compara.py`: copia exacta de los de `python-acinstitut`, rama `en`. `traduce.py` lee JavaScript, Python, HTML, Typst y R; para otro lenguaje, se le añade un lector.
 - `construye.py`: monta el libro en `en/_obra` (que va en `.gitignore`), vuelve a grabar los programas y, con `--web`, construye con `BASE_URL=/en`.
   Se adapta a cada libro: mira su README, su `herramientas/` y su `.github/workflows/publicar.yml`.
 - `parejas.txt` y `diferencias.txt` (ver `compara.py`). `estilo-en.css`: el retoque del menú para el enlace «Español»; vale tal cual para todos los libros.
@@ -30,6 +30,8 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   grabar y `--web` solo lo lee. Así, publicar no depende de la versión que haya instalada ese día. Modelo: `typescript-acinstitut/en/construye.py`.
 - `comprobaciones/`: las de `typescript-acinstitut/en/comprobaciones/` se adaptan a cada libro (`datos.py`, lo grabado en los dos idiomas;
   `visualizadores.py`, los datos de cada visualizador; `bloques.py`, los bloques de código; `afirmaciones.py`, lo que dicen los ejercicios).
+  En `r-acinstitut/en/comprobaciones/` hay además dos que sirven casi tal cual para cualquier libro: `web.cjs`, que recorre la web entera a dos anchos, y `laboratorio.cjs`.
+- Dentro de una tabla de Markdown, un `|` en `código` se escribe `\|`: a secas, parte la columna en la web, aunque el archivo parezca bien.
 
 ## Cómo suena
 
@@ -39,6 +41,9 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - Una variable «vale» algo: `is`, `has the value`; no `is worth`.
 - «Al ejecutar» es `when the program runs` o `at runtime`; no `while running`. «Se aprende la función» es `the function is defined`; no `is learned`.
 - El sitio de una lista es su `position`, no su `place`. Apuntar es `write down`, no `note down`. Un impreso se `fills out`. Fiarse es `take it on faith`, no `on trust`. Un horario es un `schedule`, no un `timetable`.
+- Una nota se saca `on an exam`, no `in`. Seguir adelante es `keep going`, no `carry on`. Una cuenta es `the calculation` o `the math`; `sum` es solo una suma. Contar un resultado es `present`, no `tell`.
+- «Por dentro», con un verbo, es `internally`; `on the inside` solo vale para una cosa que se abre. «Sacar» un elemento es `get`, no `take out` (parece quitarlo). Una recta `fits` los puntos o pasa `through` ellos, no `between`.
+- La coma que en español hace de verbo («`sub()` cambia el primero, y `gsub()`, todos») no existe en inglés: se repite el verbo (`and gsub() replaces all of them`).
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -83,6 +88,17 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | tarea y microtarea · bucle de eventos · promesa cumplida / rechazada | task and microtask · event loop · fulfilled / rejected promise |
 | estado · acción · evento (en una página) | state · action · event |
 | guardarropa (de un teatro) | coat check |
+| programa estrella (de un capítulo) | key program |
+| tubería · etapa · capa (de un gráfico) | pipeline · stage · layer |
+| factor · nivel · reciclado · casilla (de una tabla de datos) | factor · level · recycling · cell |
+| entorno · entorno padre · promesa (argumento sin evaluar) · función anónima | environment · parent environment · promise · anonymous function |
+| condición (error, aviso o mensaje) · manejador · deshacer una llamada | condition · handler · unwind a call |
+| función genérica · método · despacho | generic function · method · dispatch |
+| recta ajustada · residuo · error típico · valor p · prueba t | fitted line · residual · standard error · p-value · t-test |
+| informe · cabecera · código en línea · bloque de código | report · header · inline code · code block |
+| paquete · viñeta · novedades (`NEWS`) · cobertura | package · vignette · changelog · coverage |
+| deslizador · expresión reactiva · caducado | slider · reactive expression · out of date |
+| datos crudos · limpiar los datos | raw data · clean the data |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -93,7 +109,10 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   Se ve compilando cada bloque tal cual, sin añadirle nada.
 - **Ningún resultado se escribe a mano.** Con los programas en inglés se vuelve a ejecutar el grabador del libro, y las cifras del texto se comprueban contra lo que sale.
 - Si aquí no se puede ejecutar un lenguaje (GPU, MATLAB…), se traduce solo lo que no cambia la salida y se apunta en `PLAN.md` qué ha quedado sin volver a ejecutar.
+- Si las versiones de aquí son más nuevas que las del original y los mensajes cambian, manda lo que sale: se ajusta el texto y se apunta en `diferencias.txt` con qué versión se ha grabado.
 - Los nombres de persona de los ejemplos se quedan. Los archivos de ejemplo se traducen con sus columnas.
+  Si los datos nacieron en inglés (los pingüinos de R), se usan sus nombres originales, y se comprueba contra la fuente que los valores son los mismos.
+- Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
 
@@ -114,6 +133,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
    sentido, tono y que nada suene traducido. Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
+   Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
 
