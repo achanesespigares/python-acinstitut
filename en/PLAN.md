@@ -5,7 +5,7 @@ Estados: `pendiente` · `en marcha` (di por qué capítulo va) · `traducido` (c
 
 | Orden | Libro | Repositorio | Subtítulo en inglés | Estado | Notas |
 |---|---|---|---|---|---|
-| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | en marcha | Hechos: capítulos 00 a 27, laboratorio, visualizador, simulacros, bancos de preguntas y las páginas del curso. También cobertura, portada, menú, «Mirar y ver» (los 22 puestos), cuadernos, diapositivas y guía en PDF. Faltan las comprobaciones finales |
+| 1 | Python, volumen 1 | python-acinstitut | how your code thinks · Volume 1: The language | traducido | 27·XII·2026. Completo y comprobado en Chromium (1280 y 390 px). Falta verlo en Safari y Firefox, que no se pueden instalar en la nube. La portada de `main` cambió el 26·XII (cómo citar): ya está en la inglesa; en la rama `en` entra al publicar, al traer lo último de `main` |
 | 2 | R | r-acinstitut | how your code thinks | pendiente | |
 | 3 | SQL | sql-acinstitut | how your code thinks | pendiente | |
 | 4 | Git y GitHub (Git and GitHub) | git-acinstitut | how your history thinks | pendiente | |
