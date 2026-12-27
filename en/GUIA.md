@@ -1,7 +1,7 @@
 # Guía para traducir un libro de «Mirar y ver» al inglés
 
 La fuente única de cómo se traduce la colección. Si Tony cambia algo del estilo, se cambia aquí y vale para todos los libros.
-El modelo ya hecho está en esta misma carpeta: `chapters/07-loops.md`, `chapters/lab.md` y `textos/`.
+El modelo ya hecho es el volumen 1 de Python, completo, en esta misma carpeta: `chapters/`, `preguntas/`, `mirar-y-ver/` y `textos/`.
 
 ## La regla que manda
 
@@ -16,13 +16,21 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
 - `textos/`: las tablas de frases. `traduce.py` y `compara.py`: copia exacta de los de `python-acinstitut`, rama `en`.
 - `construye.py`: monta el libro en `en/_obra` (que va en `.gitignore`), vuelve a grabar los programas y, con `--web`, construye con `BASE_URL=/en`.
   Se adapta a cada libro: mira su README, su `herramientas/` y su `.github/workflows/publicar.yml`.
-- `parejas.txt` y `diferencias.txt` (ver `compara.py`).
+- `parejas.txt` y `diferencias.txt` (ver `compara.py`). `estilo-en.css`: el retoque del menú para el enlace «Español»; vale tal cual para todos los libros.
+- Lo que un programa del libro genera (la página del temario, los cuadernos de Colab, las diapositivas) no se traduce a mano: se traduce el
+  generador con una tabla y `construye.py` lo escribe. Lo que tiene que verse desde GitHub o no se puede compilar al publicar se copia a `en/`
+  (`notebooks/`, `slides/`, `downloads/`).
+- `traduce.py` sabe leer `.js`, `.mjs`, `.py`, `.html` y `.typ`. En las tablas, una línea que empieza por `# ` es un comentario y una que empieza
+  por `=` es un trozo que se deja como está: si la frase empieza así, se coge un poco más de código por delante.
 - Los programas de `programas/`, los datos y los archivos para descargar, también en inglés, dentro de `en/`.
 - En `.github/workflows/publicar.yml`, el paso «Edición en inglés, en /en», como en `python-acinstitut`.
 
 ## Cómo suena
 
 - Inglés de Estados Unidos en la ortografía, como la documentación de Python. Directo y claro, para quien empieza: frases cortas, «you», contracciones con naturalidad (`don't`, `it's`).
+- Usos de Estados Unidos, no británicos: `graded`, no `marked`; `toward`, no `towards`; `the other way around`, no `round`; `take an exam`, no `sit`; `second to last`, no `last but one`; `passing score`, no `pass mark`; `ATM`.
+- `data` va en singular (`the data comes`, `a piece of data`). «Un texto» de Python es `a string`; en general, `text`, sin artículo.
+- Una variable «vale» algo: `is`, `has the value`; no `is worth`.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -46,6 +54,18 @@ algo en español o si una frase de la tabla ya no está en el original. El texto
 | fichero, archivo · búfer · carpeta | file · buffer · folder |
 | Paso · Reproducir · Reiniciar · Revelar · Proyectar | Step · Play · Restart · Reveal · Present |
 | Modo predicción · Diagrama de flujo · Comprobar | Prediction mode · Flowchart · Check |
+| campeón provisional · retador | reigning champion · challenger |
+| en su sitio (modificar una lista) · copia superficial / profunda | in place · shallow / deep copy |
+| clase madre / hija · sobrescribir | parent / child class · override |
+| se corrigen al momento · aprobado (de un examen) | graded on the spot · passing score |
+| casos límite, fronteras | edge cases, boundaries |
+| curso · sesión · tarea · hito · entrega | course · session · assignment · milestone · what you hand in |
+| Objetivo · En el libro · En clase · Comprobación · Material | Goal · In the book · In class · Check · Materials |
+| encargo · rúbrica · ampliaciones · exposición | brief · rubric · extensions · presentation |
+| Suspenso · Aprobado · Suficiente · Bien · Notable · Sobresaliente | Fail · Pass · Sufficient · Fair · Good · Excellent |
+| Lectura operativa · Qué revela la memoria · Lectura dinámica · Chequeo de bolsillo | How to use it · What the memory shows · How it scales · Quick check |
+| puesto · variante · cajas y flechas (Mirar y ver) | station · version · boxes and arrows |
+| Volumen · Bloque · Hacia el PCAP · a fondo | Volume · Block · Toward the PCAP · in depth |
 | Ejecutar y ver · Pista · Memoria · Pantalla | Run and watch · Hint · Memory · Screen |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
@@ -63,15 +83,20 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Normas y trámites de España: se dejan, diciendo que son de España. No se inventa la norma de otro país.
 - Textos literarios y datos reales (el *Quijote*, estadísticas oficiales): se dejan en su idioma y se explican en una línea.
 - Los enlaces entre libros van a `/en/` solo si ese libro ya está publicado en inglés; si no, al español, con «(in Spanish)».
-- Cada adaptación se apunta en `en/diferencias.txt`.
+- Los signos de España que se quedan (el euro, el IVA) se explican la primera vez en unas palabras.
+- Un error del original se corrige en inglés solo si, traducido tal cual, engañaría al lector; se apunta y se le dice a Tony. El español no se toca.
+- Cada adaptación se apunta en `en/diferencias.txt`: «archivo | texto | por qué». Con `cifras` en vez de `texto`, `compara.py` deja de mirar las cifras de ese archivo: solo si hace falta.
 
 ## Antes de dar un libro por traducido
 
 1. `python3 en/compara.py --completo` sin errores: mismos títulos, código, visualizadores, tablas, listas y cifras.
+   Los millares cuentan igual con espacio (10 000) que con coma (10,000).
 2. `traduce.py` sin avisos en todos los visualizadores y herramientas que ve el lector.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
-4. Relectura completa de cada capítulo junto a su original, frase a frase: sentido, tono y que nada suene traducido.
-5. La web construida, servida en `/en` y recorrida en Chromium, WebKit y Firefox, a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
+4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
+   Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
+   sentido, tono y que nada suene traducido. Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
+5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
 
 ## Guardar y publicar

@@ -1,5 +1,5 @@
 # herramientas/laboratorio.py
-Has dividido entre cero. Mira en la memoria qué vale el divisor justo en ese paso.⟹You divided by zero. Look in the memory at what the divisor is worth at that very step.
+Has dividido entre cero. Mira en la memoria qué vale el divisor justo en ese paso.⟹You divided by zero. Look in the memory at the value the divisor has at that very step.
 "Usas un nombre que Python no conoce. ¿Está escrito igual que cuando lo creaste, con las mismas "⟹"You are using a name Python does not know. Is it spelled just as when you created it, with the same "
 "mayúsculas? ¿Lo usas antes de darle valor?"⟹"capital letters? Are you using it before giving it a value?"
 "Dentro de la función usas una variable antes de darle valor ahí. Si querías la de fuera, "⟹"Inside the function you use a variable before giving it a value there. If you wanted the outside one, "

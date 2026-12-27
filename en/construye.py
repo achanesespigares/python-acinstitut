@@ -30,6 +30,8 @@ for d in ("chapters", "preguntas"):
 for f in ("index.md", "myst.yml"):
     shutil.copy(EN / f, OBRA / f)
 shutil.copytree(RAIZ / "estilo", OBRA / "estilo")
+with open(OBRA / "estilo" / "ac-institut.css", "a", encoding="utf-8") as css:
+    css.write((EN / "estilo-en.css").read_text(encoding="utf-8"))
 corre(sys.executable, EN / "traduce.py", *[x for f in CODIGO for x in (RAIZ / f, EN / "textos" / (Path(f).name + ".txt"), OBRA / SITIO.get(f, f))])
 for f in ("mirar-y-ver/fuente/construir.py",):       # el constructor de «Mirar y ver» no tiene textos para el lector
     shutil.copy(RAIZ / f, OBRA / f)
