@@ -18,6 +18,8 @@ In this module the code grows. From session 16 on, each student saves their prog
 
 **In the book.** [Modules](12-modules.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-16.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-16.pdf)
+
 ### Predict
 
 ```python
@@ -55,6 +57,8 @@ print(type(r(1, 6)))
 **Goal.** To raise exceptions, create your own and control exactly which part of a `try` runs.
 
 **In the book.** [Exceptions](13-exceptions.md) § 3–6.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-17.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-17.pdf)
 
 ### Predict
 
@@ -99,6 +103,8 @@ print(f(0))
 **Goal.** To define a class with its constructor and its methods, create objects and tell two equal objects from two names for the same object.
 
 **In the book.** [Classes and objects](14-classes.md) § 1–2.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-18.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-18.pdf)
 
 ### Predict
 
@@ -146,6 +152,8 @@ print(a.n, b.n, a is b)
 **Goal.** To share data among all the objects of a class, give them a readable representation and reuse a class through inheritance.
 
 **In the book.** [Classes and objects](14-classes.md) § 3–4.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-19.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-19.pdf)
 
 ### Predict
 
@@ -198,6 +206,8 @@ for a in [Dog(), Hen()]:
 
 **In the book.** [Classes in depth](18-classes-in-depth.md) § 1–3.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-20.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-20.pdf)
+
 ### Predict
 
 ```python
@@ -239,6 +249,8 @@ print(hasattr(c, "__secret"), hasattr(c, "_Box__secret"))
 **Goal.** To know which method runs when there are several parent classes, and ask an object about its attributes and its class.
 
 **In the book.** [Classes in depth](18-classes-in-depth.md) § 4–8.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-21.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-21.pdf)
 
 ### Predict
 
@@ -291,6 +303,8 @@ print(isinstance(D(), C), issubclass(C, B))
 
 **In the book.** [Comprehensions](15-comprehensions.md) § 1–5.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-22.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-22.pdf)
+
 ### Predict
 
 ```python
@@ -335,6 +349,8 @@ With `numbers = [3, -1, 4, -1, 5, 9, -2, 6]` and `words = ["sun", "air", "sun", 
 
 **In the book.** [Comprehensions](15-comprehensions.md) § 6 and [Functions as values](16-functions-as-values.md) § 1–2.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-23.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-23.pdf)
+
 ### Predict
 
 ```python
@@ -371,6 +387,8 @@ print(list(map(lambda s: s[0][0], students)))
 **Goal.** To make functions that remember a piece of data, and produce values one by one without storing them all.
 
 **In the book.** [Functions as values](16-functions-as-values.md) § 3–4. Generators go beyond the PCAP: they are covered if the group is moving at a good pace.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-24.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-24.pdf)
 
 ### Predict
 
@@ -420,6 +438,8 @@ print(list(count_down(3)), sum(count_down(4)))
 
 **In the book.** [Files and streams](17-files.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-25.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-25.pdf)
+
 ### Predict
 
 ```python
@@ -464,6 +484,8 @@ print(b)
 
 **In the book.** [Strings in depth](19-strings-in-depth.md). At the end of the session, [Project 2](course-project-2.md) is introduced.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-26.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-26.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-2.ipynb)
+
 ### Predict
 
 ```python
@@ -502,6 +524,8 @@ print("3".isdigit(), "3.5".isdigit(), " hello ".strip().title())
 **Goal.** To read a traceback from the bottom up, write unit tests and look for the cause of an error methodically.
 
 **In the book.** [Testing and debugging](20-testing-and-debugging.md) § 1–4.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-27.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-27.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-2.ipynb)
 
 ### Predict
 
@@ -548,6 +572,8 @@ print(report([]))
 
 **In the book.** [Testing and debugging](20-testing-and-debugging.md) § 5–6.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-28.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-28.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-2.ipynb)
+
 ### Predict
 
 An AI has proposed this function. What do the three calls return?
@@ -592,6 +618,8 @@ print(is_prime(9), is_prime(7), is_prime(2))
 
 **In the book.** [Project 2](course-project-2.md) and [PCAP mock exam](mock-exam-pcap.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-29.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-29.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-2.ipynb)
+
 | Time | What you do |
 |---|---|
 | 0:00 | **PCAP mock exam**: 42 questions in 65 minutes, with the book's timer. |
@@ -604,6 +632,8 @@ print(is_prime(9), is_prime(7), is_prime(2))
 ## Session 30 · Project 2: presentations
 
 **Goal.** To explain a program of your own to others: its design and its decisions.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-30.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-30.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-2.ipynb)
 
 | Time | What you do |
 |---|---|

@@ -1,0 +1,11 @@
+# diapositivas/comun-diapos.typ
+"Institut Rocafort · Programación en Python"⟹"Institut Rocafort · Programming in Python"
+"AC Institut · Programación en Python"⟹"AC Institut · Programming in Python"
+asignatura: "Programación en Python", tema: tema, kicker: kicker,⟹asignatura: "Programming in Python", tema: tema, kicker: kicker, idioma: "en",
+"Lo que sale"⟹"What comes out"
+Abre el cuaderno de la sesión en Colab, con los ejemplos de hoy y estos ejercicios:⟹Open the session notebook in Colab, with the examples for today and these exercises:
+[Cuaderno en Colab]⟹[Colab notebook]
+micro("Comprobación"⟹micro("Check"
+Las *preguntas tipo examen* del capítulo, en directo: se corrigen al momento.⟹The chapter's *exam-style questions*, live: they are marked on the spot.
+"La próxima sesión"⟹"The next session"
+[Preguntas del capítulo]⟹[Chapter questions]

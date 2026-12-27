@@ -1,0 +1,22 @@
+# pdf/comun.typ
+micro("Comprobación"⟹micro("Check"
+"Módulo 1 · De cero al PCEP"⟹"Module 1 · From zero to PCEP"
+"Módulo 2 · Del PCEP al PCAP"⟹"Module 2 · From PCEP to PCAP"
+[sesión con tarea semiguiada]⟹[session with a semi-guided assignment]
+[proyecto, simulacro o exposición]⟹[project, mock exam or presentation]
+licenses/by-nc-nd/4.0/deed.es"⟹licenses/by-nc-nd/4.0/deed.en"
+[creativecommons.org/licenses/by-nc-nd/4.0/deed.es]⟹[creativecommons.org/licenses/by-nc-nd/4.0]
+micro("Créditos"⟹micro("Credits"
+caja-hoja("Licencia"⟹caja-hoja("License"
+[«#obra» © #anio de #autor está bajo una licencia Creative Commons⟹[“#obra” © #anio by #autor is licensed under Creative Commons
+          Atribución-NoComercial-SinDerivadas 4.0 Internacional. Para ver una copia de esta licencia,⟹          Attribution-NonCommercial-NoDerivatives 4.0 International. To view a copy of this license,
+          visita #link⟹          visit #link
+("Puedes", [*Compartir* el material: copiarlo y redistribuirlo en cualquier medio o formato.])⟹("You can", [*Share* the material: copy and redistribute it in any medium or format.])
+("Atribución", [Dar crédito de manera adecuada, enlazar la licencia e indicar si se han hecho⟹("Attribution", [Give appropriate credit, link to the license and say whether changes were
+          cambios, sin sugerir que el autor respalda tu uso.])⟹          made, without suggesting that the author endorses your use.])
+("No comercial", [No usar el material con propósitos comerciales.])⟹("NonCommercial", [Don't use the material for commercial purposes.])
+("Sin derivadas", [Si lo remezclas, transformas o creas a partir de él, no puedes difundir⟹("NoDerivatives", [If you remix, transform or build upon it, you can't distribute
+          el material modificado.])⟹          the modified material.])
+("Además", [Los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse⟹("In addition", [The example programs in the book and the lab may be freely copied, changed
+          y compartirse libremente para aprender o enseñar.])⟹          and shared for learning or teaching.])
+[Resumen orientativo: prevalece el texto legal de la licencia.]⟹[A summary for guidance: the legal text of the license prevails.]

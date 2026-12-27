@@ -1,0 +1,21 @@
+# pdf/md2typ.py
+"https://python.antonychanes.com/"⟹"https://python.antonychanes.com/en/"
+"es": dict(objetivo="Objetivo.", libro="En el libro.", comprobacion="Comprobación.",⟹"en": dict(objetivo="Goal.", libro="In the book.", comprobacion="Check.",
+predice="Predice", en_clase="En clase", tarea="Tarea", sesion="Sesión",⟹predice="Predict", en_clase="In class", tarea="Assignment", sesion="Session",
+r_objetivo="Objetivo", r_libro="En el libro", consejo="Consejo",⟹r_objetivo="Goal", r_libro="In the book", consejo="Tip",
+material="Material.", r_material="Material"⟹material="Materials.", r_material="Materials"
+nombre.startswith("curso-")⟹nombre.startswith("course-")
+WEB + "capitulos/"⟹WEB + "chapters/"
+re.split(r"\n(?=\*\*Hito )"⟹re.split(r"\n(?=\*\*Milestone )"
+def construir(idioma="es")⟹def construir(idioma="en")
+LIBRO / "capitulos" if idioma == "es"⟹LIBRO / "chapters" if idioma == "en"
+f"curso-{n}.md"⟹f"course-{n}.md"
+leer("mapa")⟹leer("map")
+leer("modulo-1")⟹leer("module-1")
+leer("modulo-2")⟹leer("module-2")
+leer(f"proyecto-{k}")⟹leer(f"project-{k}")
+"Cómo leer cada sesión"⟹"How to read each session"
+r"^\(soluciones-⟹r"^\(solutions-
+" · solución de referencia"⟹" · reference solution"
+len(sys.argv) > 1 else "es"⟹len(sys.argv) > 1 else "en"
+=\| Sesión|\| Session

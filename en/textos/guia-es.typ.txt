@@ -1,0 +1,26 @@
+# pdf/guia-es.typ → la guía del profesor en inglés
+#show: hoja.with(piel: "ac-institut", asignatura: "Programación en Python", paleta: "matematicas",⟹#show: hoja.with(piel: "ac-institut", asignatura: "Programming in Python", paleta: "matematicas", idioma: "en",
+titulo: "El curso en 30 sesiones · Programación en Python"⟹titulo: "The course in 30 sessions · Programming in Python"
+kicker: [AC Institut · Programación en Python]⟹kicker: [AC Institut · Programming in Python]
+  [El curso en 30 sesiones], linea: [De cero al PCEP, y del PCEP al PCAP],⟹  [The course in 30 sessions], linea: [From zero to PCEP, and from PCEP to PCAP],
+[La guía del profesor: el guion de cada sesión de dos horas, el programa para predecir,⟹[The teacher's guide: the plan for each two-hour session, the program to predict,
+    la tarea semiguiada y los dos proyectos de cierre de módulo. Las soluciones, al final.]⟹    the semi-guided assignment and the two projects that close each module. The solutions are at the end.]
+(izq: "Contenido", der: "30 sesiones · 2 h"⟹(izq: "Contents", der: "30 sessions · 2 h"
+("Módulo 1", [Sesiones 1 a 15. De cero al temario completo del PCEP.])⟹("Module 1", [Sessions 1 to 15. From zero to the full PCEP syllabus.])
+("Módulo 2", [Sesiones 16 a 30. Del PCEP al PCAP.])⟹("Module 2", [Sessions 16 to 30. From PCEP to PCAP.])
+("Proyectos", [Un gestor de notas y una biblioteca orientada a objetos, con hitos y rúbrica.])⟹("Projects", [A grade manager and an object-oriented library, with milestones and a rubric.])
+("Soluciones", [Lo que sale en cada «Predice», las 26 tareas y las soluciones de referencia.])⟹("Solutions", [What comes out in each “Predict”, the 26 assignments and the reference solutions.])
+titulo: [El curso en 30 sesiones], obra: "El curso en 30 sesiones"⟹titulo: [The course in 30 sessions], obra: "The course in 30 sessions"
+("Autor", [⟹("Author", [
+("Obra", [Guía del curso del libro _Mirar y ver · Python · cómo piensa tu código_])⟹("Work", [Course guide for the book _Mirar y ver · Python · how your code thinks_])
+("En la web", [#link("https://python.antonychanes.com/")[python.antonychanes.com]: el libro, con los visualizadores, las preguntas tipo examen y los simulacros])⟹("On the web", [#link("https://python.antonychanes.com/en/")[python.antonychanes.com/en]: the book, with the viewers, the exam-style questions and the mock exams])
+("Edición", [Primera edición · noviembre de 2026])⟹("Edition", [First English edition · December 2026 · translated from the Spanish edition of November 2026])
+("Código", [Todos los programas, tareas y soluciones de referencia se han ejecutado con Python 3 y dan exactamente lo que dice el texto.])⟹("Code", [All the programs, assignments and reference solutions have been run with Python 3 and give exactly what the text says.])
+#parte("I", "El curso", linea: [El mapa de las 30 sesiones, cómo es una sesión y cómo se evalúa])⟹#parte("I", "The course", linea: [The map of the 30 sessions, what a session is like and how it is assessed])
+#parte("II", "Módulo 1", linea: [De cero al PCEP · sesiones 1 a 15])⟹#parte("II", "Module 1", linea: [From zero to PCEP · sessions 1 to 15])
+#parte("III", "Módulo 2", linea: [Del PCEP al PCAP · sesiones 16 a 30])⟹#parte("III", "Module 2", linea: [From PCEP to PCAP · sessions 16 to 30])
+#parte("IV", "Proyectos", linea: [Los proyectos de cierre de cada módulo, con hitos y rúbrica])⟹#parte("IV", "Projects", linea: [The projects that close each module, with milestones and a rubric])
+#parte("V", "Soluciones", linea: [Los «Predice», las tareas y las soluciones de referencia de los proyectos])⟹#parte("V", "Solutions", linea: [The “Predict” programs, the assignments and the reference solutions of the projects])
+build/es/⟹build/en/
+#indice()⟹#indice(titulo: "Contents")
+// Programación en Python · El curso en 30 sesiones · guía del profesor (castellano)⟹#show regex("Parte|PARTE"): it => if it.text == "PARTE" { "PART" } else { "Part" }     // el paquete 0.5.0 aún no traduce este rótulo

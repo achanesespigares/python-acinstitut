@@ -1,0 +1,149 @@
+# herramientas/sesiones.py
+CAP = RAIZ / "capitulos"⟹CAP = RAIZ / "chapters"
+WEB = "https://python.antonychanes.com/"⟹WEB = "https://python.antonychanes.com/en/"
+/blob/main/cuadernos/⟹/blob/main/en/notebooks/
+{COLAB}sesion-{n:02d}.ipynb⟹{COLAB}session-{n:02d}.ipynb
+{COLAB}proyecto-{k}.ipynb⟹{COLAB}project-{k}.ipynb
+# lectura de la guía y de los capítulos
+f"curso-modulo-{k}.md"⟹f"course-module-{k}.md"
+r"^\(soluciones-⟹r"^\(solutions-
+r"^### .*Predice.*?\n⟹r"^### .*Predict.*?\n
+\*\*Objetivo\.\*\* ⟹\*\*Goal\.\*\* 
+\*\*En el libro\.\*\* ⟹\*\*In the book\.\*\* 
+"Predice" in subs⟹"Predict" in subs
+subs["Predice"]⟹subs["Predict"]
+subs.get("En clase", pre)⟹subs.get("In class", pre)
+t.startswith("Tarea ")⟹t.startswith("Assignment ")
+x.partition("**Hito ")⟹x.partition("**Milestone ")
+"**Hito " + hito⟹"**Milestone " + hito
+\*\*Comprobación\.\*\* ⟹\*\*Check\.\*\* 
+r"^\d+\. |\*\*Comprobación"⟹r"^\d+\. |-{3,}$|\*\*Check"
+r"^## Construcción\n⟹r"^## Building it\n
+r"^## Ejercicios\n⟹r"^## Exercises\n
+# cuadernos
+AC INSTITUT · PROGRAMACIÓN EN PYTHON · MÓDULO⟹AC INSTITUT · PROGRAMMING IN PYTHON · MODULE
+f"# Sesión {s['n']} · {s['titulo']}\n\n**Objetivo.** ⟹f"# Session {s['n']} · {s['titulo']}\n\n**Goal.** 
+f"**En el libro.** ⟹f"**In the book.** 
+Para ejecutar una celda: haz clic en ella y pulsa **Mayús + Intro**. ⟹To run a cell, click on it and press **Shift + Enter**. 
+Las celdas que dicen *Tu respuesta* o `# Tu código` son para ti.⟹The cells that say *Your answer* or `# Your code` are for you.
+## {paso} · Predice\n\n⟹## {paso} · Predict\n\n
+**Antes de ejecutar nada**, escribe en la celda de abajo qué crees que va a pasar.⟹**Before you run anything**, write in the cell below what you think is going to happen.
+*Tu respuesta:* ⟹*Your answer:* 
+Ahora ejecuta el programa y compara. Si no coincide, ¿en qué te equivocaste?⟹Now run the program and compare. If it doesn't match, where did you go wrong?
+## {paso} · Construcción\n\nLos ejemplos de los capítulos de hoy, en orden. Ejecútalos y **cambia algo** ⟹## {paso} · Building it\n\nThe examples from today's chapters, in order. Run them and **change something** 
+en cada uno: un número, una condición, un nombre. Predice antes qué cambiará.⟹in each one: a number, a condition, a name. Predict first what will change.
+[Abrir el capítulo en el libro]⟹[Open the chapter in the book]
+*Primero, el programa que en el libro se ve paso a paso: el ejemplo de abajo lo usa.*⟹*First, the program that the book shows step by step: the example below uses it.*
+## {paso} · Práctica\n\nLos ejercicios de los capítulos de hoy. Las soluciones están al final de cada ⟹## {paso} · Practice\n\nThe exercises from today's chapters. The solutions are at the end of each 
+capítulo en el libro: míralas **después** de intentarlo.⟹chapter in the book: look at them **after** you have tried.
+### Ejercicios de «{cap['titulo']}»⟹### Exercises from “{cap['titulo']}”
+code("# Tu código\n")⟹code("# Your code\n")
+\n\nPara la próxima sesión.\n\n⟹\n\nFor the next session.\n\n
+\n**Comprobación.** ⟹\n**Check.** 
+*Tu tabla de traza:*\n\n| x | y | ¿x > y? |⟹*Your trace table:*\n\n| x | y | x > y? |
+[![Abrir en Colab]⟹[![Open in Colab]
+El cuaderno del proyecto: la primera vez, guárdalo en tu Drive; después, trabaja siempre en tu copia.⟹The project notebook: the first time, save it to your Drive; after that, always work on your copy.
+Las tareas se corrigen al principio de la próxima sesión. ⟹Assignments are gone over at the start of the next session. 
+Material del curso: [{WEB}capitulos/curso-mapa/]({WEB}capitulos/curso-mapa/)⟹Course materials: [{WEB}chapters/course-map/]({WEB}chapters/course-map/)
+# cuaderno de un proyecto
+f"curso-proyecto-{k}.md"⟹f"course-project-{k}.md"
+"## Solución de referencia"⟹"## Reference solution"
+ Este cuaderno es tu espacio de trabajo durante todo el proyecto: ⟹ This notebook is your workspace for the whole project: 
+guárdalo en tu Drive (**Archivo → Guardar una copia en Drive**) y vuelve a él en cada sesión.⟹save it to your Drive (**File → Save a copy in Drive**) and come back to it in every session.
+[La página del proyecto en el libro]({url_de(fich)})⟹[The project page in the book]({WEB}chapters/{fich[:-3]}/)
+El encargo⟹The brief
+Los datos de partida\n\nEjecuta la celda de abajo: crea el fichero en tu Colab.⟹The starting data\n\nRun the cell below: it creates the file in your Colab.
+Los datos de partida⟹The starting data
+%%writefile notas.csv⟹%%writefile grades.csv
+Lo que se practica⟹What you practice
+Cómo se trabaja en Colab⟹Working in Colab
+Los hitos⟹The milestones
+ · sesión {ses}⟹ · session {ses}
+"Diseño" in nombre or "Exposición" in nombre⟹"Design" in nombre or "Presentation" in nombre
+*Tu trabajo:*⟹*Your work:*
+"Clases" in nombre⟹"Classes" in nombre
+"!mkdir -p biblioteca"⟹"!mkdir -p library"
+biblioteca/errores.py\n"""Las excepciones del catálogo."""⟹library/errors.py\n"""The exceptions of the catalog."""
+biblioteca/modelos.py\n"""Los recursos: la clase madre y sus hijas."""⟹library/models.py\n"""The resources: the parent class and its children."""
+test_biblioteca.py\n"""Las pruebas del paquete."""⟹test_library.py\n"""The tests of the package."""
+-m unittest test_biblioteca -v⟹-m unittest test_library -v
+"Catálogo" in nombre⟹"Catalog" in nombre
+biblioteca/catalogo.py\n"""El catálogo: guardar, buscar, prestar, devolver."""⟹library/catalog.py\n"""The catalog: store, search, lend, give back."""
+biblioteca/__init__.py\n"""Paquete biblioteca: recursos, catálogo y errores."""⟹library/__init__.py\n"""The library package: resources, catalog and errors."""
+El registro de la IA⟹The AI record
+*Tu registro:*\n\n| Fecha | Qué se pidió | Qué devolvió (resumen) | Qué se comprobó | Qué se corrigió |⟹*Your record:*\n\n| Date | What was asked | What it returned (summary) | What was checked | What was corrected |
+La versión mínima y las ampliaciones⟹The minimum version and the extensions
+La rúbrica\n\nAntes de entregar, puntúate tú: si te sale menos de 2 en algo, ya sabes qué mejorar.⟹The rubric\n\nBefore you hand it in, grade yourself: if you get less than 2 in anything, you know what to improve.
+La rúbrica⟹The rubric
+# talleres, simulacros y exposiciones
+f"simulacro-{cual}.md"⟹f"mock-exam-{cual}.md"
+## Hoy\n\n⟹## Today\n\n
+"Exposiciones" in texto or "Taller del proyecto" in texto⟹"Presentations" in texto or "Project workshop" in texto
+## El proyecto\n\n⟹## The project\n\n
+Abre tu cuaderno del proyecto: el que guardaste en tu Drive.⟹Open your project notebook: the one you saved to your Drive.
+f"Simulacro {cual.upper()}" in texto⟹f"{cual.upper()} mock exam" in texto
+## El simulacro {cual.upper()}\n\n[Abrir el simulacro en el libro]({WEB}capitulos/simulacro-{cual}/). ⟹## The {cual.upper()} mock exam\n\n[Open the mock exam in the book]({WEB}chapters/mock-exam-{cual}/). 
+Pon el temporizador y no lo pares. Al acabar, apunta tus aciertos por secciones: es tu diagnóstico.⟹Start the timer and don't stop it. When you finish, write down how many you got right in each section: it is your diagnosis.
+| Sección | Qué entra | Preguntas | Mis aciertos |⟹| Section | What it covers | Questions | My right answers |
+"tres preguntas" in texto⟹"three questions" in texto
+*Las tres preguntas que más me enseñaron, y por qué:*⟹*The three questions that taught me most, and why:*
+*Mis secciones más flojas, y qué capítulos voy a repasar:*⟹*My weakest sections, and which chapters I am going to review:*
+"Exposiciones" in q or "exposiciones" in q⟹"Presentations" in q or "presentations" in q
+## Tu exposición\n\n⟹## Your presentation\n\n
+*Tu guion, una línea por punto:*⟹*Your outline, one line per point:*
+"# Tu código" not in src⟹"# Your code" not in src
+"# Esta celda acaba en error a propósito: lee el mensaje de abajo arriba.⟹"# This cell ends in an error on purpose: read the message from the bottom up.
+# diapositivas
+kicker: "Sesión {s["n"]} · Módulo {s["modulo"]}"⟹kicker: "Session {s["n"]} · Module {s["modulo"]}"
+"== Hoy"⟹"== Today"
+"**Situación**" in q⟹"**Situation**" in q
+r"^\*\*Situación\*\*:⟹r"^\*\*Situation\*\*:
+"== Para empezar"⟹"== To begin"
+"== Predice"⟹"== Predict"
+Escribe en papel qué crees que pasará. Después, lo ejecutamos.⟹Write on paper what you think will happen. Then we will run it.
+"== Manos a la obra"⟹"== Your turn"
+"== El proyecto"⟹"== The project"
+[Cuaderno del proyecto], situacion⟹[Project notebook], situacion
+f"Simulacro {cual}" in q⟹f"{cual} mock exam" in q
+f"== El simulacro {cual}"⟹f"== The {cual} mock exam"
+WEB + 'capitulos/simulacro-'⟹WEB + 'chapters/mock-exam-'
+[Simulacro en el libro]⟹[Mock exam in the book]
+"xposiciones" in q⟹"resentations" in q
+"== Las exposiciones"⟹"== The presentations"
+"#preguntas-tipo-examen"⟹"#exam-style-questions"
+siguiente: [Sesión {siguiente["n"]}⟹siguiente: [Session {siguiente["n"]}
+"== Antes de irte\n#cierre⟹"== Before you go\n#cierre
+"== Y ahora, la certificación"⟹"== And now, the certification"
+WEB + 'capitulos/cobertura/'⟹WEB + 'chapters/coverage/'
+[El temario oficial en el libro]⟹[The official syllabus in the book]
+situacion[Para presentarte al *PCEP* y al *PCAP*: repite los simulacros del libro hasta superar ⟹situacion[To sit the *PCEP* and the *PCAP*: repeat the book's mock exams until you pass them 
+el aprobado con margen y repasa, objetivo a objetivo, lo que aún falle.]⟹with room to spare and review, objective by objective, whatever still goes wrong.]
+#show: diapos.with(sesion: {n}⟹#show: diapos.with(sesion: {n}
+f"Sesión {s['n']} · {plano(s['titulo'])}"⟹f"Session {s['n']} · {plano(s['titulo'])}"
+{WEB}diapositivas/sesion-{n:02d}.pdf⟹{WEB}slides/session-{n:02d}.pdf
+# la línea «Materials.» de cada sesión
+l.startswith("**Material.**")⟹l.startswith("**Materials.**")
+r"^## Sesión (\d+) · "⟹r"^## Session (\d+) · "
+l.startswith("**En el libro.**")⟹l.startswith("**In the book.**")
+l.startswith("**Objetivo.**")⟹l.startswith("**Goal.**")
+sig.startswith("**En el libro.**")⟹sig.startswith("**In the book.**")
+[Cuaderno en Colab]⟹[Colab notebook]
+[Diapositivas en PDF]⟹[Slides in PDF]
+[Cuaderno del proyecto]({url⟹[Project notebook]({url
+"**Material.** " + ⟹"**Materials.** " + 
+# archivos
+(RAIZ / "cuadernos").mkdir⟹(RAIZ / "notebooks").mkdir
+RAIZ / "diapositivas" / "fuentes"⟹RAIZ / "slides" / "sources"
+(RAIZ / "cuadernos" / f"proyecto-{k}.ipynb")⟹(RAIZ / "notebooks" / f"project-{k}.ipynb")
+(RAIZ / "cuadernos" / f"sesion-{s['n']:02d}.ipynb")⟹(RAIZ / "notebooks" / f"session-{s['n']:02d}.ipynb")
+(fuentes / f"sesion-{s['n']:02d}.typ").write_text⟹(fuentes / f"session-{s['n']:02d}.typ").write_text
+str(fuentes / f"sesion-{s['n']:02d}.typ")⟹str(fuentes / f"session-{s['n']:02d}.typ")
+RAIZ / "diapositivas" / "pdf"⟹RAIZ / "slides" / "pdf"
+f"sesion-{s['n']:02d}.pdf"⟹f"session-{s['n']:02d}.pdf"
+for piel in ("ac-institut", "rocafort"):⟹for piel in ("ac-institut",):
+=cuadernos de sesión y 2 de proyecto
+=celdas con error a propósito
+=presentaciones en diapositivas/fuentes
+=PDF en diapositivas/pdf/
+=// Sesión {n} · generado por
+=\*\*Material\.

@@ -106,6 +106,12 @@ def textos_html(s):
             yield s.count("\n", 0, m.start(1)) + 1, m[1]
 
 
+def textos_typ(s):
+    """Las líneas de un .typ, sin los comentarios."""
+    for n, l in enumerate(s.split("\n"), 1):
+        yield n, re.sub(r"(?<!:)//.*", "", l)
+
+
 def textos_py(s):
     """Los literales de un .py, sin los comentarios ni las cadenas de documentación."""
     anterior = tokenize.NEWLINE
@@ -140,7 +146,7 @@ def traduce(origen, tab, destino):
         marcas[k] = en
         s = s.replace(es, k)
     s = re.sub(r"\x00\d+\x01", lambda m: marcas[m.group()], s)
-    lee = {".py": textos_py, ".html": textos_html}.get(Path(origen).suffix, textos_js)
+    lee = {".py": textos_py, ".html": textos_html, ".typ": textos_typ}.get(Path(origen).suffix, textos_js)
     for n, t in lee(s):
         if parece_español(t) and not any(d in t for d in dejados):
             fallos.append(f"{origen} (línea {n} del resultado): sin traducir: {' '.join(t.split())[:140]}")

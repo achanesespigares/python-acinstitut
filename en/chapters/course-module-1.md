@@ -23,6 +23,8 @@ The answers to the “Predict” programs and the solutions to the assignments a
 
 **In the book.** [How to read this book](00-how-to-read.md) and [Specification](01-specification.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-01.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-01.pdf)
+
 ### Predict
 
 It is the first session: nobody has programmed before. Three lines are shown and the question is what each one will write.
@@ -64,6 +66,8 @@ A shop wants a program that works out what a customer pays with a percentage dis
 
 **In the book.** [Algorithm](02-algorithm.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-02.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-02.pdf)
+
 ### Predict
 
 No code yet: this algorithm is read aloud, and the question is which number it says at the end if the list is 4, 9, 2, 7.
@@ -98,6 +102,8 @@ No code yet: this algorithm is read aloud, and the question is which number it s
 **Goal.** To run a program by hand, line by line, writing down the value of each variable.
 
 **In the book.** [Traces](03-traces.md).
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-03.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-03.pdf)
 
 ### Predict
 
@@ -147,6 +153,8 @@ print(x, y)
 
 **In the book.** [Variables and assignment](04-variables-assignment.md) and [How Python works](21-how-python-works.md) § 1–2.
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-04.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-04.pdf)
+
 ### Predict
 
 ```python
@@ -183,6 +191,8 @@ print(x, y)
 **Goal.** To tell `int`, `float`, `str` and `bool` apart, and predict the result of any expression with their operators and precedence.
 
 **In the book.** [Data types](05-data-types.md) and [How Python works](21-how-python-works.md) § 3–5.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-05.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-05.pdf)
 
 ### Predict
 
@@ -221,6 +231,8 @@ print(-7 // 2)
 **Goal.** To choose among several paths and know exactly which one is taken.
 
 **In the book.** [Conditionals](06-conditionals.md).
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-06.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-06.pdf)
 
 ### Predict
 
@@ -265,6 +277,8 @@ else:
 
 **In the book.** [Loops](07-loops.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-07.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-07.pdf)
+
 ### Predict
 
 ```python
@@ -305,6 +319,8 @@ print(n)
 
 **In the book.** [Loops in depth](25-loops-in-depth.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-08.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-08.pdf)
+
 ### Predict
 
 ```python
@@ -343,6 +359,8 @@ for n in range(1, 10):
 **Goal.** To store many pieces of data in a list, go through it, change it and not mistake an alias for a copy.
 
 **In the book.** [Going through lists](08-going-through-lists.md) and [Lists in depth](22-lists-in-depth.md) § 1–4.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-09.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-09.pdf)
 
 ### Predict
 
@@ -385,6 +403,8 @@ With the list `data = [4, 8, 15, 16, 23, 42]`, and **without using** `max`, `min
 
 **In the book.** [Lists in depth](22-lists-in-depth.md) § 5 and [Tuples and sets](23-tuples-and-sets.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-10.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-10.pdf)
+
 ### Predict
 
 ```python
@@ -425,6 +445,8 @@ print(m)
 
 **In the book.** [Strings](10-strings.md) and [Strings and formatting](26-strings-and-formatting.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-11.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-11.pdf)
+
 ### Predict
 
 ```python
@@ -463,6 +485,8 @@ A password is valid if it has at least 8 characters, a capital letter, a lowerca
 **Goal.** To store data by name instead of by position, and count with a dictionary.
 
 **In the book.** [Dictionaries](11-dictionaries.md). At the end of the session, [Project 1](course-project-1.md) is introduced.
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-12.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-12.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-1.ipynb)
 
 ### Predict
 
@@ -507,6 +531,8 @@ for k, v in stock.items():
 **Goal.** To give a piece of program a name, pass data to it and receive a result, and understand what each function can see.
 
 **In the book.** [Functions](09-functions.md) and [Functions in depth](24-functions-in-depth.md).
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-13.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-13.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-1.ipynb)
 
 ### Predict
 
@@ -557,6 +583,8 @@ Go back to three earlier assignments and turn them into functions that **return*
 
 **In the book.** [Exceptions](13-exceptions.md) § 1–2 and [CSV, math and random](27-csv-math-random.md).
 
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-14.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-14.pdf)
+
 ### Predict
 
 ```python
@@ -590,6 +618,8 @@ finally:
 **Goal.** To present the project and find out, under exam conditions, how much of the PCEP is already mastered.
 
 **In the book.** [Project 1](course-project-1.md) and [PCEP mock exam](mock-exam-pcep.md).
+
+**Materials.** [Colab notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/session-15.ipynb) · [Slides in PDF](https://python.antonychanes.com/en/slides/session-15.pdf) · [Project notebook](https://colab.research.google.com/github/achanesespigares/python-acinstitut/blob/main/en/notebooks/project-1.ipynb)
 
 | Time | What you do |
 |---|---|
