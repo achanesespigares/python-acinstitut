@@ -56,6 +56,11 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   «una sola solución» es `exactly one solution` o `a unique solution`; «el ritmo» al que cambia algo es `rate`, no `speed`; «cambia k por 5» es `set k = 5`;
   `println` `prints`, no `writes`; «elegir al azar» es `choose at random`; se dice `it has`, no `it has got`; la compra son `groceries`.
   «16 decimales», si son dieciséis números, son `16 decimal numbers`: `16 decimals` son cifras.
+- Calcos que se repitieron en el libro de C: «detrás de», en la memoria, es `after`, no `behind`; «entre dos enteros» es `with two integers`; «sin signo» es `unsigned`,
+  no `without a sign`; un bit «a 1» está `set to 1`, no `at 1`; «al compilar» es `at compile time`, y un error, `a compile error`; un programa que se rompe `crashes`
+  (`breaks` es pararse en un breakpoint); «sin nada» (sin herramientas) es `with no tools`; «como siempre» es `as usual`; «valiendo 3» es `equal to 3`; `anymore`, junto.
+  Un texto del programa es `a string`, también en la frase de un visualizador. «El de b», «la de main» son `b's` o se repite el nombre, no `the one of b`.
+- El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -134,6 +139,16 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | rejilla · semilla · campana de Gauss · ajustar | grid · seed · bell curve · fit |
 | derivar · recorrido en profundidad · brote | differentiate · depth-first search · outbreak |
 | Saltar la llamada | Skip the call |
+| la pila · el montón · marco · restos (en la memoria) | the stack · the heap · frame · leftovers |
+| compilador · enlazador · ensamblador (el código) · cabecera | compiler · linker · assembly · header |
+| aviso (del compilador) · código de salida · comportamiento indefinido | warning · exit code · undefined behavior |
+| puntero · puntero nulo / colgante · puntero a función · dirección de vuelta | pointer · null / dangling pointer · function pointer · return address |
+| reservar (memoria) · liberar · fuga · perdido (un bloque) | allocate · free · memory leak · lost |
+| trozo (de `malloc`) · lista de libres · canario · relleno | chunk · free list · canary · padding |
+| cubeta · lápida (tabla hash) · desplazamiento (en bytes / de bits) | bucket · tombstone · offset / shift |
+| parada · vigilancia (en gdb) · caso borde | breakpoint · watchpoint · edge case |
+| acierto, fallo de caché · última caché | cache hit, cache miss · last-level cache |
+| máscara · bandera (de bits) · ficha (un `struct`) | mask · flag · card |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -154,6 +169,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Si todos los programas comparten nombres (las tablas de SQL), no se traducen a mano: una tabla, `en/nombres.txt`, con un nombre y una sola traducción, y `en/codigo.py`,
   que la aplica a los programas, los datos, los proyectos y las comprobaciones y vuelve a alinear las columnas. `en/comprobaciones/bloques.py` mira que cada bloque del capítulo
   sea el que da esa tabla, también los sangrados dentro de una lista. Modelo: `sql-acinstitut`.
+- La tabla de nombres puede llevar ámbitos (`[23] borra⟹clear`): si un capítulo dice «el programa del capítulo 22», los dos tienen que usar el mismo nombre. Modelo: `c-acinstitut`.
+- Las direcciones de la pila dependen de la longitud de la ruta y del nombre del programa: se graba en una carpeta cuya ruta mida lo mismo (`/tmp/mirar-y-ver-en/program.c`), y salen las mismas.
+- Hay restos de memoria y canarios que cambian en cada ejecución, también en español: se comprueba que solo cambia eso. Lo que este contenedor no puede repetir se toma de lo
+  grabado en español, con una función que dice qué y por qué (`del_original()` en el `construye.py` de C).
+- Los nombres de los botones de un visualizador pueden estar en el capítulo **y** en `en/datos/`: si se corrige uno, el otro también.
 - Lo que depende de la longitud de un texto (páginas, tamaños, costes) no cambia si el nombre inglés mide lo mismo: 'Alumno 2468' → 'Pupil #2468'.
 - El orden alfabético cambia al traducir (Física, Matemáticas → Math, Physics): el texto cuenta el orden que sale. `comprobaciones/datos.py` dice dónde pasa.
 - «Cada vez que el libro cambia, GitHub lo ejecuta todo» solo es verdad del español: en inglés se dice así.
@@ -175,6 +195,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    Git, donde faltaban dos que nada más había visto.)
    Los millares cuentan igual con espacio (10 000) que con coma (10,000).
 2. `traduce.py` sin avisos en todos los visualizadores y herramientas que ve el lector.
+   No ve las palabras que el código enseña desde una variable (en C, la etiqueta «aviso» del laboratorio) ni un apóstrofo dentro de una cadena entre comillas simples,
+   que rompe el visualizador: por eso el recorrido del laboratorio prueba también programas con errores y avisos.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
