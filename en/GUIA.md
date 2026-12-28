@@ -149,6 +149,12 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | parada · vigilancia (en gdb) · caso borde | breakpoint · watchpoint · edge case |
 | acierto, fallo de caché · última caché | cache hit, cache miss · last-level cache |
 | máscara · bandera (de bits) · ficha (un `struct`) | mask · flag · card |
+| ensayo (al compilar) · función (al ejecutar) · telón · reparto · cartel (C++) | rehearsal · performance · curtain · cast · poster |
+| mudanza (de un `vector`) · mover (`std::move`) · quedarse con lo de otro | relocation · move · take (`keep` es conservar lo que ya se tiene) |
+| hacerse cargo y devolver (RAII) · dueño · puntero con dueño · prestar | clean up after itself · owner · smart pointer · lend |
+| desbobinar la pila · caja (`optional`) · hueco (`{}`) · plantilla de clase | unwind the stack · box · placeholder · class template |
+| vigilante (AddressSanitizer…) · carrera de datos · nombre cambiado por el compilador | sanitizer, watchman · data race · mangled name |
+| lista de inicialización (de un constructor) · argumento por defecto · sobrecargar | member initializer list · default argument · overload |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -170,6 +176,9 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   que la aplica a los programas, los datos, los proyectos y las comprobaciones y vuelve a alinear las columnas. `en/comprobaciones/bloques.py` mira que cada bloque del capítulo
   sea el que da esa tabla, también los sangrados dentro de una lista. Modelo: `sql-acinstitut`.
 - La tabla de nombres puede llevar ámbitos (`[23] borra⟹clear`): si un capítulo dice «el programa del capítulo 22», los dos tienen que usar el mismo nombre. Modelo: `c-acinstitut`.
+- Un apóstrofo en un texto traducido (`can't`) cierra las comillas de un `printf '…'` en las órdenes de una comprobación: `codigo.py` de `cpp-acinstitut` lo escribe
+  `'\''`. Después de grabar se comparan las salidas de `en/checks/` con las del original: un error de la terminal también se graba. Ese mismo `codigo.py` vuelve a alinear los
+  parámetros que siguen en otra línea y los comentarios en columna.
 - Las direcciones de la pila dependen de la longitud de la ruta y del nombre del programa: se graba en una carpeta cuya ruta mida lo mismo (`/tmp/mirar-y-ver-en/program.c`), y salen las mismas.
 - Hay restos de memoria y canarios que cambian en cada ejecución, también en español: se comprueba que solo cambia eso. Lo que este contenedor no puede repetir se toma de lo
   grabado en español, con una función que dice qué y por qué (`del_original()` en el `construye.py` de C).
@@ -198,9 +207,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    No ve las palabras que el código enseña desde una variable (en C, la etiqueta «aviso» del laboratorio) ni un apóstrofo dentro de una cadena entre comillas simples,
    que rompe el visualizador: por eso el recorrido del laboratorio prueba también programas con errores y avisos.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
+   Si el laboratorio ejecuta en un servicio de fuera (Compiler Explorer, en C++), se comprueba entero contra un sustituto local que da la misma respuesta
+   (`ce.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
-   sentido, tono y que nada suene traducido. Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
+   sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
    Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
