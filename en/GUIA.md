@@ -30,6 +30,7 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   grabar y `--web` solo lo lee. Así, publicar no depende de la versión que haya instalada ese día. Modelo: `typescript-acinstitut/en/construye.py`.
 - `comprobaciones/`: las de `typescript-acinstitut/en/comprobaciones/` se adaptan a cada libro (`datos.py`, lo grabado en los dos idiomas;
   `visualizadores.py`, los datos de cada visualizador; `bloques.py`, los bloques de código; `afirmaciones.py`, lo que dicen los ejercicios).
+  En `git-acinstitut/en/comprobaciones/`, `visualizadores.py` compara también los bloques de código signo a signo, y `web.cjs` pulsa todos los botones de cada visualizador.
   En `r-acinstitut/en/comprobaciones/` hay además dos que sirven casi tal cual para cualquier libro: `web.cjs`, que recorre la web entera a dos anchos, y `laboratorio.cjs`.
 - Dentro de una tabla de Markdown, un `|` en `código` se escribe `\|`: a secas, parte la columna en la web, aunque el archivo parezca bien.
 
@@ -44,6 +45,9 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - Una nota se saca `on an exam`, no `in`. Seguir adelante es `keep going`, no `carry on`. Una cuenta es `the calculation` o `the math`; `sum` es solo una suma. Contar un resultado es `present`, no `tell`.
 - «Por dentro», con un verbo, es `internally`; `on the inside` solo vale para una cosa que se abre. «Sacar» un elemento es `get`, no `take out` (parece quitarlo). Una recta `fits` los puntos o pasa `through` ellos, no `between`.
 - La coma que en español hace de verbo («`sub()` cambia el primero, y `gsub()`, todos») no existe en inglés: se repite el verbo (`and gsub() replaces all of them`).
+- Calcos que se repitieron en el libro de Git: «Que X no quiere decir que Y» es `Just because X doesn't mean Y`, no `That X…`; una respuesta no empieza por `That…`;
+  «se da cuenta» sin más es `notices`, no `realizes`; «nace» es `starts`; «sale» es `you get` o `it prints`, no `it comes out`; «repetir un fallo» es `reproduce`;
+  «la cruz roja» es `the red X`; el desarrollo de un problema son `the steps`, no `the working`; `afterward`, no `afterwards`. Un `it` tiene que tener cerca su nombre.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -99,6 +103,11 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | paquete · viñeta · novedades (`NEWS`) · cobertura | package · vignette · changelog · coverage |
 | deslizador · expresión reactiva · caducado | slider · reactive expression · out of date |
 | datos crudos · limpiar los datos | raw data · clean the data |
+| guardar (en Git) · preparar · escaparate · la foto | commit (`save` solo si no confunde con el editor) · stage · display case · the photo |
+| el nombre que tienes en la mano (`HEAD`) · unir · choque, conflicto | the name you're holding · merge · clash, conflict |
+| la rama principal (en GitHub) · flujo · comprobación | default branch · workflow · check |
+| encargo · entrega · quitarle la pila (a una alarma) | brief · submission · take out the battery |
+| cartel · cierre · clave · se ha escapado una clave | sign · lock · key · a key gets out |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -112,6 +121,9 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Si las versiones de aquí son más nuevas que las del original y los mensajes cambian, manda lo que sale: se ajusta el texto y se apunta en `diferencias.txt` con qué versión se ha grabado.
 - Los nombres de persona de los ejemplos se quedan. Los archivos de ejemplo se traducen con sus columnas.
   Si los datos nacieron en inglés (los pingüinos de R), se usan sus nombres originales, y se comprueba contra la fuente que los valores son los mismos.
+- Si el libro enseña identificadores que salen del contenido (los commits de Git, un hash), en inglés son otros. No se copian: se vuelve a grabar y se
+  toman de `en/datos/` y de las salidas de `en/comprobaciones/`. `compara.py` no los cuenta como cifras. Los archivos grabados se llaman igual en los dos idiomas.
+- En YAML, `Yes` y `No` sin comillas son verdadero y falso: se escriben `"Yes"` y `"No"`.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
@@ -126,7 +138,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 
 ## Antes de dar un libro por traducido
 
-1. `python3 en/compara.py --completo` sin errores: mismos títulos, código, visualizadores, tablas, listas y cifras.
+1. `python3 en/compara.py --completo` sin errores: mismos títulos, párrafos, código, visualizadores, tablas, listas y cifras. (Los párrafos se cuentan desde el libro de
+   Git, donde faltaban dos que nada más había visto.)
    Los millares cuentan igual con espacio (10 000) que con coma (10,000).
 2. `traduce.py` sin avisos en todos los visualizadores y herramientas que ve el lector.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
