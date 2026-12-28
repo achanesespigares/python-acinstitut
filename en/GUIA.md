@@ -18,7 +18,8 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - `construye.py`: monta el libro en `en/_obra` (que va en `.gitignore`), vuelve a grabar los programas y, con `--web`, construye con `BASE_URL=/en`.
   Se adapta a cada libro: mira su README, su `herramientas/` y su `.github/workflows/publicar.yml`.
 - `parejas.txt` y `diferencias.txt` (ver `compara.py`). `estilo-en.css`: el retoque del menú para el enlace «Español»; vale tal cual para todos los libros.
-  La versión buena es la de `typescript-acinstitut`: coloca bien la cabecera entre 640 y 1279 px y en móviles de 360 px. Se copia de allí.
+  La versión buena es la de `git-acinstitut`: es la de `typescript-acinstitut` más tres reglas para los títulos largos. Se copia de allí y se mira la cabecera
+  de 320 a 1440 px, de 5 en 5.
 - Lo que un programa del libro genera (la página del temario, los cuadernos de Colab, las diapositivas) no se traduce a mano: se traduce el
   generador con una tabla y `construye.py` lo escribe. Lo que tiene que verse desde GitHub o no se puede compilar al publicar se copia a `en/`
   (`notebooks/`, `slides/`, `downloads/`).
