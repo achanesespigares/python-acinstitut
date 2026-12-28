@@ -14,7 +14,7 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 
 - `chapters/NN-name.md`: los capítulos, con el mismo número y el nombre en inglés (así la dirección también está en inglés).
 - `index.md`, `myst.yml` (idioma, títulos y menú en inglés; en `nav`, un enlace «Español» al libro original).
-- `textos/`: las tablas de frases. `traduce.py` y `compara.py`: copia exacta de los de `python-acinstitut`, rama `en`. `traduce.py` lee JavaScript, Python, HTML, Typst y R; para otro lenguaje, se le añade un lector.
+- `textos/`: las tablas de frases. `traduce.py` y `compara.py`: copia exacta de los de `python-acinstitut`, rama `en`. `traduce.py` lee JavaScript, Python, HTML, Typst, R y Julia; para otro lenguaje, se le añade un lector.
 - `construye.py`: monta el libro en `en/_obra` (que va en `.gitignore`), vuelve a grabar los programas y, con `--web`, construye con `BASE_URL=/en`.
   Se adapta a cada libro: mira su README, su `herramientas/` y su `.github/workflows/publicar.yml`.
 - `parejas.txt` y `diferencias.txt` (ver `compara.py`). `estilo-en.css`: el retoque del menú para el enlace «Español»; vale tal cual para todos los libros.
@@ -23,7 +23,7 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - Lo que un programa del libro genera (la página del temario, los cuadernos de Colab, las diapositivas) no se traduce a mano: se traduce el
   generador con una tabla y `construye.py` lo escribe. Lo que tiene que verse desde GitHub o no se puede compilar al publicar se copia a `en/`
   (`notebooks/`, `slides/`, `downloads/`).
-- `traduce.py` sabe leer `.js`, `.mjs`, `.py`, `.html` y `.typ`. En las tablas, una línea que empieza por `# ` es un comentario y una que empieza
+- `traduce.py` sabe leer `.js`, `.mjs`, `.py`, `.html`, `.typ`, `.R` y `.jl`. En las tablas, una línea que empieza por `# ` es un comentario y una que empieza
   por `=` es un trozo que se deja como está: si la frase empieza así, se coge un poco más de código por delante.
 - Los programas de `programas/`, los datos y los archivos para descargar, también en inglés, dentro de `en/`.
 - En `.github/workflows/publicar.yml`, el paso «Edición en inglés, en /en», como en `python-acinstitut`.
@@ -33,6 +33,9 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   `visualizadores.py`, los datos de cada visualizador; `bloques.py`, los bloques de código; `afirmaciones.py`, lo que dicen los ejercicios).
   En `git-acinstitut/en/comprobaciones/`, `visualizadores.py` compara también los bloques de código signo a signo, y `web.cjs` pulsa todos los botones de cada visualizador.
   En `r-acinstitut/en/comprobaciones/` hay además dos que sirven casi tal cual para cualquier libro: `web.cjs`, que recorre la web entera a dos anchos, y `laboratorio.cjs`.
+  En `julia-acinstitut/en/comprobaciones/`, para los libros con intérprete propio y programas grabados: `conformidad.py` (el intérprete en inglés contra el lenguaje de
+  verdad, con los programas de los capítulos, los del laboratorio y el banco de pruebas), `trazas.py` (cada programa, paso a paso, en los dos idiomas),
+  `consola.py` (la consola del visualizador contra el lenguaje sin grabador), `bloques.py` (los bloques de código, ejecutados en los dos idiomas) y `proyectos.py` (los proyectos para descargar).
 - Dentro de una tabla de Markdown, un `|` en `código` se escribe `\|`: a secas, parte la columna en la web, aunque el archivo parezca bien.
 
 ## Cómo suena
@@ -49,6 +52,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - Calcos que se repitieron en el libro de Git: «Que X no quiere decir que Y» es `Just because X doesn't mean Y`, no `That X…`; una respuesta no empieza por `That…`;
   «se da cuenta» sin más es `notices`, no `realizes`; «nace» es `starts`; «sale» es `you get` o `it prints`, no `it comes out`; «repetir un fallo» es `reproduce`;
   «la cruz roja» es `the red X`; el desarrollo de un problema son `the steps`, no `the working`; `afterward`, no `afterwards`. Un `it` tiene que tener cerca su nombre.
+- Calcos que se repitieron en el libro de Julia: «repartir» el trabajo es `split up` o `divide`, no `share out`; un fallo del programa es un `bug`, no un `fault`;
+  «una sola solución» es `exactly one solution` o `a unique solution`; «el ritmo» al que cambia algo es `rate`, no `speed`; «cambia k por 5» es `set k = 5`;
+  `println` `prints`, no `writes`; «elegir al azar» es `choose at random`; se dice `it has`, no `it has got`; la compra son `groceries`.
+  «16 decimales», si son dieciséis números, son `16 decimal numbers`: `16 decimals` son cifras.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
 - «Mirar y ver» no se traduce: es la marca. En la portada se explica una vez: *“to look and to see”*. «AC Institut» tampoco.
@@ -118,6 +125,15 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | vista · columna calculada · regla con nombre · prueba de datos | view · generated column · named rule · data test |
 | el tutor (de un grupo) · junta de evaluación · jefatura de estudios · secretaría | homeroom teacher · grading meeting · academic director · office |
 | datos sucios · bien / mal escrito (un correo) · sacar (una fila) | messy data · correctly / badly written · get, give (de una persona, no `comes out`) |
+| el punto (`f.(x)`) · trozo · máscara · vista | the dot · slice · mask · view |
+| pareja (`a => b`) · copia de un solo piso | pair · a copy only one level deep |
+| despacho múltiple · tipo abstracto / concreto · campo · molde | multiple dispatch · abstract / concrete type · field · mold |
+| macro · higiene · interpolación | macro · hygiene · interpolation |
+| hilo · carrera · cerrojo · núcleo | thread · race condition · lock · core |
+| estado escondido · celda (de un cuaderno) | hidden state · cell |
+| rejilla · semilla · campana de Gauss · ajustar | grid · seed · bell curve · fit |
+| derivar · recorrido en profundidad · brote | differentiate · depth-first search · outbreak |
+| Saltar la llamada | Skip the call |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -126,6 +142,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Se traducen los nombres, los textos y los comentarios (`notas` → `grades`, `suma` → `total`), con las convenciones de cada lenguaje. Nunca un nombre que tape una función del lenguaje (`sum`, `list`, `max`).
   Ni uno que ya exista donde se ejecuta: en JavaScript y TypeScript, `name`, `print`, `status`, `length`, `event`, `screen` son del navegador y un archivo suelto no compila (`nombre` → `firstName`).
   Se ve compilando cada bloque tal cual, sin añadirle nada.
+  En Julia, lo que exporta `Base` (`step`, `read`, `run`, `pairs`, `names`, `Pair`). Y ninguno que choque con una palabra del libro: con `pass` = vuelta, los aprobados son `num_passed`, no `passes`.
 - **Ningún resultado se escribe a mano.** Con los programas en inglés se vuelve a ejecutar el grabador del libro, y las cifras del texto se comprueban contra lo que sale.
 - Si aquí no se puede ejecutar un lenguaje (GPU, MATLAB…), se traduce solo lo que no cambia la salida y se apunta en `PLAN.md` qué ha quedado sin volver a ejecutar.
 - Si las versiones de aquí son más nuevas que las del original y los mensajes cambian, manda lo que sale: se ajusta el texto y se apunta en `diferencias.txt` con qué versión se ha grabado.
@@ -180,6 +197,6 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Probar también cada enlace a la propia web (descargas, CSV, zip) en la web publicada. `construye.py --web` de R se para si un capítulo enlaza una
   descarga que no está; copiar esa comprobación a los libros con descargas.
 - La consola de cada visualizador tiene que decir lo mismo que el lenguaje al ejecutar el programa sin grabador. En R lo comprueba
-  `en/comprobaciones/consola.R` (encontró una salida de más en el original); hacer lo mismo en cada libro antes de publicar, también con
+  `en/comprobaciones/consola.R` (encontró una salida de más en el original) y en Julia `consola.py`; hacer lo mismo en cada libro antes de publicar, también con
   programas de laboratorio que no salen en los capítulos: funciones que acaban imprimiendo, argumentos que faltan, errores atrapados.
 - No se crean versiones, etiquetas ni DOI.
