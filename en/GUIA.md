@@ -108,6 +108,15 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | la rama principal (en GitHub) · flujo · comprobación | default branch · workflow · check |
 | encargo · entrega · quitarle la pila (a una alarma) | brief · submission · take out the battery |
 | cartel · cierre · clave · se ha escapado una clave | sign · lock · key · a key gets out |
+| consulta · instrucción · etapa · ventana de psql (SQL) | query · statement · stage · psql window |
+| fila · columna · dato que falta · alumno · grupo (2A) · clase (la que se da) | row · column · missing value · student · class · course, lesson |
+| nota · nota media · la media de todos | grade · average · the overall average |
+| restricción · clave primaria / foránea · señalar, apuntar a | constraint · primary / foreign key · point to |
+| subconsulta · función de ventana · partición · puesto | subquery · window function · partition · place |
+| índice · bloqueo · interbloqueo · foto (de los datos) | index · lock · deadlock · snapshot |
+| vista · columna calculada · regla con nombre · prueba de datos | view · generated column · named rule · data test |
+| el tutor (de un grupo) · junta de evaluación · jefatura de estudios · secretaría | homeroom teacher · grading meeting · academic director · office |
+| datos sucios · bien / mal escrito (un correo) · sacar (una fila) | messy data · correctly / badly written · get, give (de una persona, no `comes out`) |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -124,6 +133,12 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Si el libro enseña identificadores que salen del contenido (los commits de Git, un hash), en inglés son otros. No se copian: se vuelve a grabar y se
   toman de `en/datos/` y de las salidas de `en/comprobaciones/`. `compara.py` no los cuenta como cifras. Los archivos grabados se llaman igual en los dos idiomas.
 - En YAML, `Yes` y `No` sin comillas son verdadero y falso: se escriben `"Yes"` y `"No"`.
+- Si todos los programas comparten nombres (las tablas de SQL), no se traducen a mano: una tabla, `en/nombres.txt`, con un nombre y una sola traducción, y `en/codigo.py`,
+  que la aplica a los programas, los datos, los proyectos y las comprobaciones y vuelve a alinear las columnas. `en/comprobaciones/bloques.py` mira que cada bloque del capítulo
+  sea el que da esa tabla, también los sangrados dentro de una lista. Modelo: `sql-acinstitut`.
+- Lo que depende de la longitud de un texto (páginas, tamaños, costes) no cambia si el nombre inglés mide lo mismo: 'Alumno 2468' → 'Pupil #2468'.
+- El orden alfabético cambia al traducir (Física, Matemáticas → Math, Physics): el texto cuenta el orden que sale. `comprobaciones/datos.py` dice dónde pasa.
+- «Cada vez que el libro cambia, GitHub lo ejecuta todo» solo es verdad del español: en inglés se dice así.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
