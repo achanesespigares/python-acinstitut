@@ -221,4 +221,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - La consola de cada visualizador tiene que decir lo mismo que el lenguaje al ejecutar el programa sin grabador. En R lo comprueba
   `en/comprobaciones/consola.R` (encontró una salida de más en el original) y en Julia `consola.py`; hacer lo mismo en cada libro antes de publicar, también con
   programas de laboratorio que no salen en los capítulos: funciones que acaban imprimiendo, argumentos que faltan, errores atrapados.
+  También un bucle sin fin y una recursión sin fin: en C, el laboratorio decía que el programa había terminado, y con la recursión fallaba.
+- Al corregir una frase del original, buscar en el resto del libro quién dice lo mismo: el «Predice», las notas de los visualizadores, las tablas de otros
+  capítulos. En C, tres sitios seguían diciendo lo que se acababa de corregir.
 - No se crean versiones, etiquetas ni DOI.
