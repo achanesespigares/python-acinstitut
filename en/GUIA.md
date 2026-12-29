@@ -64,6 +64,11 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   `what you get`, y «sale verde» es `it's green`, no `comes out`; «viene de serie» es `built in` o `comes standard`, no `as standard`; «¿Y un…?» es `What about a…?`; «se queda sin nadie que mire»
   y otras frases sin verbo se escriben con él; «son las tres…», para presentar algo, es `these are`, no `they are`; «el inspector», «el cocinero», «el conserje» son `they`, siempre.
   Británicos que se colaron: `carry on`, `hatch`, `signposted`, `can't be bothered`, `made to measure`, `the odd…`, `no use`, `onwards`, `sums` por cuentas, `booked`.
+- Calcos que se repitieron en el libro de Go: «era de 3» (un array) es `only had room for 3`, no `was of 3`; «sale» es `you get` o `it prints`; «al compilar» es `at compile time`; «por dentro» es `internally`,
+  y en un título, `Inside a map`; «sin fin» es `endless` o `never stops`, no `without end`; «hecho a medida» es `custom`; «de fuera» (un paquete) es `third-party`; «¿Y el vino?» es `What about the wine?`;
+  «un cierre lo ven todos» es `when it's closed, everybody sees it`; una variable que «vale» algo raro no es `odd` (es impar); `a ticket counter` es una taquilla; `is no mistake` es «es a propósito».
+  Británicos que se colaron: `washing up`, `in one go`, `gets on with`, `has a look`, `notice board`, `where it's up to`, `mind you`, `share out`, `on offer`, `the whole of`, `fault` por fallo del programa.
+  Los nombres de persona de las goroutines (Ana, Luis) no admiten `it`: se repite el nombre o se da la vuelta a la frase.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -168,6 +173,13 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | receta, marcapáginas, timbre, horno (`async`) | recipe, bookmark, bell, oven |
 | tiempo de vida · interruptor (`unsafe`) · papel con una dirección (puntero crudo) | lifetime · light switch · slip of paper |
 | mostrador / obrador (`pub`) · hucha · albarán (`Cargo.lock`) · frontera, aduana (FFI, PyO3) | counter / back room · piggy bank · packing slip · border, customs |
+| encimera (la pila) · cámara (el montón) · táper · comanda · pedido · cuenta (Go) | counter · walk-in fridge · lunch box · ticket · order · bill |
+| pasaplatos (un canal) · repisa, hueco (el búfer) · de mano en mano · entregar, recoger | the pass · shelf, slot · hand to hand · hand over, pick up (en los mensajes de Go, *send* y *receive*) |
+| fogón (P) · cola · colarse (`runnext`) · expropiación · le toca a… · atasco | burner · queue · cut in line · preemption · next up: … · deadlock |
+| candado, cerrar, abrir · carrera de datos · de un solo golpe (`atomic`) · anular (un contexto) · plazo | lock, lock, unlock · data race · in a single step · cancel · timeout |
+| lo que se lleva (una closure) · la variable misma · dejar apuntado (`defer`) · pendiente · tapar | takes along · the variable itself · write down · pending · shadow (en el visualizador, `hidden`) |
+| vuelta (de un bucle) · pasada (de una medida) · meta · cronómetro · ficha (de una prueba) · cata | pass · run · target · stopwatch · spec card · tasting |
+| basura, recolector · se llega a · forma (de un genérico) · oficial, pliego (los que cuentan palabras) | garbage, collector · leads to, reach · shape · typesetter, sheet |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -197,6 +209,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   `salidas.py` de `rust-acinstitut` compara las salidas de las comprobaciones en los dos idiomas, y `rebloques.py` vuelve a poner en los capítulos los bloques que da la tabla cuando se cambia un nombre.
   El `grep` de una comprobación busca un texto del programa: si el texto se traduce, el `grep` también, o la comprobación sale vacía sin quejarse.
 - Los nombres de un `use a::{b, c};` van en orden alfabético: `codigo.py` de `rust-acinstitut` los vuelve a ordenar.
+- En Go, las columnas las pone `gofmt`: `codigo.py` de `go-acinstitut` pasa por él cada programa traducido, y también los trozos sueltos (`fragmento()`). El ejecutable lleva dentro la ruta del programa:
+  se graba en `/tmp/look-and-see-go`, y Go tiene que estar en la carpeta en la que lo instala GitHub. Así las trazas inglesas solo cambian en los textos.
 - El grabador puede llevar dentro nombres del libro (en Rust, `ha_pasado`): se cambian en `CAMBIOS`, en `construye.py`, o el visualizador enseña de más.
 - Hay restos de memoria y canarios que cambian en cada ejecución, también en español: se comprueba que solo cambia eso. Lo que este contenedor no puede repetir se toma de lo
   grabado en español, con una función que dice qué y por qué (`del_original()` en el `construye.py` de C).
@@ -224,6 +238,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 2. `traduce.py` sin avisos en todos los visualizadores y herramientas que ve el lector.
    No ve las palabras que el código enseña desde una variable (en C, la etiqueta «aviso» del laboratorio) ni un apóstrofo dentro de una cadena entre comillas simples,
    que rompe el visualizador: por eso el recorrido del laboratorio prueba también programas con errores y avisos.
+   Tampoco mira las expresiones regulares: si el código busca una palabra en su propia frase (`/padre/`, `/^Aparece/`, `/ escribe /`) o el nombre del programa (`/programa\.go:/`), hay que cambiarla a mano en la tabla.
+   Para leer la narración sin repetir, se saca de `narra.cjs` cada frase una sola vez, con los nombres y los números tapados: en Go, 2500 pasos son 465 frases.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
    Si el laboratorio ejecuta en un servicio de fuera (Compiler Explorer, en C++), se comprueba entero contra un sustituto local que da la misma respuesta
    (`ce.mjs`; en Rust, `playground.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
@@ -231,6 +247,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
    Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
+   Los revisores escriben sus correcciones en un archivo que un guion pueda aplicar («capítulo ¦ texto de ahora ⟹ texto nuevo», cada uno una sola vez en el archivo), y un séptimo lector, que no haya
+   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. Lo que está mal en el original va a `en/erratas-original.md`.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
 
