@@ -260,6 +260,9 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
 - Antes de publicar, mirar también la web en español de ese libro: que la cabecera no desborde entre 320 y 1440 px (los nombres largos no caben) y que
   `sitemap.xml` y `robots.txt` no lleven `http://pre.render` (paso «Mapa del sitio» del workflow). Se corrige solo si Tony lo dice. Modelo: `typescript-acinstitut`.
+  Y dos cosas más, que salieron en Julia. El tema de MyST escribe `<html lang="en">` en todas las páginas: en las del español va `lang="es"` (paso «Decir que las
+  páginas están en español» del workflow de `julia-acinstitut`, antes de la edición en inglés); a 30·XII·2026 solo lo tiene Julia. Y si un `subtitle` lleva dos
+  puntos sin comillas, MyST avisa («Invalid YAML frontmatter»), no se para, y el capítulo pierde el título: mirar los avisos de la construcción del español.
 - Cuando Tony pide corregir el original antes de publicar: se corrige en la rama `en`, se cambia el lado español de `en/textos` si la frase es de un
   visualizador, y se borran de `en/diferencias.txt` las notas de erratas que ya no son diferencias. Un agente que no lo haya escrito comprueba cada frase nueva.
   Si cambia el grabador, se vuelve a grabar en una copia y solo se guardan las trazas que cambian por eso.
@@ -271,4 +274,6 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   También un bucle sin fin y una recursión sin fin: en C, el laboratorio decía que el programa había terminado, y con la recursión fallaba.
 - Al corregir una frase del original, buscar en el resto del libro quién dice lo mismo: el «Predice», las notas de los visualizadores, las tablas de otros
   capítulos. En C, tres sitios seguían diciendo lo que se acababa de corregir.
+- Para ver qué cambia en los visualizadores al tocar su código: recoger todo lo que dicen, paso a paso, en la web publicada y en la nueva, y comparar. En Julia cambiaron
+  12 frases en 6.624 pasos, las que se querían.
 - No se crean versiones, etiquetas ni DOI.
