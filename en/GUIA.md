@@ -60,6 +60,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   no `without a sign`; un bit «a 1» está `set to 1`, no `at 1`; «al compilar» es `at compile time`, y un error, `a compile error`; un programa que se rompe `crashes`
   (`breaks` es pararse en un breakpoint); «sin nada» (sin herramientas) es `with no tools`; «como siempre» es `as usual`; «valiendo 3» es `equal to 3`; `anymore`, junto.
   Un texto del programa es `a string`, también en la frase de un visualizador. «El de b», «la de main» son `b's` o se repite el nombre, no `the one of b`.
+- Calcos que se repitieron en el libro de Rust: «mide 8 bytes» es `takes up 8 bytes` o `is 8 bytes`, no `measures`; «un trozo de programa» es `a piece of code`; «lo que sale» es
+  `what you get`, y «sale verde» es `it's green`, no `comes out`; «viene de serie» es `built in` o `comes standard`, no `as standard`; «¿Y un…?» es `What about a…?`; «se queda sin nadie que mire»
+  y otras frases sin verbo se escriben con él; «son las tres…», para presentar algo, es `these are`, no `they are`; «el inspector», «el cocinero», «el conserje» son `they`, siempre.
+  Británicos que se colaron: `carry on`, `hatch`, `signposted`, `can't be bothered`, `made to measure`, `the odd…`, `no use`, `onwards`, `sums` por cuentas, `booked`.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -155,6 +159,15 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | desbobinar la pila · caja (`optional`) · hueco (`{}`) · plantilla de clase | unwind the stack · box · placeholder · class template |
 | vigilante (AddressSanitizer…) · carrera de datos · nombre cambiado por el compilador | sanitizer, watchman · data race · mangled name |
 | lista de inicialización (de un constructor) · argumento por defecto · sobrecargar | member initializer list · default argument · overload |
+| propiedad · dueña (de un dato) · prestar, préstamo · visitas y obreros (Rust) | ownership · owner · lend, borrow · visitors and builders (`building work`, la obra) |
+| trastero · tarjeta (la `String` de la pila) · mudanza | storage unit · card · relocation |
+| cambiar de dueña · quedarse con (`self`) · dejar de valer | change owners · take · can no longer be used (no `is no use`) |
+| inspector, sello, planos (el verificador de préstamos) · fachada (la firma) | inspector, stamp, plans · front |
+| licencia, carné (un trait) · norma (de una closure) · hoja (el ensamblador) · en el suelo / en el aire | license · rule · sheet · on the ground / in the air |
+| conserje (`RefCell`) · bote · cucharón (`Mutex`) · ventanilla (un canal) | doorkeeper · kitty · ladle · serving window (`hatch` es británico) |
+| receta, marcapáginas, timbre, horno (`async`) | recipe, bookmark, bell, oven |
+| tiempo de vida · interruptor (`unsafe`) · papel con una dirección (puntero crudo) | lifetime · light switch · slip of paper |
+| mostrador / obrador (`pub`) · hucha · albarán (`Cargo.lock`) · frontera, aduana (FFI, PyO3) | counter / back room · piggy bank · packing slip · border, customs |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -180,6 +193,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   `'\''`. Después de grabar se comparan las salidas de `en/checks/` con las del original: un error de la terminal también se graba. Ese mismo `codigo.py` vuelve a alinear los
   parámetros que siguen en otra línea y los comentarios en columna.
 - Las direcciones de la pila dependen de la longitud de la ruta y del nombre del programa: se graba en una carpeta cuya ruta mida lo mismo (`/tmp/mirar-y-ver-en/program.c`), y salen las mismas.
+- Una regla con ámbito de capítulo (`[10] c⟹q`) también entra en las órdenes de la terminal y en las listas del capítulo: en Rust cambió `c.c` por `q.q` y un «(c)» por «(q)».
+  `salidas.py` de `rust-acinstitut` compara las salidas de las comprobaciones en los dos idiomas, y `rebloques.py` vuelve a poner en los capítulos los bloques que da la tabla cuando se cambia un nombre.
+  El `grep` de una comprobación busca un texto del programa: si el texto se traduce, el `grep` también, o la comprobación sale vacía sin quejarse.
+- Los nombres de un `use a::{b, c};` van en orden alfabético: `codigo.py` de `rust-acinstitut` los vuelve a ordenar.
+- El grabador puede llevar dentro nombres del libro (en Rust, `ha_pasado`): se cambian en `CAMBIOS`, en `construye.py`, o el visualizador enseña de más.
 - Hay restos de memoria y canarios que cambian en cada ejecución, también en español: se comprueba que solo cambia eso. Lo que este contenedor no puede repetir se toma de lo
   grabado en español, con una función que dice qué y por qué (`del_original()` en el `construye.py` de C).
 - Los nombres de los botones de un visualizador pueden estar en el capítulo **y** en `en/datos/`: si se corrige uno, el otro también.
@@ -208,7 +226,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    que rompe el visualizador: por eso el recorrido del laboratorio prueba también programas con errores y avisos.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
    Si el laboratorio ejecuta en un servicio de fuera (Compiler Explorer, en C++), se comprueba entero contra un sustituto local que da la misma respuesta
-   (`ce.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
+   (`ce.mjs`; en Rust, `playground.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
