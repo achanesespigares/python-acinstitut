@@ -293,4 +293,6 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   capítulos. En C, tres sitios seguían diciendo lo que se acababa de corregir.
 - Para ver qué cambia en los visualizadores al tocar su código: recoger todo lo que dicen, paso a paso, en la web publicada y en la nueva, y comparar. En Julia cambiaron
   12 frases en 6.624 pasos, las que se querían.
+- En la web real, un visualizador puede tardar más en cargar que en la local: si el recorrido cuenta uno menos en una página, se repite esa página esperando a que estén todos
+  antes de dar nada por roto (pasó en Sage, en los dos idiomas).
 - No se crean versiones, etiquetas ni DOI.
