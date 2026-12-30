@@ -74,6 +74,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   «frente a» es `versus`, no `against`; «crece sin límite» es `without bound`; una integral que vuelve «sin hacer» está `unevaluated`, no `undone`; «calcular *f* en un punto» es `evaluate`;
   «de verdad» es `actual`, no `real`, si se habla de números o de vectores (`a real integer` se entiende como «un número real»); un resultado es `wrong`, no `false`;
   «los de en medio», cerca de unos, no es `the ones in the middle`, sino `the numbers in the middle`; «cuadrado», de un entero, es `perfect square`; «hacia atrás» es `by working backward`.
+- Calcos que se repitieron en el libro de MATLAB: la coma que hace de verbo, sobre todo en listas y en «Conexiones» («`b = a`, de *Vectores*») y también detrás de «y»: se escribe el verbo (`and Y gives 0`);
+  «el error más típico» es `the most common mistake`; «del orden de» es `on the order of`; «avanzar de 1 en 1» es `in steps of 1`; «pasar a la final» es `move on to`; «poner» en una casilla es `store`, y en la
+  pantalla, `print`; «servir para» es `you can use it to`; «con la función sin argumentos» es `if you call the function with no argument`; «son las…», para presentar algo, `these are`; «datos de verdad» es
+  `real-world data`; «desde R2025a», delante de la frase, es `starting in R2025a`; «y si…», en una pregunta, `what if…`. Británicos que se colaron: `go through to`, `in one go`, `the whole of`, `afterwards`, `carry on`.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -193,6 +197,12 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | regla de Barrow · primitiva · curvatura (∪, ∩) · parte entera · con radicales | the fundamental theorem of calculus · antiderivative · concavity (concave up, concave down) · greatest integer function · with radicals |
 | primos entre sí · anillo euclídeo · casos favorables · árbol generador · camino de k pasos | coprime · Euclidean domain · favorable outcomes · spanning tree · walk of k steps |
 | llave pública, privada · cifrar, descifrar · solucionario (de una hoja) · redondas (soluciones) | public, private key · encrypt, decrypt · answer key · clean |
+| consola · espacio de trabajo · figura (MATLAB) | Command Window · workspace · figure |
+| celda (`{}`) · estructura · casilla lógica, máscara | cell array · structure · logical index, mask |
+| clase de valor · clase handle · copia al escribir · la ruta | value class · handle class · copy-on-write · search path |
+| barra invertida · expansión implícita · función local / anidada | backslash · implicit expansion · local / nested function |
+| filtro de ranura · pasa bajos · frecuencia de muestreo · zumbido | notch filter · low-pass filter · sampling rate · hum |
+| ecuación logística (`x = r*x*(1-x)`) · ganancia | logistic map · gain |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -235,6 +245,15 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   si un programa pone números a las letras (el RSA), cambian todos los códigos desde la N y hay que volver a cifrar los mensajes y buscar palabras que sirvan.
   `comprobaciones/afirmaciones.py` ejecuta las frases «`X` prints `Y`» y el código de los ejercicios; se ejecuta en una carpeta temporal, porque un ejercicio guarda un archivo.
   Después de las comprobaciones, mirar con `git status` que no hayan dejado nada fuera de `en/`.
+- **Si el lenguaje no se puede ejecutar aquí, pero sus programas están grabados (MATLAB)**, no se escribe ningún resultado: se deduce de la grabación. Modelo: `matlab-acinstitut`.
+  1. El programa inglés tiene que ser el mismo que el español pieza a pieza: solo cambian nombres, textos y comentarios. Lo comprueba `matlab.py` en cada construcción.
+  2. `graba.py` cambia esos nombres y textos en la grabación española y vuelve a alinear las columnas como lo hace el lenguaje. Antes, con las mismas reglas, tiene que redibujar la grabación
+     española entera sin una diferencia; si no, se para. Los pocos textos que el programa calcula (al juntar o dar la vuelta) van en `en/textos/programas.txt`.
+  3. `comprobaciones/octave.py` ejecuta los programas en los dos idiomas con un pariente libre (GNU Octave) y los compara paso a paso. Dice también cuántos valores del libro confirma y cuáles no puede.
+  4. Las figuras con palabras: `figuras.py` cambia solo el rótulo, sin tocar curvas ni ejes, y guarda la huella de la figura española: si esa cambia, avisa. Un rótulo inglés tiene que caber en el hueco.
+  5. Si los textos de ejemplo miden lo mismo en los dos idiomas (sol y luna → sun & moon), los tamaños que enseña el libro no cambian.
+  6. Al lector se le dice en «Cómo leer este libro», y a Tony, en `PLAN.md` y al terminar: el inglés no se ha ejecutado en el lenguaje de verdad.
+- En MATLAB hay más de dos mil nombres que no conviene tapar, y algunos son de una toolbox: `who`, `box`, `gap`, `square`, `area`, `lowpass`.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
@@ -260,6 +279,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
    Si el laboratorio ejecuta en un servicio de fuera (Compiler Explorer, en C++), se comprueba entero contra un sustituto local que da la misma respuesta
    (`ce.mjs`; en Rust, `playground.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
+   La de `matlab-acinstitut` compara además con el visualizador español: los mismos pasos, las mismas casillas pintadas y los mismos números.
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
@@ -268,6 +288,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. Lo que está mal en el original va a `en/erratas-original.md`.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
+   Se construyen `main` y `en` en la misma carpeta y se comparan. Hay dos cosas que cambian siempre y no importan: las huellas de los nombres de `_public/`, que dependen de la fecha
+   del archivo, y las claves internas de los `.json`. Todo lo demás tiene que ser idéntico.
 
 ## Guardar y publicar
 
