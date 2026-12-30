@@ -69,6 +69,11 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   «un cierre lo ven todos» es `when it's closed, everybody sees it`; una variable que «vale» algo raro no es `odd` (es impar); `a ticket counter` es una taquilla; `is no mistake` es «es a propósito».
   Británicos que se colaron: `washing up`, `in one go`, `gets on with`, `has a look`, `notice board`, `where it's up to`, `mind you`, `share out`, `on offer`, `the whole of`, `fault` por fallo del programa.
   Los nombres de persona de las goroutines (Ana, Luis) no admiten `it`: se repite el nombre o se da la vuelta a la frase.
+- Calcos que se repitieron en el libro de SageMath: «¿Y X?», en una pregunta, es `What about X?`, no `And X?`; «¿Qué dan `A = …` y `f(A)`?» es `With A = …, what does f(A) give?`;
+  «operar con» es `use it with` o `calculate with`; «se convierte solo» es `is converted automatically`, no `on its own`; `^` `is the power operator`, no `is the power`;
+  «frente a» es `versus`, no `against`; «crece sin límite» es `without bound`; una integral que vuelve «sin hacer» está `unevaluated`, no `undone`; «calcular *f* en un punto» es `evaluate`;
+  «de verdad» es `actual`, no `real`, si se habla de números o de vectores (`a real integer` se entiende como «un número real»); un resultado es `wrong`, no `false`;
+  «los de en medio», cerca de unos, no es `the ones in the middle`, sino `the numbers in the middle`; «cuadrado», de un entero, es `perfect square`; «hacia atrás» es `by working backward`.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -180,6 +185,14 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | lo que se lleva (una closure) · la variable misma · dejar apuntado (`defer`) · pendiente · tapar | takes along · the variable itself · write down · pending · shadow (en el visualizador, `hidden`) |
 | vuelta (de un bucle) · pasada (de una medida) · meta · cronómetro · ficha (de una prueba) · cata | pass · run · target · stopwatch · spec card · tasting |
 | basura, recolector · se llega a · forma (de un genérico) · oficial, pliego (los que cuentan palabras) | garbage, collector · leads to, reach · shape · typesetter, sheet |
+| padre · elemento · coerción · conversión · preparador · número crudo (Sage) | parent · element · coercion · conversion · preparser · raw number |
+| Quién hace el cálculo · El preparador de Sage lo reescribe así · Sage real | Who does the calculation · The Sage preparser rewrites it like this · Real Sage |
+| ruta base · libro completo · retos (de un proyecto) | core route · whole book · challenges |
+| autovalor · autovector · casilla (de una matriz) · la diagonal (como matriz) | eigenvalue · eigenvector · entry (no `box`) · a diagonal matrix |
+| método de Gauss · forma escalonada reducida · regla de Ruffini · Rouché–Frobenius | Gaussian elimination · reduced row echelon form · synthetic division · Rouché–Capelli |
+| regla de Barrow · primitiva · curvatura (∪, ∩) · parte entera · con radicales | the fundamental theorem of calculus · antiderivative · concavity (concave up, concave down) · greatest integer function · with radicals |
+| primos entre sí · anillo euclídeo · casos favorables · árbol generador · camino de k pasos | coprime · Euclidean domain · favorable outcomes · spanning tree · walk of k steps |
+| llave pública, privada · cifrar, descifrar · solucionario (de una hoja) · redondas (soluciones) | public, private key · encrypt, decrypt · answer key · clean |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -218,6 +231,10 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Lo que depende de la longitud de un texto (páginas, tamaños, costes) no cambia si el nombre inglés mide lo mismo: 'Alumno 2468' → 'Pupil #2468'.
 - El orden alfabético cambia al traducir (Física, Matemáticas → Math, Physics): el texto cuenta el orden que sale. `comprobaciones/datos.py` dice dónde pasa.
 - «Cada vez que el libro cambia, GitHub lo ejecuta todo» solo es verdad del español: en inglés se dice así.
+- En Sage, los nombres en inglés chocan con los de Sage (`cube`, `sign`, `text`, `seed`): `comprobaciones/nombres.py` de `sage-acinstitut` busca los que taparían algo. El alfabeto inglés no tiene Ñ:
+  si un programa pone números a las letras (el RSA), cambian todos los códigos desde la N y hay que volver a cifrar los mensajes y buscar palabras que sirvan.
+  `comprobaciones/afirmaciones.py` ejecuta las frases «`X` prints `Y`» y el código de los ejercicios; se ejecuta en una carpeta temporal, porque un ejercicio guarda un archivo.
+  Después de las comprobaciones, mirar con `git status` que no hayan dejado nada fuera de `en/`.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
