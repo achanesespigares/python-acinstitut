@@ -78,6 +78,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   «el error más típico» es `the most common mistake`; «del orden de» es `on the order of`; «avanzar de 1 en 1» es `in steps of 1`; «pasar a la final» es `move on to`; «poner» en una casilla es `store`, y en la
   pantalla, `print`; «servir para» es `you can use it to`; «con la función sin argumentos» es `if you call the function with no argument`; «son las…», para presentar algo, `these are`; «datos de verdad» es
   `real-world data`; «desde R2025a», delante de la frase, es `starting in R2025a`; «y si…», en una pregunta, `what if…`. Británicos que se colaron: `go through to`, `in one go`, `the whole of`, `afterwards`, `carry on`.
+- Calcos que se repitieron en el libro de Lean: «ver que», si es demostrar, es `show that` o `prove that`, no `see that`; una afirmación `is true` o `isn't true`, no `happens`; «absurdo» es `a contradiction` o `impossible`,
+  no `absurd`; «delante de la flecha» es `before the arrow`, no `in front of`; «cerrar» lleva siempre su objeto (`closes the goal`); «una meta queda» es `is still open`, no `is left` (con `left` y `right` en el panel, confunde);
+  «el de *q*», «la de *x*²» repiten el nombre, no `the one of`; «lo que queda escrito» es `what ends up in the proof`; «se escribe como aplicar una función» es `you write it the way you apply a function`;
+  «el siguiente», de un natural, es `successor`; una escalera con pisos es `a staircase`, no `a ladder`; «tantas veces esta más tantas veces la otra» es `a multiple of this one plus a multiple of that one`.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -203,6 +207,11 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | barra invertida · expansión implícita · función local / anidada | backslash · implicit expansion · local / nested function |
 | filtro de ranura · pasa bajos · frecuencia de muestreo · zumbido | notch filter · low-pass filter · sampling rate · hum |
 | ecuación logística (`x = r*x*(1-x)`) · ganancia | logistic map · gain |
+| demostrar · demostración, prueba · demostrador · afirmación, enunciado (Lean) | prove · proof · proof assistant · statement |
+| meta · panel de metas · táctica · encima de la raya · lo que te falta | goal · goals panel · tactic · above the line · what you're missing |
+| testigo · eslabón (de `calc`) · núcleo · tercero excluido · reducción al absurdo | witness · link · kernel · excluded middle · proof by contradiction |
+| objetivo (de un paso, si «goal» ya es otra cosa) · escalera de universos · criterio de de Bruijn | aim · staircase of universes · de Bruijn criterion |
+| inyectiva · sobreyectiva · acotado · término independiente (de un sistema) · restos chinos | injective · surjective · bounded · right-hand side · the Chinese remainder theorem |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -253,6 +262,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   4. Las figuras con palabras: `figuras.py` cambia solo el rótulo, sin tocar curvas ni ejes, y guarda la huella de la figura española: si esa cambia, avisa. Un rótulo inglés tiene que caber en el hueco.
   5. Si los textos de ejemplo miden lo mismo en los dos idiomas (sol y luna → sun & moon), los tamaños que enseña el libro no cambian.
   6. Al lector se le dice en «Cómo leer este libro», y a Tony, en `PLAN.md` y al terminar: el inglés no se ha ejecutado en el lenguaje de verdad.
+- **Lean sin Mathlib.** Mathlib vive en otro repositorio y aquí no se puede bajar, así que `graba.py` de `lean-acinstitut` hace lo mismo que el de MATLAB: el programa inglés es el español pieza a pieza, con un cambio de nombres uno a uno,
+  y al deshacer el cambio tiene que salir la grabación española entera. `comprobaciones/lean.py` pasa los programas por Lean de verdad (el de releases.lean-lang.org) con el trazador del libro y un `Mini.lean` que solo define ℕ, ℤ y `Even`:
+  los que no usan Mathlib salen idénticos a la traza, y los demás se paran en el mismo sitio en los dos idiomas. Los bloques de Coq, con `coqc` (se instala con apt). Los nombres nuevos se buscan antes en la lista de nombres de Mathlib.
+- Una expresión regular que lee comentarios hasta el final de la línea no puede llevar `re.S` con `--.*`: se traga el programa entero y la comprobación pasa sin mirar nada. Se escribe `--[^\n]*`.
+- MyST quita los apóstrofos al hacer el identificador de un título (`can't` → `cant`). Si el laboratorio calcula las direcciones de los apartados, su función tiene que hacer lo mismo: `construye.py` de `lean-acinstitut` comprueba que cada una existe.
 - En MATLAB hay más de dos mil nombres que no conviene tapar, y algunos son de una toolbox: `who`, `box`, `gap`, `square`, `area`, `lowpass`.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
