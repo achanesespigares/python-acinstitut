@@ -331,7 +331,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Antes de publicar, mirar también la web en español de ese libro: que la cabecera no desborde entre 320 y 1440 px (los nombres largos no caben) y que
   `sitemap.xml` y `robots.txt` no lleven `http://pre.render` (paso «Mapa del sitio» del workflow). Se corrige solo si Tony lo dice. Modelo: `typescript-acinstitut`.
   Y dos cosas más, que salieron en Julia. El tema de MyST escribe `<html lang="en">` en todas las páginas: en las del español va `lang="es"` (paso «Decir que las
-  páginas están en español» del workflow de `julia-acinstitut`, antes de la edición en inglés); a 30·XII·2026 solo lo tiene Julia. Y si un `subtitle` lleva dos
+  páginas están en español» del workflow, antes de la edición en inglés). Desde el 31·XII·2026 ese paso y el del mapa están en `main` de los 16 libros: al montar
+  el inglés se conservan, y a la comprobación del mapa se le añaden `en/sitemap.xml` y `en/robots.txt`. Y si un `subtitle` lleva dos
   puntos sin comillas, MyST avisa («Invalid YAML frontmatter»), no se para, y el capítulo pierde el título: mirar los avisos de la construcción del español.
 - Cuando Tony pide corregir el original antes de publicar: se corrige en la rama `en`, se cambia el lado español de `en/textos` si la frase es de un
   visualizador, y se borran de `en/diferencias.txt` las notas de erratas que ya no son diferencias. Un agente que no lo haya escrito comprueba cada frase nueva.
