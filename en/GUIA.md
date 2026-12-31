@@ -343,6 +343,10 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
   `en/comprobaciones/consola.R` (encontró una salida de más en el original) y en Julia `consola.py`; hacer lo mismo en cada libro antes de publicar, también con
   programas de laboratorio que no salen en los capítulos: funciones que acaban imprimiendo, argumentos que faltan, errores atrapados.
   También un bucle sin fin y una recursión sin fin: en C, el laboratorio decía que el programa había terminado, y con la recursión fallaba.
+- Si el laboratorio imita el lenguaje en Pyodide, comparar los dos también **dentro de Pyodide** (con node y el paquete de npm), no solo con el Python de
+  aquí: es de 32 bits. En SageMath, el orden de los conjuntos y los enteros de más de 4300 cifras solo fallaban en el navegador. Y probar miles de
+  expresiones cortas al azar, no solo los programas del libro: así salieron las cuentas en que el mini-Sage daba otro resultado sin avisar.
+- Lo que dice la documentación de «quién hace el cálculo» no basta: mirar el código. En Sage, `factor` dice «PARI por defecto» y, hasta 2⁶³, es FLINT.
 - Al corregir una frase del original, buscar en el resto del libro quién dice lo mismo: el «Predice», las notas de los visualizadores, las tablas de otros
   capítulos. En C, tres sitios seguían diciendo lo que se acababa de corregir.
 - Para ver qué cambia en los visualizadores al tocar su código: recoger todo lo que dicen, paso a paso, en la web publicada y en la nueva, y comparar. En Julia cambiaron
