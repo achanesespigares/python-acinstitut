@@ -82,6 +82,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   no `absurd`; «delante de la flecha» es `before the arrow`, no `in front of`; «cerrar» lleva siempre su objeto (`closes the goal`); «una meta queda» es `is still open`, no `is left` (con `left` y `right` en el panel, confunde);
   «el de *q*», «la de *x*²» repiten el nombre, no `the one of`; «lo que queda escrito» es `what ends up in the proof`; «se escribe como aplicar una función» es `you write it the way you apply a function`;
   «el siguiente», de un natural, es `successor`; una escalera con pisos es `a staircase`, no `a ladder`; «tantas veces esta más tantas veces la otra» es `a multiple of this one plus a multiple of that one`.
+- Calcos que se repitieron en el libro de Haskell: «¡Qué rapidez!» es `That was fast!`, no `How fast!`; «es lo que hemos visto» es `that's what we saw`; «eran justo esto» es `that's exactly what… were`; «lo de detrás» es `what comes after it`,
+  no `behind`; «vuelve como fue» es `comes back just as it was`; «sale sola» es `you get it for free`; «se queda con la primera» es `uses the first one`; «trae» es `brings back` o `provides`; «nació para» es `was created to`; «pasaron a» (ideas, de un
+  lenguaje a otro) es `made their way into`; «de más a menos veces» es `from most to least frequent`; «el `Ord` de C», «la casilla de la cola» son `C's Ord`, `the tail's box`; «lo de la suma de antes» repite qué era; `a sign` es un cartel: un signo es `a symbol`.
+  Británicos que se colaron: `washing up`, `as at school`, `the whole of`, `there's the mystery solved`, `time goes on…` por gastar el tiempo, `goes on looking`.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -212,6 +216,13 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | testigo · eslabón (de `calc`) · núcleo · tercero excluido · reducción al absurdo | witness · link · kernel · excluded middle · proof by contradiction |
 | objetivo (de un paso, si «goal» ya es otra cosa) · escalera de universos · criterio de de Bruijn | aim · staircase of universes · de Bruijn criterion |
 | inyectiva · sobreyectiva · acotado · término independiente (de un sistema) · restos chinos | injective · surjective · bounded · right-hand side · the Chinese remainder theorem |
+| pizarra · renglón · pendiente · casilla (de la memoria) · abrir una casilla (Haskell) | board · line · pending · box · open a box |
+| tren, vagón, enganchar (una lista) · bolsa (`Maybe`, un functor) · plegar · la cuenta (la función de plegar) | train, car, hook on · bag · fold · joining function |
+| los platos sin fregar · la cazuela en la encimera (fugas de memoria) · hilo que no se suelta | the unwashed dishes · the pot on the counter · hold on to |
+| recado (una acción de `IO`) · resguardo (`return`) · gincana, prueba (`>>=`) | errand, instruction (no `order`: aquí el orden importa) · claim ticket · scavenger hunt, stop |
+| a medias (una función) · guarda · ecuación · firma · forma, molde (de un `data`) | partial application · guard · equation · signature · shape, pattern |
+| hipótesis · caso pequeño · muñecas rusas · la nota (del saldo) · dejar limpio (un analizador) | hypothesis · small case · nesting dolls · the note · parser |
+| `()` se lee «nada» · «por fuera» (forma normal débil) · llegar a ocupar (memoria) | “unit” · from the outside · end up taking (no `got to take up`) |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -268,6 +279,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Una expresión regular que lee comentarios hasta el final de la línea no puede llevar `re.S` con `--.*`: se traga el programa entero y la comprobación pasa sin mirar nada. Se escribe `--[^\n]*`.
 - MyST quita los apóstrofos al hacer el identificador de un título (`can't` → `cant`). Si el laboratorio calcula las direcciones de los apartados, su función tiene que hacer lo mismo: `construye.py` de `lean-acinstitut` comprueba que cada una existe.
 - En MATLAB hay más de dos mil nombres que no conviene tapar, y algunos son de una toolbox: `who`, `box`, `gap`, `square`, `area`, `lowpass`.
+- En Haskell, `nombres.txt` admite un tercer ámbito, la ecuación donde sale un constructor (`[24]{saldo} s⟹b`), porque una misma letra significa cosas distintas en dos funciones. `codigo.py` de `haskell-acinstitut` vuelve a alinear
+  los `=`, las guardas, los comentarios y las flechas de las firmas, y las columnas de los mensajes de GHC. Las trazas inglesas solo cambian en los textos y en las líneas que miden una palabra.
+- Se graba con el `ghc` de verdad y, si hay demostraciones, con Lean: `LEAN=/opt/lean/bin/lean`. Mientras `construye.py` graba o comprueba no se puede lanzar otra vez: las dos ejecuciones comparten `en/_obra`, y la segunda borra la carpeta de la primera.
+  Las frases de las demostraciones (`en/textos/demostraciones.txt`) están copiadas en `en/demos/` y `en/datos/demos/`: si se corrige una, hay que volver a grabar.
+- En cuanto los capítulos están revisados, las correcciones se hacen en `en/chapters/`: los borradores de los que salieron ya no se vuelven a volcar.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
@@ -292,14 +308,15 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    Para leer la narración sin repetir, se saca de `narra.cjs` cada frase una sola vez, con los nombres y los números tapados: en Go, 2500 pasos son 465 frases.
 3. Las comprobaciones propias del libro (`comprobaciones/`), pasadas a la edición en inglés, sin fallos.
    Si el laboratorio ejecuta en un servicio de fuera (Compiler Explorer, en C++), se comprueba entero contra un sustituto local que da la misma respuesta
-   (`ce.mjs`; en Rust, `playground.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
+   (`ce.mjs`; en Rust, `playground.mjs`; en Haskell, `ghc.mjs`) y solo unos pocos programas contra el de verdad. `narra.cjs` recorre todos los visualizadores paso a paso sin navegador y avisa si queda español. Modelo: `cpp-acinstitut`.
    La de `matlab-acinstitut` compara además con el visualizador español: los mismos pasos, las mismas casillas pintadas y los mismos números.
 4. Todos los bloques de código de los capítulos, ejecutados en los dos idiomas: los mismos números, líneas y errores, salvo en lo adaptado.
    Y relectura completa de cada capítulo junto a su original, frase a frase, por alguien que no lo haya traducido (otro agente, solo de lectura):
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
    Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
    Los revisores escriben sus correcciones en un archivo que un guion pueda aplicar («capítulo ¦ texto de ahora ⟹ texto nuevo», cada uno una sola vez en el archivo), y un séptimo lector, que no haya
-   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. Lo que está mal en el original va a `en/erratas-original.md`.
+   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. En Haskell, 34.
+   Un término de la guía se decide antes de traducir el primer capítulo: en Haskell los seis revisores pidieron lo mismo («a string» y no «a text», «viewer» y no «visualizer», «What about X?» y no «And X?», «pass» y no «turn»). Lo que está mal en el original va a `en/erratas-original.md`.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
    Se construyen `main` y `en` en la misma carpeta y se comparan. Hay dos cosas que cambian siempre y no importan: las huellas de los nombres de `_public/`, que dependen de la fecha
