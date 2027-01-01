@@ -307,6 +307,9 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Normas y trámites de España: se dejan, diciendo que son de España. No se inventa la norma de otro país.
 - Textos literarios y datos reales (el *Quijote*, estadísticas oficiales): se dejan en su idioma y se explican en una línea.
 - Los enlaces entre libros van a `/en/` solo si ese libro ya está publicado en inglés; si no, al español, con «(in Spanish)».
+  Al publicar un libro se cambian también, en todos los que ya están en inglés, los enlaces que van a él, y se vuelven a publicar: el 1·I·2027 había 244 que seguían yendo al español. Hay dos formas de escribirlos:
+  en Git, TypeScript y Mojo, la ruta de la tarjeta empieza por `/en/chapters/…`; en C++, Rust, Go y Haskell empieza por `/chapters/…` y quien dice si el libro está en inglés es `en/datos/coleccion.json` (`web` acabada en `/en` y el nombre sin «(in Spanish)»).
+  Se buscan con `grep -rn 'capitulos/' en/chapters en/datos`, sin fiarse del orden de las claves, y se mira también el texto: «(in Spanish)» y el título del capítulo enlazado. El apartado (`#…`) cambia de nombre en inglés.
 - Los signos de España que se quedan (el euro, el IVA) se explican la primera vez en unas palabras.
 - Un error del original se corrige en inglés solo si, traducido tal cual, engañaría al lector; se apunta y se le dice a Tony. El español no se toca.
 - Cada adaptación se apunta en `en/diferencias.txt`: «archivo | texto | por qué». Con `cifras` en vez de `texto`, `compara.py` deja de mirar las cifras de ese archivo: solo si hace falta.
@@ -342,7 +345,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Todo va a la rama `en` de cada repositorio, con un commit por capítulo o dos, para poder retomarlo si se corta. **Nunca a `main`**: cada push a `main` publica la web.
 - La rama se ve en GitHub, porque los repositorios son públicos, pero no cambia la web.
 - Solo se publica un libro si Tony lo dice para ese libro. Entonces: traer lo último de `main` a `en`, volver a pasar las comprobaciones, unir `en` en `main`, esperar a la publicación y recorrer la web.
-- El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
+- El workflow no llama a `compara.py` ni a `construye.py`, sino a `en/publica.py` (se copia tal cual a cada libro). También corrige el lápiz «editar esta página», que MyST apunta a `en/_obra/`, una carpeta que no está en el repositorio. Un inglés atrasado nunca para el español: si un capítulo no cuadra, deja un aviso en la ejecución de GitHub; si el inglés no se construye, deja otro y publica el de la última versión que sí. Antes de publicar un libro no puede haber ningún aviso.
 - Antes de publicar, mirar también la web en español de ese libro: que la cabecera no desborde entre 320 y 1440 px (los nombres largos no caben) y que
   `sitemap.xml` y `robots.txt` no lleven `http://pre.render` (paso «Mapa del sitio» del workflow). Se corrige solo si Tony lo dice. Modelo: `typescript-acinstitut`.
   Y dos cosas más, que salieron en Julia. El tema de MyST escribe `<html lang="en">` en todas las páginas: en las del español va `lang="es"` (paso «Decir que las
