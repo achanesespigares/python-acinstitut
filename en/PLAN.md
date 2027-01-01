@@ -33,6 +33,8 @@ Apuntados por decisión de Tony. No se corrigen de paso al traducir otro libro: 
 
 - **El lápiz «editar esta página» de la edición en inglés** (1·I·2027; en todos los libros mirados: Python, R, C, TypeScript, Haskell y Mojo): lleva a `en/_obra/…`, la carpeta
   que se monta al publicar y que no está en el repositorio, así que GitHub no encuentra la página. Lo escribe el tema de MyST. Habría que apuntarlo a `en/chapters/` o quitarlo, en `construye.py`.
+- **Cinco enlaces a Mojo que aún van al libro en español** (1·I·2027): uno en Git (capítulo 2) y cuatro en TypeScript (capítulos 2, 3, 4 y 16). Funcionan y dicen «(in Spanish)»; desde que Mojo está
+  publicado en inglés pueden ir a `/en/chapters/…` (`copies`; `variables`, `lists`, `functions` y `threads`). Hay que volver a publicar esos dos libros.
 - **`widgets/rutas.mjs` de R (y quizá de otros libros)** (28·XII·2026): con un solo apartado «A fondo» dice «los 1 apartados «A fondo» llevan». En SQL ya está
   corregido, en español y en su tabla de inglés: se copia de `sql-acinstitut/widgets/rutas.mjs` y `en/textos/rutas.mjs.txt`.
 - **SQL, visualizador** (28·XII·2026; en las dos lenguas): el aviso de que los `NULL` van juntos en un grupo no sale si la clave del `GROUP BY` es una expresión
