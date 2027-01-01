@@ -204,7 +204,7 @@ The measurement changes every time. **Why look at the fastest?** The `timeit` do
 - Tuples will turn up again often: as pairs `("Ana", 7)` to be sorted in [Functions as values](16-functions-as-values.md) and as `case (0, y)` patterns in [Comprehensions, for…else and match](15-comprehensions.md).
 - The keys of a dictionary behave like a set: no repeats, and fast to search.
 - A tuple can be a key in a dictionary; a list can't, precisely because it can change.
-- Measuring has its traps, and the Rust book tells you about them with another stopwatch: [*Rendimiento: medir*](https://rust.antonychanes.com/capitulos/medir) (in Spanish).
+- Measuring has its traps, and the Rust book tells you about them with another stopwatch: [*Performance: measuring*](https://rust.antonychanes.com/en/chapters/measuring).
 
 ## What is still missing
 
