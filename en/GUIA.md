@@ -86,6 +86,10 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   no `behind`; «vuelve como fue» es `comes back just as it was`; «sale sola» es `you get it for free`; «se queda con la primera» es `uses the first one`; «trae» es `brings back` o `provides`; «nació para» es `was created to`; «pasaron a» (ideas, de un
   lenguaje a otro) es `made their way into`; «de más a menos veces» es `from most to least frequent`; «el `Ord` de C», «la casilla de la cola» son `C's Ord`, `the tail's box`; «lo de la suma de antes» repite qué era; `a sign` es un cartel: un signo es `a symbol`.
   Británicos que se colaron: `washing up`, `as at school`, `the whole of`, `there's the mystery solved`, `time goes on…` por gastar el tiempo, `goes on looking`.
+- Calcos que se repitieron en el libro de Mojo: una frase sin verbo, con la coma haciendo de «es» («La segunda, cuando…», «Y el contador, a cero»), lleva su verbo en inglés (`The second one is for when…`); `it` y `they` al empezar una nota de un
+  visualizador dicen quién (`the list`, `vectorize`); «quédate con una frase» es `just remember one thing`, no `keep one sentence`; «se reparte» es `divide up the work`; «no se atreve» no es `doesn't dare`; «escribir en» una casilla es `write to`;
+  «¿se nota?» es `can you tell the difference?`; «otro resultado» es `a different result`; «¿Y uno de…?» es `What about one of…?`; «lo de dueños» es `all that talk about owners`; «de serie» es `by default`; «sale gratis» es `it's free`.
+  Ojo con las frases que dicen lo contrario a la primera: «Las tildes no» detrás de «mayúsculas y minúsculas cuentan igual» no es `Accents don't`, sino `Accents do make a difference`; `The last one isn't included`, detrás de una lista, parece hablar del último de la lista.
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -223,6 +227,12 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | a medias (una función) · guarda · ecuación · firma · forma, molde (de un `data`) | partial application · guard · equation · signature · shape, pattern |
 | hipótesis · caso pequeño · muñecas rusas · la nota (del saldo) · dejar limpio (un analizador) | hypothesis · small case · nesting dolls · the note · parser |
 | `()` se lee «nada» · «por fuera» (forma normal débil) · llegar a ocupar (memoria) | “unit” · from the outside · end up taking (no `got to take up`) |
+| dato · dueño/a · dar (`a^`) · devolver (la memoria) · el último uso (Mojo) | value, piece of data · owner · give away · give back · the last use |
+| prestado solo para mirar · prestado, y se puede cambiar · el cartel de la puerta | borrowed, just to look at · borrowed, and it can be changed · the sign on the door |
+| carril · tanda · resto · máscara · la tostadora y su palanca (SIMD) | lane · batch · remainder · mask · the toaster and its lever |
+| trozo · portero · pizarra, libreta · carrera de datos · de brazos cruzados | chunk · bouncer · whiteboard, notebook · data race · twiddling its thumbs |
+| encimera, nevera, súper (las cachés) · línea · ficha · tropiezo (al medir) | counter, fridge, supermarket · line · card · hiccup |
+| frontera, aduana · resguardo · la rueda y sus tuercas · núcleo (de la GPU) | border, customs · claim ticket · the wheel and its lug nuts · kernel |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -284,6 +294,11 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - Se graba con el `ghc` de verdad y, si hay demostraciones, con Lean: `LEAN=/opt/lean/bin/lean`. Mientras `construye.py` graba o comprueba no se puede lanzar otra vez: las dos ejecuciones comparten `en/_obra`, y la segunda borra la carpeta de la primera.
   Las frases de las demostraciones (`en/textos/demostraciones.txt`) están copiadas en `en/demos/` y `en/datos/demos/`: si se corrige una, hay que volver a grabar.
 - En cuanto los capítulos están revisados, las correcciones se hacen en `en/chapters/`: los borradores de los que salieron ya no se vuelven a volcar.
+- **Mojo** se instala con pip en un entorno aparte (`pip install mojo==1.3.0`; para `parallelize`, Python y la GPU, también `max`), y trae el depurador con el que se graban las trazas. Los mensajes de error guardan la ruta del `mojo` que se usó:
+  se graba con la misma (`/tmp/mj/v/bin/mojo`, un enlace al de verdad) o `--comprobar` dirá que todo es distinto. Con NumPy y Pillow al lado, `comprobaciones/programas.py` ejecuta los 93 programas en los dos idiomas (siete minutos).
+- **Los tiempos no se vuelven a medir** si el libro dice en qué ordenador se tomaron: se copian de `datos/medidas` tal cual, y se dice. Lo que sí se comprueba es que el texto, la tabla y el visualizador digan lo mismo.
+- Lo que un libro explica sobre velocidad («el compilador ya lo hacía solo») se mira en el ensamblador (`mojo build --emit asm`) antes de traducirlo: en Mojo era falso. Y lo de la GPU, sin tarjeta, en el código que genera el compilador.
+- Si el error está en un programa y el texto dice otra cosa (el dibujo de Mandelbrot salía en blanco y el capítulo dice negro), se corrige con una regla `$…` en `nombres.txt`, con un comentario, para que el programa inglés siga saliendo del español.
 - Los guiones que leen los grabadores (en R, `herramientas/guiones/`) son programas del libro: se escriben en inglés en `en/scripts/` y no con una tabla.
 
 ## Lo que se adapta en vez de traducir
@@ -315,7 +330,7 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
    Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
    Los revisores escriben sus correcciones en un archivo que un guion pueda aplicar («capítulo ¦ texto de ahora ⟹ texto nuevo», cada uno una sola vez en el archivo), y un séptimo lector, que no haya
-   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. En Haskell, 34.
+   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. En Haskell, 34. En Mojo, 33.
    Un término de la guía se decide antes de traducir el primer capítulo: en Haskell los seis revisores pidieron lo mismo («a string» y no «a text», «viewer» y no «visualizer», «What about X?» y no «And X?», «pass» y no «turn»). Lo que está mal en el original va a `en/erratas-original.md`.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.
