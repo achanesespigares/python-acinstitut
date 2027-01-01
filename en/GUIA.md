@@ -23,7 +23,7 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 - Lo que un programa del libro genera (la página del temario, los cuadernos de Colab, las diapositivas) no se traduce a mano: se traduce el
   generador con una tabla y `construye.py` lo escribe. Lo que tiene que verse desde GitHub o no se puede compilar al publicar se copia a `en/`
   (`notebooks/`, `slides/`, `downloads/`).
-- `traduce.py` sabe leer `.js`, `.mjs`, `.py`, `.html`, `.typ`, `.R` y `.jl`. En las tablas, una línea que empieza por `# ` es un comentario y una que empieza
+- `traduce.py` sabe leer `.js`, `.mjs`, `.py`, `.html`, `.svg`, `.typ`, `.R` y `.jl`. En las tablas, una línea que empieza por `# ` es un comentario y una que empieza
   por `=` es un trozo que se deja como está: si la frase empieza así, se coge un poco más de código por delante.
 - Los programas de `programas/`, los datos y los archivos para descargar, también en inglés, dentro de `en/`.
 - En `.github/workflows/publicar.yml`, el paso «Edición en inglés, en /en», como en `python-acinstitut`.
@@ -90,6 +90,9 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
   visualizador dicen quién (`the list`, `vectorize`); «quédate con una frase» es `just remember one thing`, no `keep one sentence`; «se reparte» es `divide up the work`; «no se atreve» no es `doesn't dare`; «escribir en» una casilla es `write to`;
   «¿se nota?» es `can you tell the difference?`; «otro resultado» es `a different result`; «¿Y uno de…?» es `What about one of…?`; «lo de dueños» es `all that talk about owners`; «de serie» es `by default`; «sale gratis» es `it's free`.
   Ojo con las frases que dicen lo contrario a la primera: «Las tildes no» detrás de «mayúsculas y minúsculas cuentan igual» no es `Accents don't`, sino `Accents do make a difference`; `The last one isn't included`, detrás de una lista, parece hablar del último de la lista.
+- Calcos que se repitieron en el libro de Rattle: una respuesta empieza por su verbo (`You have to prove that…`), no por `That…`; «¿Y en X?» es `What about in X?`; «uno a uno», de un cambio, es `one-to-one` (`one by one` es de uno en uno);
+  «por su cuenta» es `of its own` si es de quién es, y `on its own` si es sin ayuda; «la mitad que toca» no es `the right half` (se entiende la de la derecha); «deshacer las llamadas», en un pánico, es `unwind the stack`, no `undo`; «recorta» un número es `truncates`;
+  «1,5 veces más rápido» se mira en la fuente (`1.5 times as fast as` no es `1.5 times faster than`); «no sirve para nada» es `completely useless`, no `no use at all`; «Si es mayor», sin nombre, repite de quién habla (`If the middle element is greater`).
 - El plural de una palabra del código lleva la s fuera: two `int`s, two `struct`s; si es una llamada o una sentencia, se dice: two `printf` calls, two `return` statements.
 - Se traduce el sentido, no palabra por palabra. Si una frase suena a español, se reescribe. Nada se resume, se recorta ni se añade.
 - Comillas “ ”, punto decimal (`3.14`), coma de millares (`1,000`), `%` pegado a la cifra (`70%`), fechas `December 26, 2026`. En los títulos, solo la primera palabra en mayúscula.
@@ -233,6 +236,12 @@ Ojo con el apóstrofo: dentro de una cadena entre comillas simples, `you're` la 
 | trozo · portero · pizarra, libreta · carrera de datos · de brazos cruzados | chunk · bouncer · whiteboard, notebook · data race · twiddling its thumbs |
 | encimera, nevera, súper (las cachés) · línea · ficha · tropiezo (al medir) | counter, fridge, supermarket · line · card · hiccup |
 | frontera, aduana · resguardo · la rueda y sus tuercas · núcleo (de la GPU) | border, customs · claim ticket · the wheel and its lug nuts · kernel |
+| lo que corre · lo que se demuestra · demostrador (AnTT) · cláusula (Rattle) | what runs · what is proved · proof assistant al presentarlo, después the prover · clause |
+| préstamo · apellido (`.old`, `.new`) · quien llama · meta abierta | borrow · last name · the caller · open goal |
+| medida (de un bucle) · lo que queda (de la lista) · tramo · pasar del límite | measure · what remains · range · be above the limit |
+| candado con nivel · interbloqueo · quedarse sin turno (un hilo) · justificante | lock with a level · deadlock · be starved · receipt |
+| frontal · base de confianza · modelo de amenazas · programa de desarrollo / optimizado | front end · trusted base · threat model · development / optimized build |
+| escalera, peldaño (las garantías) · sin red · chuleta | ladder, rung · with no safety net · cheat sheet |
 
 Los términos propios de cada lenguaje, como los llama su documentación oficial en inglés. Los que hagan falta se añaden a esta tabla.
 
@@ -286,6 +295,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
 - **Lean sin Mathlib.** Mathlib vive en otro repositorio y aquí no se puede bajar, así que `graba.py` de `lean-acinstitut` hace lo mismo que el de MATLAB: el programa inglés es el español pieza a pieza, con un cambio de nombres uno a uno,
   y al deshacer el cambio tiene que salir la grabación española entera. `comprobaciones/lean.py` pasa los programas por Lean de verdad (el de releases.lean-lang.org) con el trazador del libro y un `Mini.lean` que solo define ℕ, ℤ y `Even`:
   los que no usan Mathlib salen idénticos a la traza, y los demás se paran en el mismo sitio en los dos idiomas. Los bloques de Coq, con `coqc` (se instala con apt). Los nombres nuevos se buscan antes en la lista de nombres de Mathlib.
+- **Rattle y AnTT.** AnTT se compila desde el repositorio oficial, que no es de los de esta tarea: aquí no se baja. Las definiciones inglesas (`en/antt/src`) son las españolas con los nombres de `en/nombres.txt`: `codigo.py` de `rattle-acinstitut` comprueba, definición a definición,
+  que el cambio es uno a uno y que al deshacerlo sale el español. Los dos paneles con la salida de AnTT los monta el `trazar.py` del libro con esa grabación. En un ordenador con AnTT: `sh en/check.sh` y `python3 en/construye.py --antt`.
 - Una expresión regular que lee comentarios hasta el final de la línea no puede llevar `re.S` con `--.*`: se traga el programa entero y la comprobación pasa sin mirar nada. Se escribe `--[^\n]*`.
 - MyST quita los apóstrofos al hacer el identificador de un título (`can't` → `cant`). Si el laboratorio calcula las direcciones de los apartados, su función tiene que hacer lo mismo: `construye.py` de `lean-acinstitut` comprueba que cada una existe.
 - En MATLAB hay más de dos mil nombres que no conviene tapar, y algunos son de una toolbox: `who`, `box`, `gap`, `square`, `area`, `lowpass`.
@@ -333,7 +344,8 @@ Los términos propios de cada lenguaje, como los llama su documentación oficial
    sentido, tono y que nada suene traducido (lo que más sale: la coma que hace de verbo, «y si…?» sin «what if», «es» + infinitivo sin «means», `it` sin nombre cerca, `that of`, `brings` por «trae»). Las correcciones buenas se aplican y las que valen para todos los libros se apuntan aquí.
    Unos cinco capítulos por revisor, y que ejecute lo que el texto afirma: en R, así salieron unos cuarenta errores que ya estaban en el original.
    Los revisores escriben sus correcciones en un archivo que un guion pueda aplicar («capítulo ¦ texto de ahora ⟹ texto nuevo», cada uno una sola vez en el archivo), y un séptimo lector, que no haya
-   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. En Haskell, 34. En Mojo, 33.
+   escrito ninguna, lee las frases nuevas en su sitio: en Go encontró 27 cosas más, varias metidas por las propias correcciones. En Haskell, 34. En Mojo, 33. En Rattle, 20, leyendo el libro entero y no solo las frases nuevas.
+   En el encargo se les dice que trabajen solo con los repositorios de la tarea: en Rattle, dos clonaron por su cuenta el oficial, y no hay que apoyarse en eso. La documentación se consulta en la web.
    Un término de la guía se decide antes de traducir el primer capítulo: en Haskell los seis revisores pidieron lo mismo («a string» y no «a text», «viewer» y no «visualizer», «What about X?» y no «And X?», «pass» y no «turn»). Lo que está mal en el original va a `en/erratas-original.md`.
 5. La web construida, servida en `/en` y recorrida en Chromium (y en WebKit y Firefox, si están instalados en la sesión), a 1280 y a 390 píxeles: todas las páginas abren, todos los visualizadores llegan al final, el laboratorio o taller ejecuta un programa, no hay errores ni desborde y no queda español en pantalla.
 6. El libro en español se sigue construyendo igual que antes.

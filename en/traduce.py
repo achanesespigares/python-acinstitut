@@ -193,7 +193,7 @@ def traduce(origen, tab, destino):
         marcas[k] = en
         s = s.replace(es, k)
     s = re.sub(r"\x00\d+\x01", lambda m: marcas[m.group()], s)
-    lee = {".py": textos_py, ".html": textos_html, ".typ": textos_typ, ".R": textos_r, ".jl": textos_jl}.get(Path(origen).suffix, textos_js)
+    lee = {".py": textos_py, ".html": textos_html, ".svg": textos_html, ".typ": textos_typ, ".R": textos_r, ".jl": textos_jl}.get(Path(origen).suffix, textos_js)
     for n, t in lee(s):
         if parece_español(t) and not any(d in t for d in dejados):
             fallos.append(f"{origen} (línea {n} del resultado): sin traducir: {' '.join(t.split())[:140]}")
